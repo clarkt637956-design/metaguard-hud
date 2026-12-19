@@ -1,0 +1,1062 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>MetaGuard — QEN Nexus Master UI</title>
+<meta name="description" content="MetaGuard Cyber Systems builds fail-closed verification gates: detection that ships with replay tests, AI agent guardrails, and severity-calibrated audit reports. Authorized scope and lab only." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#040b16; --bg2:#081426; --panel:#071222; --panel2:#0a1a30; --panel3:#0d2138;
+    --line:rgba(0,229,255,.28); --line-soft:rgba(0,229,255,.14); --line-mint:rgba(0,255,157,.45);
+    --ink:#eaf6ff; --mut:#a8c4d8; --dim:#6f8fa8;
+    --mint:#00ff9d; --mint2:#00e68a; --cyan:#00e5ff; --amber:#ffb454; --red:#ff5c7a;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --sans:"Rajdhani",system-ui,-apple-system,sans-serif;
+    --disp:"Orbitron",var(--sans);
+    --r:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+  body{margin:0;color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;
+    background:
+      radial-gradient(1000px 520px at 85% -8%,rgba(0,255,157,.10),transparent 60%),
+      radial-gradient(900px 560px at -12% 22%,rgba(0,229,255,.10),transparent 60%),
+      linear-gradient(180deg,var(--bg2),var(--bg) 340px);
+    background-color:var(--bg);
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+    background-image:linear-gradient(rgba(0,229,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.045) 1px,transparent 1px);
+    background-size:52px 52px}
+  body.crt::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;
+    background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px)}
+  button{font-family:inherit;min-height:2.25rem}
+  a{color:var(--mint)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px;position:relative;z-index:1}
+  ::selection{background:var(--mint);color:#02130b}
+  h1,h2,h3,.disp{font-family:var(--disp);text-transform:uppercase;letter-spacing:.04em}
+  .mono{font-family:var(--mono)}
+  .card{background:linear-gradient(180deg,rgba(13,33,56,.92),rgba(7,18,34,.96));
+    border:1px solid var(--line);border-radius:var(--r);
+    box-shadow:0 0 0 1px rgba(0,229,255,.05),0 0 24px rgba(0,229,255,.10),0 18px 44px rgba(0,0,0,.5)}
+
+  /* ---------- persistent header card ---------- */
+  .hud-header{margin-top:16px;padding:20px 22px;position:sticky;top:12px;z-index:60}
+  @media(max-width:900px){.hud-header{position:static}}
+  .hh-grid{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
+  @media(max-width:900px){.hh-grid{grid-template-columns:1fr}}
+  .hh-kicker{font-family:var(--mono);font-size:.76rem;letter-spacing:.18em;color:var(--cyan);margin:0 0 6px;text-transform:uppercase}
+  .hh-title{font-size:clamp(1.35rem,3.4vw,2.05rem);font-weight:900;line-height:1.15;margin:0}
+  .hh-title .mint{color:var(--mint);text-shadow:0 0 18px rgba(0,255,157,.55)}
+  .hh-sub{color:var(--mut);margin:7px 0 0;font-size:1.02rem;max-width:44em}
+  .hh-right{display:flex;flex-direction:column;gap:12px;align-items:stretch;min-width:290px}
+  @media(max-width:900px){.hh-right{min-width:0}}
+  .pill{align-self:flex-start;font-family:var(--mono);font-size:.74rem;font-weight:700;letter-spacing:.16em;color:var(--cyan);
+    border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:rgba(0,229,255,.07);
+    box-shadow:0 0 14px rgba(0,229,255,.18);text-transform:uppercase}
+  .pill .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px var(--mint);margin-right:8px;animation:pulse 2.2s infinite;vertical-align:1px}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+  .execute-btn{font-family:var(--disp);font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:.92rem;
+    color:#02130b;background:linear-gradient(92deg,var(--mint),#00e5c7 60%,var(--cyan));
+    border:none;border-radius:12px;padding:15px 20px;cursor:pointer;min-height:52px;
+    box-shadow:0 0 26px rgba(0,255,157,.38);transition:filter .15s,transform .15s}
+  .execute-btn:hover{filter:brightness(1.1)}
+  .execute-btn:active{transform:translateY(1px)}
+  .execute-btn[disabled]{opacity:.55;cursor:wait}
+  .live-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line-soft);
+    border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .live-stats div{background:rgba(4,11,22,.85);padding:10px 14px}
+  .live-stats span{display:block;font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;color:var(--dim);text-transform:uppercase}
+  .live-stats b{font-family:var(--mono);font-size:1.32rem;font-weight:700;color:var(--mint);line-height:1.25}
+  .live-stats div:last-child b{color:var(--cyan)}
+  .hh-status{font-family:var(--mono);font-size:.8rem;color:var(--mut);margin:0;min-height:1.3em}
+  .hh-status.warn{color:var(--amber)}
+
+  /* ---------- identity card ---------- */
+  .identity{margin-top:14px;padding:18px 22px}
+  .id-grid{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+  .id-badge{width:54px;height:54px;flex:none;border-radius:14px;border:1px solid var(--line-mint);
+    background:radial-gradient(circle at 50% 35%,rgba(0,255,157,.22),rgba(0,255,157,.04));
+    display:flex;align-items:center;justify-content:center;box-shadow:0 0 18px rgba(0,255,157,.22)}
+  .id-badge svg{width:30px;height:30px}
+  .id-main{flex:1;min-width:200px}
+  .id-name{font-family:var(--disp);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:1.08rem;margin:0}
+  .id-role{font-family:var(--mono);font-size:.8rem;color:var(--cyan);letter-spacing:.12em;text-transform:uppercase;margin:3px 0 0}
+  .role-badge{display:inline-block;margin-left:10px;font-family:var(--mono);font-size:.7rem;font-weight:700;letter-spacing:.14em;
+    color:#02130b;background:var(--mint);border-radius:999px;padding:3px 10px;vertical-align:2px}
+  .role-badge.user{background:var(--cyan)}
+  .id-controls{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:.98rem;letter-spacing:.03em;
+    padding:12px 20px;border-radius:11px;border:1px solid transparent;cursor:pointer;text-decoration:none;min-height:46px;transition:filter .15s,border-color .15s,color .15s}
+  .btn-mint{background:linear-gradient(92deg,var(--mint),#00e5c7);color:#02130b;box-shadow:0 0 20px rgba(0,255,157,.3)}
+  .btn-mint:hover{filter:brightness(1.1)}
+  .btn-ghost{background:rgba(0,229,255,.05);color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--mint);color:var(--mint)}
+  .btn-ghost[aria-pressed="true"]{border-color:var(--mint);color:var(--mint);background:rgba(0,255,157,.1)}
+  .rbac{margin-top:16px;border-top:1px solid var(--line-soft);padding-top:14px}
+  .rbac h3{font-size:.85rem;color:var(--cyan);margin:0 0 10px}
+  .rbac-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
+  .rbac-grid div{font-family:var(--mono);font-size:.83rem;color:var(--mut);border:1px solid var(--line-soft);
+    border-radius:9px;padding:9px 12px;background:rgba(4,11,22,.6)}
+  .rbac-grid b{color:var(--mint);font-weight:700}
+  .rbac-grid b.no{color:var(--red)}
+
+  /* ---------- tabs ---------- */
+  .tab-row{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 14px}
+  .tab{font-family:var(--disp);font-size:.76rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--mut);background:rgba(10,26,48,.85);border:1px solid var(--line);border-radius:11px;
+    padding:12px 15px;cursor:pointer;min-height:46px;transition:color .15s,border-color .15s,box-shadow .15s}
+  .tab:hover{color:var(--ink);border-color:var(--cyan)}
+  .tab[aria-selected="true"]{color:#02130b;background:linear-gradient(92deg,var(--mint),#00e5c7);
+    border-color:var(--mint);box-shadow:0 0 20px rgba(0,255,157,.35)}
+  .tab-panel{padding:30px 30px 34px;margin-bottom:18px}
+  @media(max-width:640px){.tab-panel{padding:22px 18px 26px}}
+  .tab-panel[hidden]{display:none}
+  .kicker{font-family:var(--mono);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);margin:0 0 10px}
+  .panel-head{max-width:46em;margin-bottom:26px}
+  .panel-head h2{font-size:clamp(1.45rem,3.6vw,2.2rem);font-weight:800;line-height:1.18;margin:0 0 10px}
+  .panel-head h2 .mint{color:var(--mint)}
+  .panel-head p{color:var(--mut);margin:0;font-size:1.06rem}
+
+  /* hero inside HUD core */
+  .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:34px;align-items:center}
+  @media(max-width:920px){.hero-grid{grid-template-columns:1fr;gap:24px}}
+  h1{font-size:clamp(2.1rem,5.6vw,3.6rem);font-weight:900;line-height:1.06;margin:0 0 16px}
+  h1 .no{color:var(--mint);text-shadow:0 0 24px rgba(0,255,157,.5)}
+  .lede{font-size:1.14rem;color:var(--mut);max-width:34em;margin:0 0 24px}
+  .lede strong{color:var(--ink)}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+  .auth-note{font-family:var(--mono);font-size:.83rem;color:var(--mut);border:1px solid var(--line);
+    border-radius:11px;padding:12px 15px;background:rgba(4,11,22,.65);max-width:38em;margin:0}
+  .auth-note b{color:var(--amber)}
+  .console{background:#030a14;border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    box-shadow:0 0 24px rgba(0,229,255,.12),inset 0 0 40px rgba(0,229,255,.04)}
+  .console-bar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid var(--line-soft);background:rgba(10,26,48,.8)}
+  .console-bar i{width:10px;height:10px;border-radius:50%;background:#1d3d5c;display:block}
+  .console-bar i:first-child{background:var(--mint);box-shadow:0 0 8px var(--mint)}
+  .console-bar span{font-family:var(--mono);font-size:.76rem;color:var(--dim);margin-left:8px;letter-spacing:.06em}
+  .console-body{font-family:var(--mono);font-size:.85rem;line-height:1.85;padding:16px 18px 18px;min-height:300px;color:var(--mut)}
+  .console-body .p{color:var(--dim)} .console-body .ok{color:var(--mint)} .console-body .bad{color:var(--red)}
+  .console-body .warn{color:var(--amber)} .console-body .val{color:var(--cyan)}
+  .console-body div{white-space:pre-wrap;word-break:break-word}
+  .caret{display:inline-block;width:8px;height:15px;background:var(--mint);vertical-align:-2px;animation:pulse 1.1s steps(1) infinite}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0 6px}
+  @media(max-width:820px){.stats{grid-template-columns:1fr 1fr}}
+  .stat{border:1px solid var(--line-soft);border-radius:13px;padding:18px;background:rgba(4,11,22,.6)}
+  .stat b{font-family:var(--mono);font-size:1.85rem;font-weight:700;display:block;line-height:1.1;color:var(--ink)}
+  .stat b em{font-style:normal;color:var(--mint)}
+  .stat span{color:var(--mut);font-size:.94rem;display:block;margin-top:4px}
+
+  /* demo */
+  .demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;margin-top:26px}
+  @media(max-width:920px){.demo-grid{grid-template-columns:1fr}}
+  .subpanel{border:1px solid var(--line-soft);border-radius:14px;padding:22px;background:rgba(4,11,22,.55)}
+  .subpanel h3{font-size:1rem;margin:0 0 4px}
+  .subpanel .sub{color:var(--mut);font-size:.96rem;margin:0 0 16px}
+  .presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+  .preset{font-family:var(--mono);font-size:.8rem;background:var(--panel3);color:var(--mut);border:1px solid var(--line);
+    border-radius:999px;padding:9px 14px;cursor:pointer;min-height:40px}
+  .preset:hover{color:var(--ink);border-color:var(--mint)}
+  .preset[aria-pressed="true"]{color:#02130b;background:var(--mint);border-color:var(--mint);font-weight:700}
+  .field{margin-bottom:18px}
+  .field label{display:flex;justify-content:space-between;font-weight:600;font-size:1rem;margin-bottom:6px;gap:12px}
+  .field label output{font-family:var(--mono);color:var(--cyan);font-weight:700}
+  .field .hint{color:var(--dim);font-size:.9rem;margin:4px 0 0}
+  input[type=range]{width:100%;accent-color:var(--mint);height:36px;margin:0;cursor:pointer}
+  .seg{display:flex;gap:8px;flex-wrap:wrap}
+  .seg button{flex:1;min-width:130px;background:var(--panel3);border:1px solid var(--line);color:var(--mut);
+    border-radius:10px;padding:11px 12px;font-size:.96rem;font-weight:600;cursor:pointer;min-height:46px}
+  .seg button[aria-pressed="true"]{border-color:var(--mint);color:var(--mint);background:rgba(0,255,157,.1)}
+  .seg button.danger[aria-pressed="true"]{border-color:var(--red);color:var(--red);background:rgba(255,92,122,.1)}
+  .run-btn{width:100%;font-family:var(--disp);letter-spacing:.08em;text-transform:uppercase;font-size:.9rem;padding:15px}
+  .verdict{border-radius:14px;border:1px solid var(--line);padding:20px 22px;margin-bottom:16px;background:#030a14}
+  .verdict .v-label{font-family:var(--mono);font-size:.74rem;letter-spacing:.18em;color:var(--dim)}
+  .verdict .v-word{font-family:var(--disp);font-weight:900;font-size:2.3rem;line-height:1.1;margin:4px 0 6px;color:var(--dim);text-transform:uppercase}
+  .verdict p{color:var(--mut);margin:0}
+  .verdict.accept{border-color:var(--line-mint);box-shadow:0 0 22px rgba(0,255,157,.16)}
+  .verdict.accept .v-word{color:var(--mint);text-shadow:0 0 18px rgba(0,255,157,.5)}
+  .verdict.reject{border-color:rgba(255,92,122,.55);box-shadow:0 0 22px rgba(255,92,122,.14)}
+  .verdict.reject .v-word{color:var(--red)}
+  .checks{list-style:none;margin:0;padding:0}
+  .checks li{display:flex;gap:11px;padding:10px 0;border-top:1px solid var(--line-soft);color:var(--mut);align-items:flex-start}
+  .checks li:first-child{border-top:none}
+  .checks .mark{font-family:var(--mono);font-weight:700;flex:none;width:54px;font-size:.8rem;padding-top:3px}
+  .checks .pass{color:var(--mint)} .checks .fail{color:var(--red)}
+  .checks b{color:var(--ink)}
+
+  /* manifest / services */
+  .prob-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:34px}
+  @media(max-width:880px){.prob-grid{grid-template-columns:1fr}}
+  .prob{border:1px solid var(--line-soft);border-radius:14px;padding:22px;background:rgba(4,11,22,.55)}
+  .prob .tag{font-family:var(--mono);font-size:.76rem;color:var(--red);letter-spacing:.1em}
+  .prob h3{font-size:1.02rem;margin:10px 0 8px;line-height:1.35}
+  .prob p{color:var(--mut);margin:0}
+  .svc{display:grid;grid-template-columns:64px 1fr 1.15fr;gap:22px;padding:26px 0;border-top:1px solid var(--line-soft);align-items:start}
+  .svc:last-child{border-bottom:1px solid var(--line-soft)}
+  @media(max-width:880px){.svc{grid-template-columns:1fr;gap:8px;padding:22px 0}}
+  .svc-num{font-family:var(--mono);color:var(--mint);font-size:1rem;padding-top:4px}
+  .svc h3{font-size:1.12rem;margin:0 0 8px;line-height:1.35}
+  .svc .who{font-family:var(--mono);font-size:.76rem;color:var(--cyan);letter-spacing:.08em;text-transform:uppercase;margin:0}
+  .svc p{color:var(--mut);margin:0 0 12px}
+  .svc ul{margin:0;padding:0;list-style:none}
+  .svc li{color:var(--mut);padding:5px 0 5px 24px;position:relative}
+  .svc li::before{content:"▸";position:absolute;left:4px;color:var(--mint)}
+  .svc li b{color:var(--ink)}
+
+  /* proof / matrix / analytics */
+  .proof-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  @media(max-width:820px){.proof-grid{grid-template-columns:1fr}}
+  .proof{border:1px solid var(--line-soft);border-radius:14px;padding:24px;background:rgba(4,11,22,.55)}
+  .proof .big{font-family:var(--mono);font-weight:700;font-size:2.3rem;line-height:1;margin-bottom:10px}
+  .proof .big em{font-style:normal;color:var(--mint)}
+  .proof h3{font-size:.98rem;margin:0 0 8px;line-height:1.4}
+  .proof p{color:var(--mut);margin:0}
+  .proof-note{font-family:var(--mono);font-size:.83rem;color:var(--dim);margin-top:18px}
+  .bars{margin-top:28px;display:grid;gap:16px}
+  .bar-row{display:grid;grid-template-columns:230px 1fr 120px;gap:14px;align-items:center}
+  @media(max-width:700px){.bar-row{grid-template-columns:1fr;gap:5px}}
+  .bar-row .bl{font-family:var(--mono);font-size:.82rem;color:var(--mut);letter-spacing:.04em}
+  .bar-track{height:16px;border:1px solid var(--line-soft);border-radius:999px;background:rgba(4,11,22,.7);overflow:hidden}
+  .bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--mint2),var(--cyan));box-shadow:0 0 14px rgba(0,255,157,.4)}
+  .bar-fill.red{background:linear-gradient(90deg,#c73a55,var(--red));box-shadow:0 0 14px rgba(255,92,122,.35)}
+  .bar-fill.amber{background:linear-gradient(90deg,#d98a2b,var(--amber));box-shadow:0 0 14px rgba(255,180,84,.35)}
+  .bar-row .bv{font-family:var(--mono);font-weight:700;color:var(--mint);text-align:right}
+  @media(max-width:700px){.bar-row .bv{text-align:left}}
+  .limits{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+  @media(max-width:820px){.limits{grid-template-columns:1fr}}
+  .limit{border:1px solid var(--line-soft);border-radius:14px;padding:22px;background:rgba(4,11,22,.55)}
+  .limit h3{font-size:.98rem;margin:0 0 12px}
+  .limit ul{margin:0;padding:0;list-style:none}
+  .limit li{color:var(--mut);padding:7px 0 7px 26px;position:relative}
+  .limit.yes li::before{content:"✓";position:absolute;left:2px;color:var(--mint);font-weight:700}
+  .limit.no li::before{content:"✕";position:absolute;left:2px;color:var(--red);font-weight:700}
+  .limit li b{color:var(--ink)}
+
+  /* radar */
+  .radar-grid{display:grid;grid-template-columns:340px 1fr;gap:30px;align-items:start}
+  @media(max-width:880px){.radar-grid{grid-template-columns:1fr}}
+  .radar-box{border:1px solid var(--line-soft);border-radius:14px;padding:18px;background:rgba(4,11,22,.55);text-align:center}
+  .radar-box svg{width:100%;max-width:300px;height:auto}
+  .sweep{transform-origin:150px 150px;animation:sweep 7s linear infinite}
+  @keyframes sweep{to{transform:rotate(360deg)}}
+  .radar-legend{list-style:none;margin:14px 0 0;padding:0;text-align:left}
+  .radar-legend li{font-family:var(--mono);font-size:.83rem;color:var(--mut);padding:5px 0}
+  .radar-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:10px;background:var(--mint);box-shadow:0 0 8px var(--mint)}
+  .radar-legend i.c{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+  .radar-legend i.a{background:var(--amber);box-shadow:0 0 8px var(--amber)}
+  .flow{display:grid;gap:0}
+  .step{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line-soft)}
+  .step:first-child{border-top:none;padding-top:2px}
+  .step .n{width:32px;height:32px;border-radius:50%;border:1px solid var(--mint);color:var(--mint);
+    font-family:var(--mono);font-size:.85rem;display:flex;align-items:center;justify-content:center;
+    background:rgba(0,255,157,.07);box-shadow:0 0 12px rgba(0,255,157,.2)}
+  .step h3{font-size:.98rem;margin:4px 0 5px}
+  .step p{color:var(--mut);margin:0}
+  .step.reject h3{color:var(--amber)}
+  .step.reject .n{border-color:var(--amber);color:var(--amber);background:rgba(255,180,84,.07);box-shadow:0 0 12px rgba(255,180,84,.2)}
+
+  /* oracle */
+  .oracle-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:18px;align-items:start}
+  @media(max-width:880px){.oracle-grid{grid-template-columns:1fr}}
+  .oracle-qs{display:grid;gap:9px}
+  .oracle-q{text-align:left;background:rgba(4,11,22,.6);border:1px solid var(--line-soft);color:var(--mut);
+    border-radius:11px;padding:14px 16px;font-size:1rem;font-weight:600;cursor:pointer;min-height:50px}
+  .oracle-q:hover{color:var(--ink);border-color:var(--cyan)}
+  .oracle-q[aria-pressed="true"]{color:var(--mint);border-color:var(--line-mint);background:rgba(0,255,157,.07)}
+  .oracle-a{border:1px solid var(--line);border-radius:14px;padding:24px;background:#030a14;min-height:220px;
+    box-shadow:inset 0 0 40px rgba(0,229,255,.04)}
+  .oracle-a .oa-label{font-family:var(--mono);font-size:.74rem;letter-spacing:.18em;color:var(--cyan)}
+  .oracle-a h3{font-size:1.02rem;margin:10px 0;line-height:1.4}
+  .oracle-a p{color:var(--mut);margin:0;font-size:1.05rem}
+
+  /* science table */
+  .thresh{width:100%;border-collapse:collapse}
+  .thresh th,.thresh td{text-align:left;padding:13px 14px;border-top:1px solid var(--line-soft);vertical-align:top}
+  .thresh th{font-family:var(--mono);font-size:.76rem;letter-spacing:.14em;color:var(--cyan);text-transform:uppercase;border-top:none}
+  .thresh td{color:var(--mut)}
+  .thresh td:first-child{color:var(--ink);font-weight:600}
+  .thresh .tv{font-family:var(--mono);color:var(--mint);font-weight:700;white-space:nowrap}
+  @media(max-width:700px){
+    .thresh thead{display:none}
+    .thresh tr{display:block;padding:10px 0;border-top:1px solid var(--line-soft)}
+    .thresh td{display:block;border-top:none;padding:3px 2px}
+  }
+
+  /* pricing / workspace */
+  .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:stretch}
+  @media(max-width:920px){.price-grid{grid-template-columns:1fr}}
+  .tier{border:1px solid var(--line-soft);border-radius:14px;padding:26px;background:rgba(4,11,22,.55);display:flex;flex-direction:column}
+  .tier.featured{border-color:var(--line-mint);box-shadow:0 0 24px rgba(0,255,157,.14);
+    background:linear-gradient(180deg,rgba(0,255,157,.07),rgba(4,11,22,.6) 55%)}
+  .tier .t-name{font-family:var(--mono);font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan)}
+  .tier.featured .t-name{color:var(--mint)}
+  .tier .t-price{font-family:var(--mono);font-weight:700;font-size:2.15rem;margin:12px 0 2px;line-height:1.1}
+  .tier .t-price small{font-size:.95rem;color:var(--mut);font-weight:500}
+  .tier .t-from{color:var(--dim);font-size:.92rem;margin-bottom:14px;font-family:var(--mono)}
+  .tier p{color:var(--mut);margin:0 0 16px}
+  .tier ul{list-style:none;margin:0 0 24px;padding:0;flex:1}
+  .tier li{padding:7px 0 7px 26px;position:relative;color:var(--mut);border-top:1px solid var(--line-soft)}
+  .tier li::before{content:"✓";position:absolute;left:2px;color:var(--mint);font-weight:700}
+  .tier .btn{width:100%}
+  .price-note{color:var(--dim);margin-top:18px;max-width:54em}
+  .cta{margin-top:26px;border:1px solid var(--line-mint);border-radius:16px;padding:38px 30px;text-align:center;
+    background:radial-gradient(620px 280px at 50% -40%,rgba(0,255,157,.16),transparent 65%),rgba(4,11,22,.65)}
+  .cta h2{font-size:clamp(1.4rem,3.4vw,2rem);margin:0 0 12px;line-height:1.25}
+  .cta p{color:var(--mut);max-width:40em;margin:0 auto 24px;font-size:1.06rem}
+  .cta .who{font-family:var(--mono);font-size:.86rem;color:var(--dim);margin:22px auto 0;line-height:1.9}
+  .cta .who a{text-decoration:none;padding:4px 2px}
+
+  footer{padding:8px 0 calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .foot{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;justify-content:space-between;
+    border-top:1px solid var(--line-soft);padding-top:20px;color:var(--dim);font-family:var(--mono);font-size:.8rem;letter-spacing:.05em}
+  .crt-btn{font-family:var(--mono);font-size:.78rem;letter-spacing:.12em;color:var(--mut);background:rgba(10,26,48,.85);
+    border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer;min-height:40px;text-transform:uppercase}
+  .crt-btn[aria-pressed="true"]{color:#02130b;background:var(--mint);border-color:var(--mint);font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== persistent header card ===== -->
+  <header class="card hud-header">
+    <div class="hh-grid">
+      <div>
+        <p class="hh-kicker">Echo &amp; Witness Protocol v13.0 // MetaGuard</p>
+        <p class="hh-title">Meta<span class="mint">Guard</span> Verification Nexus</p>
+        <p class="hh-sub">Fail-closed verification gates for small business and AI systems. Every control ships with a test that can fail it — if it can't fail, it isn't a control.</p>
+      </div>
+      <div class="hh-right">
+        <span class="pill"><span class="dot" aria-hidden="true"></span>QEN Nexus Master</span>
+        <button class="execute-btn" id="executeAll" type="button">▶ Execute All Protocols</button>
+        <div class="live-stats" aria-label="Live session stats">
+          <div><span>System Entropy</span><b id="entropyVal">18.4%</b></div>
+          <div><span>Total Signals</span><b id="signalsVal">138</b></div>
+        </div>
+        <p class="hh-status" id="hhStatus" aria-live="polite">// gate armed · fail-closed · authorized scope only</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== identity card (neutral operator label) ===== -->
+  <section class="card identity" aria-label="Operator identity">
+    <div class="id-grid">
+      <div class="id-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.5 20 5.5v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10v-6L12 2.5Z" stroke="#00ff9d" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.6 12 2.3 2.3 4.5-4.6" stroke="#00ff9d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="id-main">
+        <p class="id-name">System Operator<span class="role-badge" id="roleBadge">Admin</span></p>
+        <p class="id-role" id="roleLine">Admin Role // Full Protocol Access</p>
+      </div>
+      <div class="id-controls">
+        <button class="btn btn-ghost" id="roleToggle" type="button" aria-pressed="false">Test as Regular User</button>
+        <button class="btn btn-ghost" id="rbacToggle" type="button" aria-pressed="false" aria-expanded="false">Security RBAC</button>
+      </div>
+    </div>
+    <div class="rbac" id="rbacPanel" hidden>
+      <h3>Role-Based Access — Current Permissions</h3>
+      <div class="rbac-grid" id="rbacGrid"></div>
+    </div>
+  </section>
+
+  <!-- ===== tab row ===== -->
+  <nav class="tab-row" role="tablist" aria-label="MetaGuard console sections">
+    <button class="tab" role="tab" id="tab-manifest" aria-controls="panel-manifest" aria-selected="false" type="button">Technical Manifest</button>
+    <button class="tab" role="tab" id="tab-hud" aria-controls="panel-hud" aria-selected="true" type="button">Nexus HUD Core</button>
+    <button class="tab" role="tab" id="tab-matrix" aria-controls="panel-matrix" aria-selected="false" type="button">Harmonic Matrix</button>
+    <button class="tab" role="tab" id="tab-radar" aria-controls="panel-radar" aria-selected="false" type="button">Network Radar</button>
+    <button class="tab" role="tab" id="tab-analytics" aria-controls="panel-analytics" aria-selected="false" type="button">Admin Analytics</button>
+    <button class="tab" role="tab" id="tab-oracle" aria-controls="panel-oracle" aria-selected="false" type="button">Gemini AI Oracle</button>
+    <button class="tab" role="tab" id="tab-science" aria-controls="panel-science" aria-selected="false" type="button">Science Systems</button>
+    <button class="tab" role="tab" id="tab-workspace" aria-controls="panel-workspace" aria-selected="false" type="button">Workspace Hub</button>
+  </nav>
+
+  <!-- ===== Nexus HUD Core (default) ===== -->
+  <section class="card tab-panel" role="tabpanel" id="panel-hud" aria-labelledby="tab-hud">
+    <div class="hero-grid">
+      <div>
+        <p class="kicker">Gate Status: Fail-Closed · Authorized Scope Only</p>
+        <h1>Security that can say <span class="no">no.</span></h1>
+        <p class="lede">MetaGuard builds <strong>verification gates</strong> for small businesses and AI systems — checks that refuse to act when the evidence is thin, the data is poisoned, or the authorization isn't there.</p>
+        <div class="hero-ctas">
+          <button class="btn btn-mint" type="button" data-goto="workspace">Start a fixed-scope pilot</button>
+          <a class="btn btn-ghost" href="#gate-demo">Try the gate demo ↓</a>
+        </div>
+        <p class="auth-note"><b>Authorization boundary:</b> all testing runs inside a written scope you own, a published bug-bounty scope, or an isolated lab. No exceptions, no unscoped targets — that discipline is the product.</p>
+      </div>
+      <div class="console" aria-label="Gate decision log">
+        <div class="console-bar"><i></i><i></i><i></i><span>METAGUARD — GATE DECISION LOG</span></div>
+        <div class="console-body" id="consoleBody" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>138</b><span>gate epochs run — 129 accepted, 9 rejected</span></div>
+      <div class="stat"><b>86<em>/86</em></b><span>verification-gate tests passing</span></div>
+      <div class="stat"><b>n<em>≥5</em></b><span>evidence floor before any price is trusted</span></div>
+      <div class="stat"><b>28</b><span>severity-calibration rules behind every report</span></div>
+    </div>
+
+    <div class="demo-grid" id="gate-demo">
+      <div class="subpanel">
+        <h3>Gate Inputs</h3>
+        <p class="sub">A working miniature of the MetaGuard decision logic. Load a scenario or dial it in — thin evidence, poisoned input, drift, or missing authorization will get you refused.</p>
+        <div class="presets" role="group" aria-label="Preset scenarios">
+          <button class="preset" data-preset="clean" aria-pressed="false" type="button">Clean listing</button>
+          <button class="preset" data-preset="thin" aria-pressed="false" type="button">Thin evidence</button>
+          <button class="preset" data-preset="poison" aria-pressed="false" type="button">Poisoned feed</button>
+          <button class="preset" data-preset="drift" aria-pressed="false" type="button">Drifting source</button>
+          <button class="preset" data-preset="noscope" aria-pressed="false" type="button">No authorization</button>
+        </div>
+        <div class="field">
+          <label for="samples">Evidence samples <output id="samplesOut">8</output></label>
+          <input type="range" id="samples" min="0" max="14" step="1" value="8">
+          <p class="hint">Gate floor: n ≥ 5 before any decision is trusted.</p>
+        </div>
+        <div class="field">
+          <label for="sources">Independent sources <output id="sourcesOut">3</output></label>
+          <input type="range" id="sources" min="1" max="4" step="1" value="3">
+          <p class="hint">Sources that don't share a failure mode. One source is one opinion.</p>
+        </div>
+        <div class="field">
+          <label for="drift">Source drift <output id="driftOut">12%</output></label>
+          <input type="range" id="drift" min="0" max="80" step="1" value="12">
+          <p class="hint">How far the newest data has moved from its own history. Gate limit: 35%.</p>
+        </div>
+        <div class="field">
+          <label id="authLabel">Authorization</label>
+          <div class="seg" role="group" aria-labelledby="authLabel">
+            <button id="authYes" aria-pressed="true" type="button">Written scope on file</button>
+            <button id="authNo" class="danger" aria-pressed="false" type="button">No authorization</button>
+          </div>
+        </div>
+        <div class="field">
+          <label id="integLabel">Input integrity</label>
+          <div class="seg" role="group" aria-labelledby="integLabel">
+            <button id="integClean" aria-pressed="true" type="button">Integrity checks pass</button>
+            <button id="integBad" class="danger" aria-pressed="false" type="button">Poisoning suspected</button>
+          </div>
+        </div>
+        <button class="btn btn-mint run-btn" id="runGate" type="button">Run the Gate →</button>
+      </div>
+      <div>
+        <div class="verdict" id="verdict" aria-live="polite">
+          <span class="v-label">GATE VERDICT</span>
+          <div class="v-word" id="verdictWord">—</div>
+          <p id="verdictText">Set the inputs and run the gate. It will refuse anything that doesn't clear every check.</p>
+        </div>
+        <div class="subpanel">
+          <h3>Checks</h3>
+          <p class="sub">Every check must pass. One failure closes the gate.</p>
+          <ul class="checks" id="checkList">
+            <li><span class="mark">····</span><span><b>Authorization</b> — written scope on file before anything runs</span></li>
+            <li><span class="mark">····</span><span><b>Evidence floor</b> — at least 5 samples</span></li>
+            <li><span class="mark">····</span><span><b>Source independence</b> — at least 2 independent sources</span></li>
+            <li><span class="mark">····</span><span><b>Input integrity</b> — no poisoning indicators</span></li>
+            <li><span class="mark">····</span><span><b>Drift limit</b> — source within 35% of its own history</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Technical Manifest ===== -->
+  <section class="card tab-panel" role="tabpanel" id="panel-manifest" aria-labelledby="tab-manifest" hidden>
+    <div class="panel-head">
+      <p class="kicker">Technical Manifest // The Problem</p>
+      <h2>Most tools always say <span class="mint">yes.</span></h2>
+      <p>Dashboards that never reject anything, AI agents that act on whatever they're fed, audit reports inflated to look scary. The failure isn't missing data — it's missing refusal.</p>
+    </div>
+    <div class="prob-grid">
+      <div class="prob"><span class="tag">FAILURE 01 — THIN EVIDENCE</span>
+        <h3>One data point becomes a decision</h3>
+        <p>A single listing, a single log line, a single model output — treated as ground truth. Prices get set, listings go live, money moves on evidence that wouldn't survive one hard question.</p></div>
+      <div class="prob"><span class="tag">FAILURE 02 — POISONED INPUT</span>
+        <h3>Agents obey whoever talks to them</h3>
+        <p>AI agents and automations ingest feeds, pages, and messages without an integrity check. One manipulated input steers the whole workflow — and nothing in the stack is allowed to refuse.</p></div>
+      <div class="prob"><span class="tag">FAILURE 03 — UNTESTED DETECTION</span>
+        <h3>Alerts nobody has ever replayed</h3>
+        <p>Detection rules get installed, dashboards go green, and no one ever replays a real attack pattern against them. The first real test is the incident.</p></div>
+    </div>
+
+    <div class="panel-head">
+      <p class="kicker">Technical Manifest // Services</p>
+      <h2>Five ways to put a gate in front of the risk.</h2>
+      <p>Each engagement is scoped in writing before work starts, and each deliverable includes the test that proves it works — or shows exactly where it doesn't.</p>
+    </div>
+
+    <article class="svc"><div class="svc-num">/01</div>
+      <div><h3>Verification Gate for Small Business</h3><p class="who">For sellers, shops &amp; operators acting on market data</p></div>
+      <div><p>The Verity pattern: before a price, listing, or payout is trusted, the gate demands enough independent evidence — and refuses, in writing, when it isn't there.</p>
+      <ul>
+        <li><b>Evidence floor</b> — no decision below a minimum sample (n≥5) across independent sources</li>
+        <li><b>Refusal with reasons</b> — every rejection names the missing evidence, so you know what to go get</li>
+        <li><b>Fail-closed by default</b> — uncertainty stops the action instead of waving it through</li>
+      </ul></div></article>
+
+    <article class="svc"><div class="svc-num">/02</div>
+      <div><h3>Detection-as-Product</h3><p class="who">For teams who need alerts that survive contact</p></div>
+      <div><p>Every detection ships with a replay test: a recorded attack pattern run back through the rule to prove it fires. A control that has never failed a test has never been tested.</p>
+      <ul>
+        <li><b>Replay-tested rules</b> — each detection proven against emulated adversary behavior</li>
+        <li><b>Kill condition per control</b> — the exact result that would flip the verdict, named up front</li>
+        <li><b>Alert-latency budget</b> — measured time from event to alert, not a promise</li>
+      </ul></div></article>
+
+    <article class="svc"><div class="svc-num">/03</div>
+      <div><h3>Authorized Purple-Team Emulation</h3><p class="who">Lab or published scope only — never unscoped</p></div>
+      <div><p>Attacker and defender in the same loop: emulate the technique, watch the detection, fix the gap, replay until it holds. Run in your lab or inside a scope you own and authorize in writing.</p>
+      <ul>
+        <li><b>Written scope first</b> — targets, techniques, and time-box agreed before anything runs</li>
+        <li><b>Protagonist / antagonist</b> — every strategy argued from both sides before it's trusted</li>
+        <li><b>Fix-and-replay loop</b> — findings close only when the replay passes</li>
+      </ul></div></article>
+
+    <article class="svc"><div class="svc-num">/04</div>
+      <div><h3>AI Agent Guardrails</h3><p class="who">For anyone shipping agents that act, not just chat</p></div>
+      <div><p>Refusal discipline for agents: scope checks before action, integrity checks on ingested content, and a hard stop when instructions arrive from somewhere they shouldn't.</p>
+      <ul>
+        <li><b>Authorization gate</b> — the agent verifies it's allowed before it acts, every time</li>
+        <li><b>Poisoning &amp; drift checks</b> — manipulated or drifting inputs get rejected, not obeyed</li>
+        <li><b>Auditable refusals</b> — every "no" logged with the rule that produced it</li>
+      </ul></div></article>
+
+    <article class="svc"><div class="svc-num">/05</div>
+      <div><h3>Severity-Calibrated Audit Reports</h3><p class="who">For owners who need the truth, not the headline</p></div>
+      <div><p>Findings rated by a 28-rule calibration table: attribute only the moving term, ceilings set by who can actually attack, self-help bounds severity. No inflated Criticals to sell the next engagement.</p>
+      <ul>
+        <li><b>Attribution over headlines</b> — impact measured from what an attacker can really reach</li>
+        <li><b>Reproducible findings</b> — every claim re-run and verified before it enters the report</li>
+        <li><b>Plain-English verdicts</b> — what to fix first, what can wait, and why</li>
+      </ul></div></article>
+  </section>
+
+  <!-- ===== Harmonic Matrix (proof) ===== -->
+  <section class="card tab-panel" role="tabpanel" id="panel-matrix" aria-labelledby="tab-matrix" hidden>
+    <div class="panel-head">
+      <p class="kicker">Harmonic Matrix // Proof</p>
+      <h2>Measured, not <span class="mint">marketed.</span></h2>
+      <p>Internal test results from MetaGuard's own systems — the same gates offered here, run against our own work first. No client logos, no invented numbers.</p>
+    </div>
+    <div class="proof-grid">
+      <div class="proof"><div class="big">129<em> / </em>9</div>
+        <h3>Accepted vs. Rejected Across 138 Epochs</h3>
+        <p>The MetaGuard gate ran 138 decision epochs and refused 9 of them — 6 for poisoning indicators, 3 for drift. A gate that never rejects is decoration; this one rejects.</p></div>
+      <div class="proof"><div class="big">86<em>/86</em></div>
+        <h3>Verification-Gate Tests Passing</h3>
+        <p>The Verity gate's full test suite passes 86 of 86 — including the refusal paths, which are tested as deliberately as the accept paths.</p></div>
+      <div class="proof"><div class="big">n<em>≥5</em></div>
+        <h3>Four-Market Pricing Gate, Proven Live</h3>
+        <p>Across four marketplaces, no price is trusted below five samples per source — and the refusal was proven live, not just unit-tested: thin evidence came back rejected with the reason named.</p></div>
+      <div class="proof"><div class="big">28</div>
+        <h3>Severity-Calibration Rules</h3>
+        <p>Every audit finding is rated against a 28-rule table built from real triage: attribute only the moving term, ceilings set by the attacker set, self-help bounds severity.</p></div>
+    </div>
+    <div class="bars" aria-label="Epoch outcome chart">
+      <div class="bar-row"><span class="bl">EPOCHS ACCEPTED</span><div class="bar-track"><div class="bar-fill" style="width:93.5%"></div></div><span class="bv">129 / 138</span></div>
+      <div class="bar-row"><span class="bl">EPOCHS REJECTED</span><div class="bar-track"><div class="bar-fill red" style="width:6.5%"></div></div><span class="bv">9 / 138</span></div>
+      <div class="bar-row"><span class="bl">REJECTS — POISONING</span><div class="bar-track"><div class="bar-fill amber" style="width:66.7%"></div></div><span class="bv">6 / 9</span></div>
+      <div class="bar-row"><span class="bl">REJECTS — DRIFT</span><div class="bar-track"><div class="bar-fill amber" style="width:33.3%"></div></div><span class="bv">3 / 9</span></div>
+      <div class="bar-row"><span class="bl">GATE TESTS PASSING</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bv">86 / 86</span></div>
+    </div>
+    <p class="proof-note">// internal measurements, re-runnable on request during a pilot. If a number can't be reproduced, it doesn't go on this page.</p>
+  </section>
+
+  <!-- ===== Network Radar (gate flow) ===== -->
+  <section class="card tab-panel" role="tabpanel" id="panel-radar" aria-labelledby="tab-radar" hidden>
+    <div class="panel-head">
+      <p class="kicker">Network Radar // Gate Flow</p>
+      <h2>One gate flow, every engagement.</h2>
+      <p>The same five steps whether the gate guards a price, an agent action, or a detection rule. Every signal on the scope gets checked before anything proceeds.</p>
+    </div>
+    <div class="radar-grid">
+      <div class="radar-box">
+        <svg viewBox="0 0 300 300" role="img" aria-label="Radar scope showing authorization, evidence, integrity, and drift signals under sweep">
+          <circle cx="150" cy="150" r="140" fill="rgba(0,229,255,.03)" stroke="rgba(0,229,255,.35)"/>
+          <circle cx="150" cy="150" r="105" fill="none" stroke="rgba(0,229,255,.22)"/>
+          <circle cx="150" cy="150" r="70" fill="none" stroke="rgba(0,229,255,.22)"/>
+          <circle cx="150" cy="150" r="35" fill="none" stroke="rgba(0,229,255,.22)"/>
+          <line x1="150" y1="10" x2="150" y2="290" stroke="rgba(0,229,255,.18)"/>
+          <line x1="10" y1="150" x2="290" y2="150" stroke="rgba(0,229,255,.18)"/>
+          <g class="sweep"><path d="M150 150 L150 10 A140 140 0 0 1 249 51 Z" fill="rgba(0,255,157,.14)"/>
+          <line x1="150" y1="150" x2="150" y2="10" stroke="#00ff9d" stroke-width="2"/></g>
+          <circle cx="205" cy="92" r="6" fill="#00ff9d"/>
+          <circle cx="96" cy="118" r="6" fill="#00e5ff"/>
+          <circle cx="188" cy="212" r="6" fill="#00e5ff"/>
+          <circle cx="112" cy="226" r="6" fill="#ffb454"/>
+          <circle cx="150" cy="150" r="5" fill="#00ff9d"/>
+        </svg>
+        <ul class="radar-legend">
+          <li><i></i>AUTHORIZATION — scope verified</li>
+          <li><i class="c"></i>EVIDENCE — n≥5, independent sources</li>
+          <li><i class="c"></i>INTEGRITY — poisoning screened</li>
+          <li><i class="a"></i>DRIFT — watched against history</li>
+        </ul>
+      </div>
+      <div class="flow">
+        <div class="step"><span class="n">1</span><div><h3>Scope in Writing</h3><p>What may be tested or acted on, by whom, until when. No scope, no run.</p></div></div>
+        <div class="step"><span class="n">2</span><div><h3>Evidence Check</h3><p>Enough independent samples? Sources that don't share a failure mode?</p></div></div>
+        <div class="step"><span class="n">3</span><div><h3>Integrity Check</h3><p>Poisoning, drift, and manipulation screened before anything is trusted.</p></div></div>
+        <div class="step reject"><span class="n">4</span><div><h3>Decide — or Refuse</h3><p>Pass and proceed, or fail closed with the reason named. Silence is never a yes.</p></div></div>
+        <div class="step"><span class="n">5</span><div><h3>Replay &amp; Record</h3><p>The decision is logged and replayable, so the next audit starts from evidence.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Admin Analytics (limits) ===== -->
+  <section class="card tab-panel" role="tabpanel" id="panel-analytics" aria-labelledby="tab-analytics" hidden>
+    <div class="panel-head">
+      <p class="kicker">Admin Analytics // Honest Limits</p>
+      <h2>What MetaGuard is — and <span class="mint">isn't.</span></h2>
+      <p>A security service that oversells itself is the first thing its own gate should reject.</p>
+    </div>
+    <div class="bars" aria-label="Gate performance summary">
+      <div class="bar-row"><span class="bl">ACCEPT RATE (138 EPOCHS)</span><div class="bar-track"><div class="bar-fill" style="width:93.5%"></div></div><span class="bv">93.5%</span></div>
+      <div class="bar-row"><span class="bl">FAIL-CLOSED REJECT RATE</span><div class="bar-track"><div class="bar-fill red" style="width:6.5%"></div></div><span class="bv">6.5%</span></div>
+      <div class="bar-row"><span class="bl">TEST SUITE PASS RATE</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bv">100%</span></div>
+    </div>
+    <div class="limits">
+      <div class="limit yes"><h3>What You Get</h3>
+        <ul>
+          <li><b>Gates that refuse</b> — with the reason named, every time</li>
+          <li><b>Tests that can fail</b> — replayed attacks, refusal-path coverage</li>
+          <li><b>Calibrated severity</b> — rated by rule, not by headline</li>
+          <li><b>Written scope</b> — agreed before work, honored during it</li>
+          <li><b>Reproducible claims</b> — if we state a number, you can re-run it</li>
+        </ul></div>
+      <div class="limit no"><h3>What You Don't</h3>
+        <ul>
+          <li><b>No unscoped testing</b> — not your competitor, not "just checking," ever</li>
+          <li><b>No guarantee of invulnerability</b> — gates reduce risk; nothing eliminates it</li>
+          <li><b>No inflated findings</b> — we won't manufacture Criticals to sell remediation</li>
+          <li><b>No compliance theater</b> — this is engineering, not a checkbox audit</li>
+          <li><b>No silent yes</b> — if evidence is missing, the answer is no until it exists</li>
+        </ul></div>
+    </div>
+  </section>
+
+  <!-- ===== Gemini AI Oracle (FAQ) ===== -->
+  <section class="card tab-panel" role="tabpanel" id="panel-oracle" aria-labelledby="tab-oracle" hidden>
+    <div class="panel-head">
+      <p class="kicker">Gemini AI Oracle // Straight Answers</p>
+      <h2>Query the oracle.</h2>
+      <p>Select a question. Answers are fixed, reviewed text — the oracle does not improvise, and neither do the gates.</p>
+    </div>
+    <div class="oracle-grid">
+      <div class="oracle-qs" id="oracleQs" role="group" aria-label="Oracle questions"></div>
+      <div class="oracle-a" aria-live="polite">
+        <span class="oa-label">ORACLE RESPONSE</span>
+        <h3 id="oracleTitle">Awaiting query</h3>
+        <p id="oracleAnswer">Choose a question on the left and the answer appears here — plain, calibrated, and the same every time you ask.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Science Systems (thresholds) ===== -->
+  <section class="card tab-panel" role="tabpanel" id="panel-science" aria-labelledby="tab-science" hidden>
+    <div class="panel-head">
+      <p class="kicker">Science Systems // Gate Thresholds</p>
+      <h2>The numbers behind the refusal.</h2>
+      <p>Control theory and state estimation, applied as hard thresholds. These are the same limits running in the Nexus HUD Core demo — change an input there and watch entropy move here in the header.</p>
+    </div>
+    <table class="thresh">
+      <thead><tr><th>Check</th><th>Threshold</th><th>Why it exists</th></tr></thead>
+      <tbody>
+        <tr><td>Authorization</td><td class="tv">WRITTEN SCOPE</td><td>Nothing runs unscoped, however clean the data looks. The boundary is the product.</td></tr>
+        <tr><td>Evidence floor</td><td class="tv">n ≥ 5</td><td>Below five samples, one manipulated point can drag the decision. The gate won't guess.</td></tr>
+        <tr><td>Source independence</td><td class="tv">≥ 2 SOURCES</td><td>One source is one opinion — and one point of manipulation. Independent sources don't share a failure mode.</td></tr>
+        <tr><td>Input integrity</td><td class="tv">0 POISONING FLAGS</td><td>Suspected poisoning quarantines the input instead of obeying it. 6 of 9 historical rejects came from here.</td></tr>
+        <tr><td>Drift limit</td><td class="tv">≤ 35%</td><td>When a source no longer resembles its own history, its newest data stops being evidence. 3 of 9 rejects.</td></tr>
+        <tr><td>Severity calibration</td><td class="tv">28 RULES</td><td>Attribute only the moving term; ceilings set by the attacker set; self-help bounds severity.</td></tr>
+        <tr><td>Detection proof</td><td class="tv">REPLAY REQUIRED</td><td>A control that has never failed a replay test has never been tested. Findings close only when the replay passes.</td></tr>
+      </tbody>
+    </table>
+    <p class="proof-note">// thresholds are starting defaults, tuned per engagement and fixed in the written scope before work begins.</p>
+  </section>
+
+  <!-- ===== Workspace Hub (pricing + contact) ===== -->
+  <section class="card tab-panel" role="tabpanel" id="panel-workspace" aria-labelledby="tab-workspace" hidden>
+    <div class="panel-head">
+      <p class="kicker">Workspace Hub // Pricing</p>
+      <h2>Start with a pilot. Earn the rest.</h2>
+      <p>Starting pilot offers — final quote is fixed in writing after a short scope call, before any work begins. No open-ended hourly billing.</p>
+    </div>
+    <div class="price-grid">
+      <div class="tier">
+        <span class="t-name">Pilot</span>
+        <div class="t-price">$499 <small>fixed</small></div>
+        <div class="t-from">starting pilot offer · one gate, one workflow</div>
+        <p>Prove the gate on your highest-risk decision before committing to anything bigger.</p>
+        <ul>
+          <li>One verification gate designed &amp; implemented</li>
+          <li>Evidence floor + refusal reasons, in writing</li>
+          <li>Test suite covering accept <em>and</em> refuse paths</li>
+          <li>Plain-English report: what it catches, what it doesn't</li>
+          <li>Two-week turnaround from signed scope</li>
+        </ul>
+        <a class="btn btn-ghost" href="mailto:clarkt637956@gmail.com?subject=MetaGuard%20pilot%20%E2%80%94%20scope%20call&amp;body=Hello%20MetaGuard%20team%2C%0A%0AI%27d%20like%20a%20scope%20call%20for%20a%20MetaGuard%20pilot.%0A%0AThe%20decision%20I%20want%20gated%3A%20%0AMy%20business%2Fsystem%3A%20%0A%0AThanks">Book a pilot scope call</a>
+      </div>
+      <div class="tier featured">
+        <span class="t-name">Monthly Guard</span>
+        <div class="t-price">$1,500<small>/mo</small></div>
+        <div class="t-from">starting pilot offer · cancel anytime</div>
+        <p>Ongoing gates, replay-tested detection, and a monthly calibrated report — for operators who act on data every day.</p>
+        <ul>
+          <li>Up to three active gates maintained &amp; tuned</li>
+          <li>Monthly replay tests against emulated attacks</li>
+          <li>Agent guardrail reviews as your workflows change</li>
+          <li>Severity-calibrated monthly report</li>
+          <li>Refusal log review — every "no" explained</li>
+        </ul>
+        <a class="btn btn-mint" href="mailto:clarkt637956@gmail.com?subject=MetaGuard%20Monthly%20Guard%20%E2%80%94%20scope%20call&amp;body=Hello%20MetaGuard%20team%2C%0A%0AI%27m%20interested%20in%20Monthly%20Guard.%0A%0AWhat%20I%20run%3A%20%0AWhere%20bad%20data%20or%20agents%20could%20hurt%20me%3A%20%0A%0AThanks">Start with a scope call</a>
+      </div>
+      <div class="tier">
+        <span class="t-name">Custom</span>
+        <div class="t-price">Scoped</div>
+        <div class="t-from">fixed quote after scope call</div>
+        <p>Purple-team emulation, multi-system audits, or a guardrail architecture for a product you're shipping.</p>
+        <ul>
+          <li>Written scope, targets &amp; time-box agreed first</li>
+          <li>Lab or published-scope emulation only</li>
+          <li>Protagonist/antagonist review of every strategy</li>
+          <li>Findings close only when the replay passes</li>
+          <li>Calibrated report your team can act on</li>
+        </ul>
+        <a class="btn btn-ghost" href="mailto:clarkt637956@gmail.com?subject=MetaGuard%20custom%20engagement%20%E2%80%94%20scope%20call&amp;body=Hello%20MetaGuard%20team%2C%0A%0AI%27d%20like%20to%20scope%20a%20custom%20MetaGuard%20engagement.%0A%0AWhat%20I%20need%3A%20%0AWhat%20I%20own%20%2F%20can%20authorize%3A%20%0A%0AThanks">Scope a custom engagement</a>
+      </div>
+    </div>
+    <p class="price-note">Prices above are starting pilot offers, not a rate card. Every engagement is quoted fixed after the scope call — if the honest answer is "you don't need this yet," you'll hear that instead of a pitch.</p>
+
+    <div class="cta">
+      <p class="kicker">Start Here</p>
+      <h2>Put a gate in front of your riskiest decision.</h2>
+      <p>One pilot, one workflow, fixed price, two weeks. If the gate never refuses anything, you'll know it's decoration — and so will we.</p>
+      <a class="btn btn-mint" href="mailto:clarkt637956@gmail.com?subject=MetaGuard%20pilot%20%E2%80%94%20scope%20call&amp;body=Hello%20MetaGuard%20team%2C%0A%0AI%27d%20like%20a%20scope%20call%20for%20a%20MetaGuard%20pilot.%0A%0AThe%20decision%20I%20want%20gated%3A%20%0AMy%20business%2Fsystem%3A%20%0A%0AThanks">Email MetaGuard to book a scope call</a>
+      <p class="who">METAGUARD CYBER SYSTEMS · GOLDEN VALLEY, AZ<br>
+      <a href="mailto:clarkt637956@gmail.com">clarkt637956@gmail.com</a></p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot">
+      <span>METAGUARD CYBER SYSTEMS // QEN NEXUS MASTER UI</span>
+      <span id="footStatus">STATUS: FAIL-CLOSED · AUTHORIZED SCOPE · LAB ONLY</span>
+      <button class="crt-btn" id="crtToggle" type="button" aria-pressed="false">CRT Scanlines: Off</button>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- tabs ---------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  function selectTab(tab, focus){
+    tabs.forEach(function(t){
+      var on = t === tab;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function(tab, i){
+    tab.addEventListener("click", function(){ selectTab(tab, false); });
+    tab.addEventListener("keydown", function(e){
+      var j = null;
+      if (e.key === "ArrowRight") j = (i + 1) % tabs.length;
+      else if (e.key === "ArrowLeft") j = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === "Home") j = 0;
+      else if (e.key === "End") j = tabs.length - 1;
+      if (j !== null){ e.preventDefault(); selectTab(tabs[j], true); }
+    });
+  });
+  selectTab(document.getElementById("tab-hud"), false);
+  document.querySelectorAll("[data-goto]").forEach(function(el){
+    el.addEventListener("click", function(){
+      selectTab(document.getElementById("tab-" + el.getAttribute("data-goto")), false);
+      document.getElementById("panel-" + el.getAttribute("data-goto")).scrollIntoView({behavior: reduced ? "auto" : "smooth", block: "start"});
+    });
+  });
+
+  /* ---------- console log ---------- */
+  var consoleBody = document.getElementById("consoleBody");
+  var logLines = [];
+  function renderLog(){
+    consoleBody.innerHTML = logLines.map(function(l){
+      return "<div class='" + l[0] + "'>" + (l[1] || "&nbsp;") + "</div>";
+    }).join("") + "<div><span class='caret'></span></div>";
+  }
+  function log(cls, html){ logLines.push([cls, html]); if (logLines.length > 14) logLines.shift(); renderLog(); }
+  var boot = [
+    ["p","$ metaguard gate --check listing-price"],
+    ["","  authorization .... <span class='ok'>written scope on file</span>"],
+    ["","  evidence ......... <span class='val'>n=8</span> across <span class='val'>3</span> independent sources"],
+    ["","  integrity ........ <span class='ok'>no poisoning indicators</span>"],
+    ["","  drift ............ <span class='val'>12%</span> (limit 35%)"],
+    ["ok","  VERDICT: ACCEPT — proceed, decision logged"],
+    ["",""],
+    ["p","$ metaguard gate --check agent-action"],
+    ["","  evidence ......... <span class='val'>n=2</span> <span class='warn'>(floor n&gt;=5)</span>"],
+    ["","  integrity ........ <span class='bad'>poisoning indicators present</span>"],
+    ["bad","  VERDICT: REJECT — fail-closed, reasons named"]
+  ];
+  if (reduced){ logLines = boot.slice(); renderLog(); }
+  else {
+    renderLog();
+    var bi = 0;
+    var bt = setInterval(function(){
+      log(boot[bi][0], boot[bi][1]); bi++;
+      if (bi >= boot.length) clearInterval(bt);
+    }, 300);
+  }
+
+  /* ---------- gate demo + live stats ---------- */
+  var samples = document.getElementById("samples"), sources = document.getElementById("sources"),
+      drift = document.getElementById("drift"),
+      samplesOut = document.getElementById("samplesOut"), sourcesOut = document.getElementById("sourcesOut"),
+      driftOut = document.getElementById("driftOut"),
+      authYes = document.getElementById("authYes"), authNo = document.getElementById("authNo"),
+      integClean = document.getElementById("integClean"), integBad = document.getElementById("integBad"),
+      verdict = document.getElementById("verdict"), verdictWord = document.getElementById("verdictWord"),
+      verdictText = document.getElementById("verdictText"), checkList = document.getElementById("checkList"),
+      entropyVal = document.getElementById("entropyVal"), signalsVal = document.getElementById("signalsVal"),
+      hhStatus = document.getElementById("hhStatus"), footStatus = document.getElementById("footStatus");
+
+  var state = { auth: true, integrity: true, role: "admin" };
+  var signals = 138;
+
+  function setStatus(msg, warn){
+    hhStatus.textContent = msg;
+    hhStatus.className = "hh-status" + (warn ? " warn" : "");
+  }
+  function updateStats(){
+    var n = parseInt(samples.value,10), src = parseInt(sources.value,10), dr = parseInt(drift.value,10);
+    var entropy = dr * 0.6 + (14 - n) * 1.2 + (4 - src) * 4 + (state.auth ? 0 : 18) + (state.integrity ? 0 : 22);
+    entropy = Math.max(2, Math.min(98, entropy));
+    entropyVal.textContent = entropy.toFixed(1) + "%";
+    signalsVal.textContent = String(signals);
+  }
+  function syncOutputs(){
+    samplesOut.textContent = samples.value;
+    sourcesOut.textContent = sources.value;
+    driftOut.textContent = drift.value + "%";
+    updateStats();
+  }
+  function syncSeg(){
+    authYes.setAttribute("aria-pressed", state.auth ? "true" : "false");
+    authNo.setAttribute("aria-pressed", state.auth ? "false" : "true");
+    integClean.setAttribute("aria-pressed", state.integrity ? "true" : "false");
+    integBad.setAttribute("aria-pressed", state.integrity ? "false" : "true");
+    updateStats();
+  }
+  function clearPresets(){
+    document.querySelectorAll(".preset").forEach(function(p){ p.setAttribute("aria-pressed","false"); });
+  }
+  [samples, sources, drift].forEach(function(el){
+    el.addEventListener("input", function(){ syncOutputs(); clearPresets(); });
+  });
+  authYes.addEventListener("click", function(){ state.auth = true; syncSeg(); clearPresets(); });
+  authNo.addEventListener("click", function(){ state.auth = false; syncSeg(); clearPresets(); });
+  integClean.addEventListener("click", function(){ state.integrity = true; syncSeg(); clearPresets(); });
+  integBad.addEventListener("click", function(){ state.integrity = false; syncSeg(); clearPresets(); });
+
+  var presets = {
+    clean:   { label:"clean listing",    samples: 8,  sources: 3, drift: 12, auth: true,  integrity: true  },
+    thin:    { label:"thin evidence",    samples: 2,  sources: 1, drift: 9,  auth: true,  integrity: true  },
+    poison:  { label:"poisoned feed",    samples: 9,  sources: 3, drift: 15, auth: true,  integrity: false },
+    drift:   { label:"drifting source",  samples: 7,  sources: 2, drift: 58, auth: true,  integrity: true  },
+    noscope: { label:"no authorization", samples: 10, sources: 4, drift: 8,  auth: false, integrity: true  }
+  };
+  function applyPreset(key){
+    var p = presets[key]; if (!p) return;
+    samples.value = p.samples; sources.value = p.sources; drift.value = p.drift;
+    state.auth = p.auth; state.integrity = p.integrity;
+    syncOutputs(); syncSeg(); clearPresets();
+    var btn = document.querySelector(".preset[data-preset='" + key + "']");
+    if (btn) btn.setAttribute("aria-pressed","true");
+  }
+  document.querySelectorAll(".preset").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      applyPreset(btn.getAttribute("data-preset"));
+      runGate(presets[btn.getAttribute("data-preset")].label);
+    });
+  });
+
+  function runGate(label){
+    var n = parseInt(samples.value,10), src = parseInt(sources.value,10), dr = parseInt(drift.value,10);
+    var checks = [
+      { name:"Authorization", pass: state.auth,
+        ok:"written scope on file — work may proceed",
+        fail:"no written scope. Nothing runs unscoped, however clean the data looks." },
+      { name:"Evidence floor", pass: n >= 5,
+        ok:"n=" + n + " clears the n≥5 floor",
+        fail:"n=" + n + " is below the n≥5 floor. Go get more evidence; the gate won't guess." },
+      { name:"Source independence", pass: src >= 2,
+        ok: src + " independent sources — no single point of manipulation",
+        fail:"one source is one opinion. A second independent source is required." },
+      { name:"Input integrity", pass: state.integrity,
+        ok:"no poisoning indicators in the input",
+        fail:"poisoning suspected. Input quarantined, not obeyed." },
+      { name:"Drift limit", pass: dr <= 35,
+        ok:"drift " + dr + "% is within the 35% limit",
+        fail:"drift " + dr + "% exceeds the 35% limit. The source no longer resembles its own history." }
+    ];
+    var failed = checks.filter(function(c){ return !c.pass; });
+    checkList.innerHTML = checks.map(function(c){
+      return "<li><span class='mark " + (c.pass ? "pass" : "fail") + "'>" + (c.pass ? "PASS" : "FAIL") +
+        "</span><span><b>" + c.name + "</b> — " + (c.pass ? c.ok : c.fail) + "</span></li>";
+    }).join("");
+    signals += checks.length;
+    updateStats();
+    if (failed.length === 0){
+      verdict.className = "verdict accept";
+      verdictWord.textContent = "ACCEPT";
+      verdictText.textContent = "Every check cleared. Proceed — and the decision, inputs, and evidence are logged so it can be replayed later.";
+      setStatus("// verdict ACCEPT · " + signals + " signals processed · decision logged", false);
+      footStatus.textContent = "STATUS: GATE OPEN · LAST VERDICT ACCEPT · FAIL-CLOSED ARMED";
+      log("ok", "  VERDICT [" + (label || "manual") + "]: ACCEPT — proceed, decision logged");
+    } else {
+      verdict.className = "verdict reject";
+      verdictWord.textContent = "REJECT";
+      verdictText.textContent = "Fail-closed. " + failed.length + (failed.length === 1 ? " check" : " checks") +
+        " failed: " + failed.map(function(c){ return c.name.toLowerCase(); }).join(", ") +
+        ". Fix the named cause and run it again — the gate doesn't negotiate.";
+      setStatus("// verdict REJECT · failed: " + failed.map(function(c){ return c.name.toLowerCase(); }).join(", "), true);
+      footStatus.textContent = "STATUS: GATE CLOSED · LAST VERDICT REJECT · REASONS NAMED";
+      log("bad", "  VERDICT [" + (label || "manual") + "]: REJECT — " +
+        failed.map(function(c){ return c.name.toLowerCase(); }).join(", "));
+    }
+    return failed.length === 0;
+  }
+  document.getElementById("runGate").addEventListener("click", function(){ runGate("manual"); });
+
+  /* ---------- execute all protocols ---------- */
+  var executeBtn = document.getElementById("executeAll");
+  var executing = false;
+  executeBtn.addEventListener("click", function(){
+    if (executing) return;
+    selectTab(document.getElementById("tab-hud"), false);
+    if (state.role !== "admin"){
+      setStatus("// EXECUTE denied — regular user role lacks protocol access (RBAC)", true);
+      log("warn", "$ execute-all --protocols");
+      log("bad", "  DENIED — regular user role. Admin access required.");
+      document.getElementById("panel-hud").scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"start"});
+      return;
+    }
+    executing = true;
+    executeBtn.disabled = true;
+    executeBtn.textContent = "Executing Protocols…";
+    log("p", "$ execute-all --protocols --fail-closed");
+    var order = ["clean","thin","poison","drift","noscope","clean"];
+    var stepMs = reduced ? 0 : 700;
+    order.forEach(function(key, i){
+      setTimeout(function(){
+        applyPreset(key);
+        runGate(presets[key].label);
+        if (i === order.length - 1){
+          executing = false;
+          executeBtn.disabled = false;
+          executeBtn.textContent = "▶ Execute All Protocols";
+          setStatus("// all protocols executed · clean state restored · " + signals + " signals", false);
+          log("ok", "$ protocol sweep complete — gate restored to clean ACCEPT state");
+        }
+      }, stepMs * (i + 1));
+    });
+    document.getElementById("panel-hud").scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"start"});
+  });
+
+  /* ---------- identity / RBAC ---------- */
+  var roleToggle = document.getElementById("roleToggle"), rbacToggle = document.getElementById("rbacToggle"),
+      rbacPanel = document.getElementById("rbacPanel"), rbacGrid = document.getElementById("rbacGrid"),
+      roleBadge = document.getElementById("roleBadge"), roleLine = document.getElementById("roleLine");
+  var permissions = [
+    ["Execute all protocols", true, false],
+    ["Run gate demo", true, true],
+    ["Modify gate thresholds", true, false],
+    ["View refusal log", true, true],
+    ["Manage RBAC roles", true, false],
+    ["Book pilot / pricing", true, true]
+  ];
+  function renderRbac(){
+    var admin = state.role === "admin";
+    rbacGrid.innerHTML = permissions.map(function(p){
+      var allowed = admin ? p[1] : p[2];
+      return "<div>" + (allowed ? "<b>✓ ALLOW</b>" : "<b class='no'>✕ DENY</b>") + " — " + p[0] + "</div>";
+    }).join("");
+  }
+  roleToggle.addEventListener("click", function(){
+    var toUser = state.role === "admin";
+    state.role = toUser ? "user" : "admin";
+    roleToggle.textContent = toUser ? "Return to Admin Role" : "Test as Regular User";
+    roleToggle.setAttribute("aria-pressed", toUser ? "true" : "false");
+    roleBadge.textContent = toUser ? "Regular User" : "Admin";
+    roleBadge.className = "role-badge" + (toUser ? " user" : "");
+    roleLine.textContent = toUser ? "Regular User Role // Limited Access" : "Admin Role // Full Protocol Access";
+    renderRbac();
+    setStatus(toUser ? "// role switched — regular user view (execute + thresholds locked)"
+                     : "// role restored — admin, full protocol access", toUser);
+    log("warn", "$ role --switch " + (toUser ? "regular-user" : "admin"));
+  });
+  rbacToggle.addEventListener("click", function(){
+    var open = rbacPanel.hidden;
+    rbacPanel.hidden = !open;
+    rbacToggle.setAttribute("aria-pressed", open ? "true" : "false");
+    rbacToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) renderRbac();
+  });
+  renderRbac();
+
+  /* ---------- oracle FAQ ---------- */
+  var faqs = [
+    ["I'm a small seller, not a tech company. Is this for me?",
+     "Yes — the verification gate was built for exactly that. If you price, list, or buy based on marketplace data, one poisoned or thin data point can cost real money. The pilot puts an evidence floor under that one decision and refuses to act below it."],
+    ["What does \"fail-closed\" actually mean for my business?",
+     "When the gate can't verify, it stops the action instead of letting it through — and tells you why: not enough samples, sources disagree, drift too high. You lose a few minutes gathering evidence instead of losing money on a bad decision. Every refusal is logged with its reason."],
+    ["Will you test systems I don't own?",
+     "No. Testing runs only inside a written scope you own, a published bug-bounty scope, or an isolated lab. That boundary is non-negotiable — it's also what makes the results defensible if anyone ever asks how they were obtained."],
+    ["How is this different from a normal security audit?",
+     "Two ways. First, every control ships with a replay test that can fail it — you don't just get findings, you get proof the fix holds. Second, severity is calibrated by a 28-rule table, so a finding is rated by what an attacker can actually reach, not by how scary it sounds in a headline."],
+    ["What do you need from me to start a pilot?",
+     "One decision you want gated, and thirty minutes for a scope call. From there: written scope, fixed price, two-week turnaround, and a report that says plainly what the gate catches and what it doesn't."],
+    ["Who is behind MetaGuard?",
+     "MetaGuard Cyber Systems, based in Golden Valley, Arizona — independent systems development and cybersecurity research in control theory, state estimation, and verification architecture. The gates on this page run on our own systems first; the proof numbers in the Harmonic Matrix are from those runs."]
+  ];
+  var oracleQs = document.getElementById("oracleQs"),
+      oracleTitle = document.getElementById("oracleTitle"),
+      oracleAnswer = document.getElementById("oracleAnswer");
+  faqs.forEach(function(f, i){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "oracle-q"; b.textContent = f[0];
+    b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", function(){
+      oracleQs.querySelectorAll(".oracle-q").forEach(function(q){ q.setAttribute("aria-pressed","false"); });
+      b.setAttribute("aria-pressed","true");
+      oracleTitle.textContent = f[0];
+      oracleAnswer.textContent = f[1];
+      signals += 1; updateStats();
+    });
+    oracleQs.appendChild(b);
+  });
+
+  /* ---------- CRT toggle ---------- */
+  var crtToggle = document.getElementById("crtToggle");
+  crtToggle.addEventListener("click", function(){
+    var on = document.body.classList.toggle("crt");
+    crtToggle.setAttribute("aria-pressed", on ? "true" : "false");
+    crtToggle.textContent = "CRT Scanlines: " + (on ? "On" : "Off");
+  });
+
+  syncOutputs(); syncSeg(); updateStats();
+})();
+</script>
+</body>
+</html>
