@@ -337,7 +337,7 @@
         <button class="execute-btn" id="executeAll" type="button">▶ Execute All Protocols</button>
         <div class="live-stats" aria-label="Live session stats">
           <div><span>System Entropy</span><b id="entropyVal">18.4%</b></div>
-          <div><span>Total Signals</span><b id="signalsVal">138</b></div>
+          <div><span>Total Signals</span><b id="signalsVal">64,598</b></div>
         </div>
         <p class="hh-status" id="hhStatus" aria-live="polite">// gate armed · fail-closed · authorized scope only</p>
       </div>
@@ -397,7 +397,7 @@
     </div>
 
     <div class="stats">
-      <div class="stat"><b>138</b><span>gate epochs run — 129 accepted, 9 rejected</span></div>
+      <div class="stat"><b>64,598</b><span>proofing epochs run as of Dec 19, 2026, 21:54 MST — 58,765 accepted, 5,833 rejected fail-closed, zero false accepts (synthetic scenarios)</span></div>
       <div class="stat"><b>86<em>/86</em></b><span>verification-gate tests passing</span></div>
       <div class="stat"><b>n<em>≥5</em></b><span>evidence floor before any price is trusted</span></div>
       <div class="stat"><b>28</b><span>severity-calibration rules behind every report</span></div>
@@ -545,9 +545,9 @@
       <p>Internal test results from MetaGuard's own systems — the same gates offered here, run against our own work first. No client logos, no invented numbers.</p>
     </div>
     <div class="proof-grid">
-      <div class="proof"><div class="big">129<em> / </em>9</div>
-        <h3>Accepted vs. Rejected Across 138 Epochs</h3>
-        <p>The MetaGuard gate ran 138 decision epochs and refused 9 of them — 6 for poisoning indicators, 3 for drift. A gate that never rejects is decoration; this one rejects.</p></div>
+      <div class="proof"><div class="big">58,765<em> / </em>5,833</div>
+        <h3>Accepted vs. Rejected Across 64,598 Proofing Epochs</h3>
+        <p>As of Dec 19, 2026, 21:54 MST, the MetaGuard gate had run 64,598 proofing epochs (synthetic scenarios) and refused 5,833 of them fail-closed, with zero false accepts in the 64,460-row ledger scan. Ledger reject breakdown: 2,588 poisoning, 1,985 drift, 1,251 no-authorization. The run began from a 138-epoch seed ledger (129 accepted, 9 rejected). A gate that never rejects is decoration; this one rejects. Counts move about one epoch per second while the stream runs.</p></div>
       <div class="proof"><div class="big">86<em>/86</em></div>
         <h3>Verification-Gate Tests Passing</h3>
         <p>The Verity gate's full test suite passes 86 of 86 — including the refusal paths, which are tested as deliberately as the accept paths.</p></div>
@@ -559,10 +559,11 @@
         <p>Every audit finding is rated against a 28-rule table built from real triage: attribute only the moving term, ceilings set by the attacker set, self-help bounds severity.</p></div>
     </div>
     <div class="bars" aria-label="Epoch outcome chart">
-      <div class="bar-row"><span class="bl">EPOCHS ACCEPTED</span><div class="bar-track"><div class="bar-fill" style="width:93.5%"></div></div><span class="bv">129 / 138</span></div>
-      <div class="bar-row"><span class="bl">EPOCHS REJECTED</span><div class="bar-track"><div class="bar-fill red" style="width:6.5%"></div></div><span class="bv">9 / 138</span></div>
-      <div class="bar-row"><span class="bl">REJECTS — POISONING</span><div class="bar-track"><div class="bar-fill amber" style="width:66.7%"></div></div><span class="bv">6 / 9</span></div>
-      <div class="bar-row"><span class="bl">REJECTS — DRIFT</span><div class="bar-track"><div class="bar-fill amber" style="width:33.3%"></div></div><span class="bv">3 / 9</span></div>
+      <div class="bar-row"><span class="bl">EPOCHS ACCEPTED</span><div class="bar-track"><div class="bar-fill" style="width:91.0%"></div></div><span class="bv">58,765 / 64,598</span></div>
+      <div class="bar-row"><span class="bl">EPOCHS REJECTED</span><div class="bar-track"><div class="bar-fill red" style="width:9.0%"></div></div><span class="bv">5,833 / 64,598</span></div>
+      <div class="bar-row"><span class="bl">REJECTS — POISONING</span><div class="bar-track"><div class="bar-fill amber" style="width:44.4%"></div></div><span class="bv">2,588 / 5,824 ledger rejects</span></div>
+      <div class="bar-row"><span class="bl">REJECTS — DRIFT</span><div class="bar-track"><div class="bar-fill amber" style="width:34.1%"></div></div><span class="bv">1,985 / 5,824 ledger rejects</span></div>
+      <div class="bar-row"><span class="bl">REJECTS — NO AUTHORIZATION</span><div class="bar-track"><div class="bar-fill amber" style="width:21.5%"></div></div><span class="bv">1,251 / 5,824 ledger rejects</span></div>
       <div class="bar-row"><span class="bl">GATE TESTS PASSING</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bv">86 / 86</span></div>
     </div>
     <p class="proof-note">// internal measurements, re-runnable on request during a pilot. If a number can't be reproduced, it doesn't go on this page.</p>
@@ -617,8 +618,8 @@
       <p>A security service that oversells itself is the first thing its own gate should reject.</p>
     </div>
     <div class="bars" aria-label="Gate performance summary">
-      <div class="bar-row"><span class="bl">ACCEPT RATE (138 EPOCHS)</span><div class="bar-track"><div class="bar-fill" style="width:93.5%"></div></div><span class="bv">93.5%</span></div>
-      <div class="bar-row"><span class="bl">FAIL-CLOSED REJECT RATE</span><div class="bar-track"><div class="bar-fill red" style="width:6.5%"></div></div><span class="bv">6.5%</span></div>
+      <div class="bar-row"><span class="bl">ACCEPT RATE (64,598 EPOCHS, DEC 19 21:54 MST)</span><div class="bar-track"><div class="bar-fill" style="width:91.0%"></div></div><span class="bv">91.0%</span></div>
+      <div class="bar-row"><span class="bl">FAIL-CLOSED REJECT RATE</span><div class="bar-track"><div class="bar-fill red" style="width:9.0%"></div></div><span class="bv">9.0%</span></div>
       <div class="bar-row"><span class="bl">TEST SUITE PASS RATE</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bv">100%</span></div>
     </div>
     <div class="limits">
@@ -832,7 +833,7 @@
       hhStatus = document.getElementById("hhStatus"), footStatus = document.getElementById("footStatus");
 
   var state = { auth: true, integrity: true, role: "admin" };
-  var signals = 138;
+  var signals = 64598;
 
   function setStatus(msg, warn){
     hhStatus.textContent = msg;
@@ -843,7 +844,7 @@
     var entropy = dr * 0.6 + (14 - n) * 1.2 + (4 - src) * 4 + (state.auth ? 0 : 18) + (state.integrity ? 0 : 22);
     entropy = Math.max(2, Math.min(98, entropy));
     entropyVal.textContent = entropy.toFixed(1) + "%";
-    signalsVal.textContent = String(signals);
+    signalsVal.textContent = signals.toLocaleString("en-US");
   }
   function syncOutputs(){
     samplesOut.textContent = samples.value;
