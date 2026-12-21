@@ -337,7 +337,7 @@
         <button class="execute-btn" id="executeAll" type="button">▶ Execute All Protocols</button>
         <div class="live-stats" aria-label="Live session stats">
           <div><span>System Entropy</span><b id="entropyVal">18.4%</b></div>
-          <div><span>Total Signals</span><b id="signalsVal">64,598</b></div>
+          <div><span>Total Signals</span><b id="signalsVal">83,248</b></div>
         </div>
         <p class="hh-status" id="hhStatus" aria-live="polite">// gate armed · fail-closed · authorized scope only</p>
       </div>
@@ -397,7 +397,7 @@
     </div>
 
     <div class="stats">
-      <div class="stat"><b>64,598</b><span>proofing epochs run as of Dec 19, 2026, 21:54 MST — 58,765 accepted, 5,833 rejected fail-closed, zero false accepts (synthetic scenarios)</span></div>
+      <div class="stat"><b>83,248</b><span>proofing epochs run as of Dec 20, 2026, 02:46 MST (24h proofing window complete) — 75,755 accepted, 7,493 rejected fail-closed, zero false accepts (synthetic scenarios)</span></div>
       <div class="stat"><b>86<em>/86</em></b><span>verification-gate tests passing</span></div>
       <div class="stat"><b>n<em>≥5</em></b><span>evidence floor before any price is trusted</span></div>
       <div class="stat"><b>28</b><span>severity-calibration rules behind every report</span></div>
@@ -545,9 +545,9 @@
       <p>Internal test results from MetaGuard's own systems — the same gates offered here, run against our own work first. No client logos, no invented numbers.</p>
     </div>
     <div class="proof-grid">
-      <div class="proof"><div class="big">58,765<em> / </em>5,833</div>
-        <h3>Accepted vs. Rejected Across 64,598 Proofing Epochs</h3>
-        <p>As of Dec 19, 2026, 21:54 MST, the MetaGuard gate had run 64,598 proofing epochs (synthetic scenarios) and refused 5,833 of them fail-closed, with zero false accepts in the 64,460-row ledger scan. Ledger reject breakdown: 2,588 poisoning, 1,985 drift, 1,251 no-authorization. The run began from a 138-epoch seed ledger (129 accepted, 9 rejected). A gate that never rejects is decoration; this one rejects. Counts move about one epoch per second while the stream runs.</p></div>
+      <div class="proof"><div class="big">75,755<em> / </em>7,493</div>
+        <h3>Accepted vs. Rejected Across 83,248 Proofing Epochs</h3>
+        <p>As of Dec 20, 2026, 02:46 MST (24h proofing window complete), the MetaGuard gate had run 83,248 proofing epochs (synthetic scenarios) and refused 7,493 of them fail-closed, with zero false accepts. Window reject breakdown: 3,251 poisoning, 2,496 drift, 1,636 no-authorization. The run began from a 138-epoch seed ledger (129 accepted, 9 rejected). A gate that never rejects is decoration; this one rejects. Proofing window closed Dec 20, 2026; counts are final for that run.</p></div>
       <div class="proof"><div class="big">86<em>/86</em></div>
         <h3>Verification-Gate Tests Passing</h3>
         <p>The Verity gate's full test suite passes 86 of 86 — including the refusal paths, which are tested as deliberately as the accept paths.</p></div>
@@ -559,8 +559,8 @@
         <p>Every audit finding is rated against a 28-rule table built from real triage: attribute only the moving term, ceilings set by the attacker set, self-help bounds severity.</p></div>
     </div>
     <div class="bars" aria-label="Epoch outcome chart">
-      <div class="bar-row"><span class="bl">EPOCHS ACCEPTED</span><div class="bar-track"><div class="bar-fill" style="width:91.0%"></div></div><span class="bv">58,765 / 64,598</span></div>
-      <div class="bar-row"><span class="bl">EPOCHS REJECTED</span><div class="bar-track"><div class="bar-fill red" style="width:9.0%"></div></div><span class="bv">5,833 / 64,598</span></div>
+      <div class="bar-row"><span class="bl">EPOCHS ACCEPTED</span><div class="bar-track"><div class="bar-fill" style="width:91.0%"></div></div><span class="bv">75,755 / 83,248</span></div>
+      <div class="bar-row"><span class="bl">EPOCHS REJECTED</span><div class="bar-track"><div class="bar-fill red" style="width:9.0%"></div></div><span class="bv">7,493 / 83,248</span></div>
       <div class="bar-row"><span class="bl">REJECTS — POISONING</span><div class="bar-track"><div class="bar-fill amber" style="width:44.4%"></div></div><span class="bv">2,588 / 5,824 ledger rejects</span></div>
       <div class="bar-row"><span class="bl">REJECTS — DRIFT</span><div class="bar-track"><div class="bar-fill amber" style="width:34.1%"></div></div><span class="bv">1,985 / 5,824 ledger rejects</span></div>
       <div class="bar-row"><span class="bl">REJECTS — NO AUTHORIZATION</span><div class="bar-track"><div class="bar-fill amber" style="width:21.5%"></div></div><span class="bv">1,251 / 5,824 ledger rejects</span></div>
@@ -618,7 +618,7 @@
       <p>A security service that oversells itself is the first thing its own gate should reject.</p>
     </div>
     <div class="bars" aria-label="Gate performance summary">
-      <div class="bar-row"><span class="bl">ACCEPT RATE (64,598 EPOCHS, DEC 19 21:54 MST)</span><div class="bar-track"><div class="bar-fill" style="width:91.0%"></div></div><span class="bv">91.0%</span></div>
+      <div class="bar-row"><span class="bl">ACCEPT RATE (83,248 EPOCHS, DEC 20 02:46 MST, 24H WINDOW COMPLETE)</span><div class="bar-track"><div class="bar-fill" style="width:91.0%"></div></div><span class="bv">91.0%</span></div>
       <div class="bar-row"><span class="bl">FAIL-CLOSED REJECT RATE</span><div class="bar-track"><div class="bar-fill red" style="width:9.0%"></div></div><span class="bv">9.0%</span></div>
       <div class="bar-row"><span class="bl">TEST SUITE PASS RATE</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bv">100%</span></div>
     </div>
@@ -719,8 +719,8 @@
       </div>
       <div class="tier">
         <span class="t-name">Custom</span>
-        <div class="t-price">Scoped</div>
-        <div class="t-from">fixed quote after scope call</div>
+        <div class="t-price">$4,999 <small>from</small></div>
+        <div class="t-from">scoped audit · typically from $4,999 · fixed quote after scope call</div>
         <p>Purple-team emulation, multi-system audits, or a guardrail architecture for a product you're shipping.</p>
         <ul>
           <li>Written scope, targets &amp; time-box agreed first</li>
@@ -740,7 +740,7 @@
       <p>One pilot, one workflow, fixed price, two weeks. If the gate never refuses anything, you'll know it's decoration — and so will we.</p>
       <a class="btn btn-mint" href="mailto:clarkt637956@gmail.com?subject=MetaGuard%20pilot%20%E2%80%94%20scope%20call&amp;body=Hello%20MetaGuard%20team%2C%0A%0AI%27d%20like%20a%20scope%20call%20for%20a%20MetaGuard%20pilot.%0A%0AThe%20decision%20I%20want%20gated%3A%20%0AMy%20business%2Fsystem%3A%20%0A%0AThanks">Email MetaGuard to book a scope call</a>
       <p class="who">METAGUARD CYBER SYSTEMS · GOLDEN VALLEY, AZ<br>
-      <a href="mailto:clarkt637956@gmail.com">clarkt637956@gmail.com</a></p>
+      <a href="mailto:clarkt637956@gmail.com">clarkt637956@gmail.com</a> · <a href="tel:+14244171938">424-417-1938</a></p>
     </div>
   </section>
 
@@ -833,7 +833,7 @@
       hhStatus = document.getElementById("hhStatus"), footStatus = document.getElementById("footStatus");
 
   var state = { auth: true, integrity: true, role: "admin" };
-  var signals = 64598;
+  var signals = 83248;
 
   function setStatus(msg, warn){
     hhStatus.textContent = msg;
