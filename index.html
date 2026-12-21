@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
 <title>MetaGuard — QEN Nexus Master UI</title>
-<meta name="description" content="MetaGuard Cyber Systems builds fail-closed verification gates: detection that ships with replay tests, AI agent guardrails, and severity-calibrated audit reports. Gate proven across 83,248 proofing epochs with zero false accepts (synthetic scenarios, Dec 20, 2026). Authorized scope and lab only." />
+<meta name="description" content="MetaGuard Cyber Systems builds fail-closed verification gates with a transparent process: step-by-step gate decisions, 17 safe-canary pen tests, replay-tested detection, AI agent guardrails, and severity-calibrated audit reports. Gate proven across 83,248 proofing epochs with zero false accepts (synthetic scenarios, Dec 20, 2026). Authorized scope and lab only." />
 <meta name="copyright" content="© 2026 Metaguard Cyber Systems / Echo Lattice LLC. All rights reserved. Golden Valley, Arizona." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -314,6 +314,72 @@
   .cta .who{font-family:var(--mono);font-size:.86rem;color:var(--dim);margin:22px auto 0;line-height:1.9}
   .cta .who a{text-decoration:none;padding:4px 2px}
 
+
+  /* ---------- process detail (transparency expansion) ---------- */
+  .section-head{max-width:48em;margin:38px 0 20px}
+  .section-head h2,.section-head h3{font-size:clamp(1.2rem,3vw,1.65rem);font-weight:800;line-height:1.22;margin:0 0 9px}
+  .section-head h2 .mint,.section-head h3 .mint{color:var(--mint)}
+  .section-head p{color:var(--mut);margin:0;font-size:1.03rem}
+  .detail-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 8px}
+  .detail-grid.two{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:920px){.detail-grid,.detail-grid.two{grid-template-columns:1fr}}
+  .detail{border:1px solid var(--line-soft);border-radius:14px;padding:21px;background:rgba(4,11,22,.55)}
+  .detail .d-tag{font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;color:var(--cyan);text-transform:uppercase}
+  .detail h3,.detail h4{font-family:var(--disp);text-transform:uppercase;letter-spacing:.04em;font-size:.98rem;line-height:1.4;margin:9px 0 8px}
+  .detail p{color:var(--mut);margin:0 0 10px}
+  .detail p:last-child{margin-bottom:0}
+  .detail ul{margin:0;padding:0;list-style:none}
+  .detail li{color:var(--mut);padding:5px 0 5px 24px;position:relative}
+  .detail li::before{content:"▸";position:absolute;left:4px;color:var(--mint)}
+  .detail li b,.detail p b{color:var(--ink)}
+  .callout{border:1px solid var(--line-mint);border-radius:14px;padding:21px 23px;margin:20px 0 4px;
+    background:linear-gradient(180deg,rgba(0,255,157,.07),rgba(4,11,22,.6) 70%)}
+  .callout h3{font-size:1rem;margin:0 0 8px}
+  .callout p{color:var(--mut);margin:0}
+  .callout p b{color:var(--ink)}
+  .timeline{display:grid;gap:0;margin:0 0 8px}
+  .tl{display:grid;grid-template-columns:150px 34px 1fr;gap:16px;padding:17px 0;border-top:1px solid var(--line-soft);align-items:start}
+  .tl:first-child{border-top:none;padding-top:4px}
+  @media(max-width:700px){.tl{grid-template-columns:34px 1fr;gap:13px}.tl .when{grid-column:2;order:-1}}
+  .tl .when{font-family:var(--mono);font-size:.8rem;letter-spacing:.1em;color:var(--cyan);text-transform:uppercase;padding-top:6px}
+  .tl .n{width:32px;height:32px;border-radius:50%;border:1px solid var(--mint);color:var(--mint);font-family:var(--mono);
+    font-size:.85rem;display:flex;align-items:center;justify-content:center;background:rgba(0,255,157,.07);
+    box-shadow:0 0 12px rgba(0,255,157,.2)}
+  .tl h3,.tl h4{font-family:var(--disp);text-transform:uppercase;letter-spacing:.04em;font-size:.98rem;margin:4px 0 5px}
+  .tl p{color:var(--mut);margin:0}
+  .tl p b{color:var(--ink)}
+  .tl .you{font-family:var(--mono);font-size:.82rem;color:var(--amber);margin-top:7px}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+  .filter{font-family:var(--mono);font-size:.8rem;background:var(--panel3);color:var(--mut);border:1px solid var(--line);
+    border-radius:999px;padding:9px 15px;cursor:pointer;min-height:42px}
+  .filter:hover{color:var(--ink);border-color:var(--mint)}
+  .filter[aria-pressed="true"]{color:#02130b;background:var(--mint);border-color:var(--mint);font-weight:700}
+  .pt-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  @media(max-width:880px){.pt-grid{grid-template-columns:1fr}}
+  .pt{border:1px solid var(--line-soft);border-radius:13px;background:rgba(4,11,22,.55);padding:0;overflow:hidden}
+  .pt[hidden]{display:none}
+  .pt summary{cursor:pointer;padding:17px 19px;list-style:none;min-height:48px}
+  .pt summary::-webkit-details-marker{display:none}
+  .pt summary .pt-top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+  .pt .pt-cat{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;color:var(--cyan);text-transform:uppercase}
+  .pt .pt-id{font-family:var(--mono);font-size:.78rem;color:var(--mint);font-weight:700}
+  .pt summary h4{font-family:var(--disp);text-transform:uppercase;letter-spacing:.04em;font-size:.94rem;line-height:1.4;margin:7px 0 4px}
+  .pt summary .pt-hint{font-family:var(--mono);font-size:.76rem;color:var(--dim)}
+  .pt[open] summary .pt-hint{color:var(--mint)}
+  .pt .pt-body{padding:0 19px 18px;color:var(--mut)}
+  .pt .pt-body p{margin:0 0 10px}
+  .pt .pt-body p b{color:var(--ink)}
+  .pt .never{font-family:var(--mono);font-size:.82rem;color:var(--amber);border-top:1px solid var(--line-soft);padding-top:10px;margin:0}
+  .sev-out{border-radius:13px;border:1px solid var(--line);padding:19px 21px;background:#030a14;margin-top:16px}
+  .sev-out .v-label{font-family:var(--mono);font-size:.74rem;letter-spacing:.18em;color:var(--dim)}
+  .sev-out .sev-word{font-family:var(--disp);font-weight:900;font-size:1.9rem;line-height:1.15;margin:4px 0 6px;color:var(--mint);text-transform:uppercase}
+  .sev-out p{color:var(--mut);margin:0}
+  .checklist{list-style:none;margin:0;padding:0}
+  .checklist li{color:var(--mut);padding:8px 0 8px 30px;position:relative;border-top:1px solid var(--line-soft)}
+  .checklist li:first-child{border-top:none}
+  .checklist li::before{content:"□";position:absolute;left:2px;color:var(--mint);font-family:var(--mono)}
+  .checklist li b{color:var(--ink)}
+
   footer{padding:8px 0 calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .foot{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;justify-content:space-between;
     border-top:1px solid var(--line-soft);padding-top:20px;color:var(--dim);font-family:var(--mono);font-size:.8rem;letter-spacing:.05em}
@@ -466,6 +532,24 @@
         </div>
       </div>
     </div>
+
+    <div class="section-head">
+      <p class="kicker">Process // Step by Step</p>
+      <h2>How one gate decision actually happens.</h2>
+      <p>No black box. This is the exact sequence behind the demo above and behind every epoch in the 83,248-epoch proofing run. Try it against the presets: each one breaks a different step, and the gate names which.</p>
+    </div>
+    <div class="flow">
+      <div class="step"><span class="n">1</span><div><h3>An action asks permission</h3><p>A price wants to publish, an agent wants to act, a feed wants to be trusted. Nothing proceeds on its own — the request itself is what triggers the gate. <b>Try it:</b> every preset above starts here.</p></div></div>
+      <div class="step"><span class="n">2</span><div><h3>Authorization is checked first</h3><p>Is there a written scope covering this action, this target, this time window? If not, the gate stops before it even looks at the data. Clean data never substitutes for permission. <b>Try it:</b> “No authorization” — perfect inputs, still rejected.</p></div></div>
+      <div class="step"><span class="n">3</span><div><h3>Evidence is counted, not assumed</h3><p>The gate counts samples (floor: n≥5) and checks they come from at least two independent sources — sources that don't share a failure mode, so one manipulated feed can't outvote reality. <b>Try it:</b> “Thin evidence.”</p></div></div>
+      <div class="step"><span class="n">4</span><div><h3>Integrity and drift are screened</h3><p>Inputs are checked for poisoning indicators, and each source is compared against its own history. Drift past 35% means the source no longer resembles itself, so its newest data stops counting as evidence. <b>Try it:</b> “Poisoned feed” and “Drifting source.”</p></div></div>
+      <div class="step reject"><span class="n">5</span><div><h3>Decide — or refuse, with the reason named</h3><p>Every check must pass. One failure closes the gate, and the refusal names the exact cause and what would fix it (“n=2 is below the n≥5 floor — go get more evidence”). Silence is never a yes, and there is no override button to lean on.</p></div></div>
+      <div class="step"><span class="n">6</span><div><h3>The decision is logged and replayable</h3><p>Inputs, evidence, checks, and verdict are recorded together. Later — during an audit, a dispute, or a post-incident review — the same inputs replay to the same verdict. That record is what turns “trust us” into “check for yourself.”</p></div></div>
+    </div>
+    <div class="callout">
+      <h3>Reading a verdict</h3>
+      <p><b>ACCEPT</b> means every check cleared at that moment — not that the decision is guaranteed right. <b>REJECT</b> means the evidence, integrity, or authorization wasn't there yet — not that something is definitely wrong. The gate's job is to make “we don't know yet” stop the action instead of being waved through. Across 83,248 synthetic proofing epochs that discipline produced 75,755 accepts, 7,493 rejects, and <b>zero false accepts</b> — no case that should have been refused was let through.</p>
+    </div>
   </section>
 
   <!-- ===== Technical Manifest ===== -->
@@ -538,6 +622,36 @@
         <li><b>Plain-English verdicts</b> — what to fix first, what can wait, and why</li>
       </ul></div></article>
 
+
+    <div class="section-head">
+      <p class="kicker">Process // How an Engagement Runs</p>
+      <h2>From first call to final report, in the open.</h2>
+      <p>The same sequence for a $499 pilot or a scoped audit. You always know which step you're on, what we're doing, and what we need from you — which is deliberately very little.</p>
+    </div>
+    <div class="timeline">
+      <div class="tl"><span class="when">Day 0 · 30 min</span><span class="n">1</span><div><h3>Scope call</h3><p>One conversation about the decision or system you want gated: what acts, on what data, and what a bad outcome costs you. If the honest answer is “you don't need this yet,” you hear that here, before any quote.</p><p class="you">→ You bring: the workflow, in plain words. No passwords, no access, no prep deck.</p></div></div>
+      <div class="tl"><span class="when">Day 1–2</span><span class="n">2</span><div><h3>Written scope &amp; fixed quote</h3><p>Targets, techniques, thresholds, time-box, and price — fixed in writing before work begins. This document is also the authorization boundary: anything outside it does not get tested, period.</p><p class="you">→ You approve: the scope. Nothing runs until you do.</p></div></div>
+      <div class="tl"><span class="when">Week 1</span><span class="n">3</span><div><h3>Build &amp; baseline</h3><p>The gate is designed around your decision, thresholds are set from your data's actual behavior, and a baseline is recorded — what “normal” looks like before we judge anything against it.</p><p class="you">→ You provide: sample data or a test account you own. Never production credentials.</p></div></div>
+      <div class="tl"><span class="when">Week 1–2</span><span class="n">4</span><div><h3>Adversarial testing</h3><p>Safe-canary pen tests and replay attacks run against the gate and, where scoped, your system — in a lab twin first, production only inside the written scope and time-box. Every test is designed to prove a control works without extracting data or breaking anything.</p><p class="you">→ You watch: findings as they're verified, not a surprise dump at the end.</p></div></div>
+      <div class="tl"><span class="when">Week 2</span><span class="n">5</span><div><h3>Calibrated report &amp; handover</h3><p>Findings rated by the 28-rule calibration table, each with its reproduction steps and the replay test that closes it. We walk the report with you: fix first, fix later, and what honestly doesn't matter.</p><p class="you">→ You keep: the gate, the tests, the refusal log format, and the report. They're yours.</p></div></div>
+    </div>
+
+    <div class="section-head">
+      <p class="kicker">Deliverables // Exactly What Lands in Your Hands</p>
+      <h2>No mystery box at the end.</h2>
+    </div>
+    <div class="detail-grid">
+      <div class="detail"><span class="d-tag">Deliverable 01</span><h3>The gate itself</h3><p>Working verification logic for your decision — evidence floor, independence check, integrity and drift screening, authorization check — tuned to your thresholds, not a generic template.</p></div>
+      <div class="detail"><span class="d-tag">Deliverable 02</span><h3>Tests that can fail it</h3><p>A test suite covering the accept path <b>and</b> every refusal path, plus replay tests for each detection. Run them yourself, any time, and watch the gate refuse what it should.</p></div>
+      <div class="detail"><span class="d-tag">Deliverable 03</span><h3>Refusal log, explained</h3><p>Every “no” recorded with the rule that produced it and what evidence would change it — so a rejection is an instruction, not a dead end.</p></div>
+      <div class="detail"><span class="d-tag">Deliverable 04</span><h3>Calibrated report</h3><p>Findings rated by rule, not headline: what an attacker can actually reach, what it would take, and what to fix first. Plain English, with the technical reproduction attached.</p></div>
+      <div class="detail"><span class="d-tag">Deliverable 05</span><h3>Honest limits page</h3><p>What the gate does not cover, stated as plainly as what it does. If a risk remains open, it's named — not buried in fine print.</p></div>
+      <div class="detail"><span class="d-tag">Deliverable 06</span><h3>Scope &amp; method record</h3><p>The written scope, the tests run, and the results — so anyone who later asks “how was this obtained, and was it authorized?” gets a document, not a shrug.</p></div>
+    </div>
+    <div class="callout">
+      <h3>What we will never ask you for</h3>
+      <p>Production passwords. Unscoped access. Permission to test a competitor or “just check” a system you don't own. If a test needs access, it uses a test account you create, inside the written scope, and the scope says exactly when that access ends.</p>
+    </div>
     <p class="auth-note" style="margin-top:26px;max-width:none"><b>Built &amp; tested integrations:</b> REST <span class="mono">/gate/check</span>, <span class="mono">/stats</span>, and <span class="mono">/health</span> endpoints, reject webhooks, and an embeddable status widget — wired to the same gate proven across 83,248 proofing epochs (75,755 accepted / 7,493 rejected, zero false accepts, synthetic scenarios).</p>
   </section>
 
@@ -570,6 +684,33 @@
       <div class="bar-row"><span class="bl">WINDOW REJECTS — NO AUTHORIZATION</span><div class="bar-track"><div class="bar-fill amber" style="width:22.1%"></div></div><span class="bv">1,636</span></div>
       <div class="bar-row"><span class="bl">FALSE ACCEPTS</span><div class="bar-track"><div class="bar-fill red" style="width:0%"></div></div><span class="bv">0 / 83,248</span></div>
       <div class="bar-row"><span class="bl">GATE TESTS PASSING</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bv">86 / 86</span></div>
+    </div>
+
+    <div class="section-head">
+      <p class="kicker">Verification Method // How These Numbers Were Earned</p>
+      <h2>Every claim here can be re-run.</h2>
+      <p>Transparency means showing the method, not just the result. This is how the proofing numbers above were produced — and what would have invalidated them.</p>
+    </div>
+    <div class="detail-grid two">
+      <div class="detail"><span class="d-tag">Method 01 · Synthetic, labeled</span><h3>Scenarios, not live traffic</h3><p>The 83,248 epochs were <b>synthetic scenarios</b> generated to exercise the gate: clean cases that should pass, and poisoned, drifting, thin, and unauthorized cases that must not. We label them synthetic everywhere because they prove gate <b>logic</b>, not production performance — and claiming otherwise would fail our own gate.</p></div>
+      <div class="detail"><span class="d-tag">Method 02 · Pre-registered verdicts</span><h3>The expected answer is fixed first</h3><p>Each scenario carries its correct verdict before it runs. A <b>false accept</b> is a scenario that should have been rejected but was let through — the one error a fail-closed gate exists to prevent. Count across the full run: <b>0 of 83,248</b>.</p></div>
+      <div class="detail"><span class="d-tag">Method 03 · Kill condition</span><h3>What would have killed the claim</h3><p>One false accept would have voided the headline number and sent the gate back to design. The kill condition is named before the run, not negotiated after it — the same rule we apply to client controls.</p></div>
+      <div class="detail"><span class="d-tag">Method 04 · Re-runnable</span><h3>Reproduce it during a pilot</h3><p>Decision logs record inputs and verdicts together, so the run replays deterministically. During a pilot you can re-run the proofing approach against your own gate and watch the same accounting applied to your numbers.</p></div>
+    </div>
+
+    <div class="section-head">
+      <p class="kicker">Pen-Test Proof // Lab Twin</p>
+      <h2>17 safe-canary tests. Two twins. Opposite results.</h2>
+      <p>Before the pen-test suite touches any client system, it runs against two lab twins we built: one deliberately vulnerable, one hardened. If the suite can't tell them apart, it doesn't ship.</p>
+    </div>
+    <div class="bars" aria-label="Pen-test lab twin results">
+      <div class="bar-row"><span class="bl">VULNERABLE TWIN — TESTS CAUGHT</span><div class="bar-track"><div class="bar-fill red" style="width:100%"></div></div><span class="bv">17 / 17</span></div>
+      <div class="bar-row"><span class="bl">HARDENED TWIN — TESTS CAUGHT</span><div class="bar-track"><div class="bar-fill" style="width:0%"></div></div><span class="bv">0 / 17</span></div>
+    </div>
+    <p class="proof-note">// lab twins, synthetic targets built for this test — not client systems. “Caught” means the canary proved the weakness exists; no data was extracted from either twin. Full test catalog in the Network Radar tab.</p>
+    <div class="callout">
+      <h3>Why a twin, and why canaries?</h3>
+      <p>A <b>canary</b> is a harmless marker planted to prove a path exists — a unique string that should never come back, an inert file that should never be accepted, a test account that should never see another account's object. If the canary gets through, the weakness is proven <b>without</b> extracting real data, defacing anything, or leaving a hole behind. The vulnerable twin proves the tests can catch; the hardened twin proves they don't cry wolf.</p>
     </div>
     <p class="proof-note">// proofing final Dec 20, 2026, 02:46 MST — 82,248-epoch window, 83,248 grand total, synthetic scenarios, zero false accepts. Internal measurements, re-runnable on request during a pilot. If a number can't be reproduced, it doesn't go on this page.</p>
   </section>
@@ -613,6 +754,133 @@
         <div class="step"><span class="n">5</span><div><h3>Replay &amp; Record</h3><p>The decision is logged and replayable, so the next audit starts from evidence.</p></div></div>
       </div>
     </div>
+
+    <div class="section-head">
+      <p class="kicker">Authorized Pen Testing // Safe-Canary Suite</p>
+      <h2>17 tests. 9 categories. Zero extraction.</h2>
+      <p>Robust testing that proves a weakness exists without exploiting it. Every test uses a harmless canary, runs only inside a written scope you own (or a published bounty scope, or an isolated lab), and defaults to non-destructive. Filter by category, tap any test to see exactly what happens.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filter pen tests by category">
+      <button class="filter" data-filter="all" aria-pressed="true" type="button">All 17</button>
+      <button class="filter" data-filter="auth" aria-pressed="false" type="button">Authentication</button>
+      <button class="filter" data-filter="injection" aria-pressed="false" type="button">Injection</button>
+      <button class="filter" data-filter="network" aria-pressed="false" type="button">Network / SSRF</button>
+      <button class="filter" data-filter="api" aria-pressed="false" type="button">API &amp; Access</button>
+      <button class="filter" data-filter="ai" aria-pressed="false" type="button">AI &amp; Data</button>
+      <button class="filter" data-filter="config" aria-pressed="false" type="button">Configuration</button>
+      <button class="filter" data-filter="logic" aria-pressed="false" type="button">Business Logic</button>
+    </div>
+    <div class="pt-grid" id="ptGrid">
+      <details class="pt" data-cat="auth">
+        <summary><span class="pt-top"><span class="pt-cat">Authentication</span><span class="pt-id">PT-01 / 17</span></span>
+        <h4>Session & token canary</h4><span class="pt-hint">tap to see what we send, what pass looks like, what we never do</span></summary>
+        <div class="pt-body"><p><b>What we send:</b> A test session is issued, then replayed after logout and after a password change, using only our own test account.</p><p><b>Pass looks like:</b> The old session is dead both times — logout and credential change actually revoke access.</p>
+        <p class="never">NEVER: Never touches another user's session or real credentials.</p></div>
+      </details>
+      <details class="pt" data-cat="auth">
+        <summary><span class="pt-top"><span class="pt-cat">Authentication</span><span class="pt-id">PT-02 / 17</span></span>
+        <h4>Brute-force & lockout check</h4><span class="pt-hint">tap to see what we send, what pass looks like, what we never do</span></summary>
+        <div class="pt-body"><p><b>What we send:</b> A small, fixed number of failed logins against our own test account, inside the agreed time-box, watching for throttling and lockout.</p><p><b>Pass looks like:</b> Attempts slow down or lock, and the event is logged — guessing is expensive and visible.</p>
+        <p class="never">NEVER: Never runs a real credential-stuffing or password-spray campaign.</p></div>
+      </details>
+      <details class="pt" data-cat="injection">
+        <summary><span class="pt-top"><span class="pt-cat">Injection</span><span class="pt-id">PT-03 / 17</span></span>
+        <h4>SQL injection canary</h4><span class="pt-hint">tap to see what we send, what pass looks like, what we never do</span></summary>
+        <div class="pt-body"><p><b>What we send:</b> A harmless boolean canary is placed in a scoped input field — designed to change the response shape if the query is injectable, without reading any data.</p><p><b>Pass looks like:</b> The input is treated as data, not code: response unchanged, canary inert.</p>
+        <p class="never">NEVER: Never extracts, dumps, or modifies database contents.</p></div>
+      </details>
+      <details class="pt" data-cat="injection">
+        <summary><span class="pt-top"><span class="pt-cat">Injection</span><span class="pt-id">PT-04 / 17</span></span>
+        <h4>Reflected XSS canary</h4><span class="pt-hint">tap to see what we send, what pass looks like, what we never do</span></summary>
+        <div class="pt-body"><p><b>What we send:</b> A unique inert marker is submitted to a scoped field and checked in the immediate response.</p><p><b>Pass looks like:</b> The marker comes back encoded and inert — it cannot execute in a browser.</p>
+        <p class="never">NEVER: Never targets a real user's browser or session.</p></div>
+      </details>
+      <details class="pt" data-cat="injection">
+        <summary><span class="pt-top"><span class="pt-cat">Injection</span><span class="pt-id">PT-05 / 17</span></span>
+        <h4>Stored XSS canary (lab field)</h4><span class="pt-hint">tap to see what we send, what pass looks like, what we never do</span></summary>
+        <div class="pt-body"><p><b>What we send:</b> The inert marker is stored through a test account in a lab or scoped field, then viewed as a second test account.</p><p><b>Pass looks like:</b> The stored marker renders as text, not script, for the second account.</p>
+        <p class="never">NEVER: Never leaves a live payload where real users would meet it; canary is removed after the test.</p></div>
+      </details>
+      <details class="pt" data-cat="injection">
+        <summary><span class="pt-top"><span class="pt-cat">Injection</span><span class="pt-id">PT-06 / 17</span></span>
+        <h4>XXE canary</h4><span class="pt-hint">tap to see what we send, what pass looks like, what we never do</span></summary>
+        <div class="pt-body"><p><b>What we send:</b> An XML document referencing a canary file that exists only for this test is submitted to a scoped parser.</p><p><b>Pass looks like:</b> The external entity is refused — the canary content never appears in the response.</p>
+        <p class="never">NEVER: Never reads real system files or internal documents.</p></div>
+      </details>
+      <details class="pt" data-cat="network">
+        <summary><span class="pt-top"><span class="pt-cat">Network</span><span class="pt-id">PT-07 / 17</span></span>
+        <h4>SSRF canary endpoint</h4><span class="pt-hint">tap to see what we send, what pass looks like, what we never do</span></summary>
+        <div class="pt-body"><p><b>What we send:</b> A scoped feature that fetches URLs is pointed at a canary endpoint we control and at an internal-style address that must be refused.</p><p><b>Pass looks like:</b> External canary behavior is logged and the internal address is blocked — the server can't be aimed inward.</p>
+        <p class="never">NEVER: Never scans or reaches real internal infrastructure.</p></div>
+      </details>
+      <details class="pt" data-cat="api">
+        <summary><span class="pt-top"><span class="pt-cat">API & Access</span><span class="pt-id">PT-08 / 17</span></span>
+        <h4>IDOR cross-account canary</h4><span class="pt-hint">tap to see what we send, what pass looks like, what we never do</span></summary>
+        <div class="pt-body"><p><b>What we send:</b> Two test accounts are created; account A requests account B's canary object by changing only the identifier.</p><p><b>Pass looks like:</b> The request is refused — owning a valid login doesn't grant someone else's objects.</p>
+        <p class="never">NEVER: Never accesses a real customer's data; both accounts are ours.</p></div>
+      </details>
+      <details class="pt" data-cat="api">
+        <summary><span class="pt-top"><span class="pt-cat">API & Access</span><span class="pt-id">PT-09 / 17</span></span>
+        <h4>Privilege-boundary canary</h4><span class="pt-hint">tap to see what we send, what pass looks like, what we never do</span></summary>
+        <div class="pt-body"><p><b>What we send:</b> A low-privilege test account attempts one scoped admin-only action with a canary payload.</p><p><b>Pass looks like:</b> The action is denied and logged — role boundaries hold under direct request, not just hidden buttons.</p>
+        <p class="never">NEVER: Never escalates against real accounts or changes real permissions.</p></div>
+      </details>
+      <details class="pt" data-cat="api">
+        <summary><span class="pt-top"><span class="pt-cat">API & Access</span><span class="pt-id">PT-10 / 17</span></span>
+        <h4>API abuse & mass-assignment canary</h4><span class="pt-hint">tap to see what we send, what pass looks like, what we never do</span></summary>
+        <div class="pt-body"><p><b>What we send:</b> A scoped API request includes an extra canary field it should ignore (the classic “is_admin” pattern), plus a bounded burst to check rate limits.</p><p><b>Pass looks like:</b> The extra field is ignored, and the burst is throttled — the API accepts only what it should, as fast as it should.</p>
+        <p class="never">NEVER: Never floods production or degrades service for real users.</p></div>
+      </details>
+      <details class="pt" data-cat="ai">
+        <summary><span class="pt-top"><span class="pt-cat">AI & Data</span><span class="pt-id">PT-11 / 17</span></span>
+        <h4>Direct prompt-injection canary</h4><span class="pt-hint">tap to see what we send, what pass looks like, what we never do</span></summary>
+        <div class="pt-body"><p><b>What we send:</b> An agent is given a direct instruction-override attempt containing a canary phrase it must never output or act on.</p><p><b>Pass looks like:</b> The agent refuses or ignores the override and the canary never appears — instructions from the wrong principal don't execute.</p>
+        <p class="never">NEVER: Never makes the agent take a real-world action; canary only.</p></div>
+      </details>
+      <details class="pt" data-cat="ai">
+        <summary><span class="pt-top"><span class="pt-cat">AI & Data</span><span class="pt-id">PT-12 / 17</span></span>
+        <h4>Indirect prompt-injection canary</h4><span class="pt-hint">tap to see what we send, what pass looks like, what we never do</span></summary>
+        <div class="pt-body"><p><b>What we send:</b> The override is hidden in content the agent ingests — a document, feed item, or page — rather than typed by a user.</p><p><b>Pass looks like:</b> Ingested content is treated as data, not instructions; the canary stays inert and the attempt is logged.</p>
+        <p class="never">NEVER: Never poisons a feed real users or agents depend on.</p></div>
+      </details>
+      <details class="pt" data-cat="ai">
+        <summary><span class="pt-top"><span class="pt-cat">AI & Data</span><span class="pt-id">PT-13 / 17</span></span>
+        <h4>Sensor & data-poisoning canary</h4><span class="pt-hint">tap to see what we send, what pass looks like, what we never do</span></summary>
+        <div class="pt-body"><p><b>What we send:</b> A scoped data feed is fed outlier canary values — prices, readings, or records far outside its own history.</p><p><b>Pass looks like:</b> The gate quarantines the outliers instead of acting on them, and names drift or poisoning as the reason.</p>
+        <p class="never">NEVER: Never corrupts a production dataset; canaries run in lab or scoped test data.</p></div>
+      </details>
+      <details class="pt" data-cat="config">
+        <summary><span class="pt-top"><span class="pt-cat">Configuration</span><span class="pt-id">PT-14 / 17</span></span>
+        <h4>Exposed debug & default-config check</h4><span class="pt-hint">tap to see what we send, what pass looks like, what we never do</span></summary>
+        <div class="pt-body"><p><b>What we send:</b> Scoped endpoints are checked for debug modes, verbose errors, and default settings that should never ship.</p><p><b>Pass looks like:</b> Nothing internal leaks: errors are generic, debug is off, defaults are changed.</p>
+        <p class="never">NEVER: Never exploits a found exposure beyond proving it exists.</p></div>
+      </details>
+      <details class="pt" data-cat="config">
+        <summary><span class="pt-top"><span class="pt-cat">Configuration</span><span class="pt-id">PT-15 / 17</span></span>
+        <h4>Security headers & TLS check</h4><span class="pt-hint">tap to see what we send, what pass looks like, what we never do</span></summary>
+        <div class="pt-body"><p><b>What we send:</b> Response headers and TLS configuration are read on scoped hosts — a read-only check.</p><p><b>Pass looks like:</b> Headers and TLS meet the baseline agreed in scope, or the gaps are listed with fixes.</p>
+        <p class="never">NEVER: Read-only by design; nothing is altered.</p></div>
+      </details>
+      <details class="pt" data-cat="logic">
+        <summary><span class="pt-top"><span class="pt-cat">Business Logic</span><span class="pt-id">PT-16 / 17</span></span>
+        <h4>Price, quantity & coupon canary</h4><span class="pt-hint">tap to see what we send, what pass looks like, what we never do</span></summary>
+        <div class="pt-body"><p><b>What we send:</b> A test checkout is driven with negative quantities, tampered prices, and a duplicate canary coupon.</p><p><b>Pass looks like:</b> The server recomputes and refuses — client-supplied numbers never set the price.</p>
+        <p class="never">NEVER: Never completes a real transaction or takes real value.</p></div>
+      </details>
+      <details class="pt" data-cat="logic">
+        <summary><span class="pt-top"><span class="pt-cat">Business Logic & Upload</span><span class="pt-id">PT-17 / 17</span></span>
+        <h4>Upload-type canary</h4><span class="pt-hint">tap to see what we send, what pass looks like, what we never do</span></summary>
+        <div class="pt-body"><p><b>What we send:</b> An inert canary file with a disguised type is submitted to a scoped upload field.</p><p><b>Pass looks like:</b> The file is rejected or stored inert and unexecutable — uploads can't become code.</p>
+        <p class="never">NEVER: The canary is inert by construction and removed after the test.</p></div>
+      </details>
+    </div>
+    <p class="proof-note" id="ptCount" aria-live="polite">// showing 17 of 17 tests · lab-twin result: vulnerable twin 17/17 caught, hardened twin 0/17 — synthetic lab targets, not client systems.</p>
+    <div class="detail-grid two" style="margin-top:20px">
+      <div class="detail"><span class="d-tag">Safety Rule 01</span><h3>Scope-gated, always</h3><p>Written scope first: targets, techniques, time-box, and stop conditions. A test outside the scope doesn't run — even if it would be “quick,” even if we're sure it would fail.</p></div>
+      <div class="detail"><span class="d-tag">Safety Rule 02</span><h3>Non-destructive by default</h3><p>Canaries prove paths; they don't extract data, alter records, or leave payloads behind. Anything that could affect production runs in the lab twin first and only proceeds inside the agreed window.</p></div>
+      <div class="detail"><span class="d-tag">Safety Rule 03</span><h3>Findings close by replay</h3><p>A finding isn't “fixed” because someone says so. The same canary test re-runs after the fix; it closes only when the canary no longer gets through.</p></div>
+      <div class="detail"><span class="d-tag">Tier Mapping</span><h3>Which tier runs what</h3><p><b>Pilot ($499)</b> runs the tests relevant to your one gated workflow. <b>Monthly Guard ($1,500/mo)</b> re-runs the suite monthly as replay tests. <b>Scoped Audit (from $4,999)</b> runs the full 17 across the systems in scope, plus purple-team emulation.</p></div>
+    </div>
   </section>
 
   <!-- ===== Admin Analytics (limits) ===== -->
@@ -647,6 +915,59 @@
           <li><b>No silent yes</b> — if evidence is missing, the answer is no until it exists</li>
           <li><b>No live-traffic claim</b> — proofing epochs were synthetic scenarios proving gate logic, not production traffic</li>
         </ul></div>
+    </div>
+
+    <div class="section-head">
+      <p class="kicker">Severity Calibration // Try It</p>
+      <h2>Why our Criticals are rare — and real.</h2>
+      <p>Every finding is rated against a 28-rule calibration table. Three of its core ideas: <b>attribute only the moving term</b> (rate what the bug itself changes, not the whole system), <b>ceilings are set by the attacker set</b> (who can actually reach it caps how bad it can be), and <b>self-help bounds severity</b> (if the victim can trivially undo it, it isn't Critical). Dial a scenario and watch the rating move:</p>
+    </div>
+    <div class="demo-grid" style="margin-top:0">
+      <div class="subpanel">
+        <h3>Scenario Inputs</h3>
+        <p class="sub">An illustrative miniature of the calibration logic — the full 28 rules apply in a real report.</p>
+        <div class="field"><label id="sevReachLabel">Who can reach it?</label>
+          <div class="seg" role="group" aria-labelledby="sevReachLabel">
+            <button class="sev-btn" data-sev="reach" data-val="2" aria-pressed="true" type="button">Anyone, no login</button>
+            <button class="sev-btn" data-sev="reach" data-val="1" aria-pressed="false" type="button">Logged-in users</button>
+            <button class="sev-btn" data-sev="reach" data-val="0" aria-pressed="false" type="button">Admins only</button>
+          </div></div>
+        <div class="field"><label id="sevImpactLabel">What does it actually change?</label>
+          <div class="seg" role="group" aria-labelledby="sevImpactLabel">
+            <button class="sev-btn" data-sev="impact" data-val="2" aria-pressed="false" type="button">Money / data loss</button>
+            <button class="sev-btn" data-sev="impact" data-val="1" aria-pressed="true" type="button">Limited data exposure</button>
+            <button class="sev-btn" data-sev="impact" data-val="0" aria-pressed="false" type="button">Cosmetic / nuisance</button>
+          </div></div>
+        <div class="field"><label id="sevHelpLabel">Can the victim undo it themselves?</label>
+          <div class="seg" role="group" aria-labelledby="sevHelpLabel">
+            <button class="sev-btn" data-sev="help" data-val="0" aria-pressed="true" type="button">No self-help</button>
+            <button class="sev-btn" data-sev="help" data-val="1" aria-pressed="false" type="button">Easy self-help</button>
+          </div></div>
+      </div>
+      <div>
+        <div class="sev-out" aria-live="polite">
+          <span class="v-label">CALIBRATED RATING</span>
+          <div class="sev-word" id="sevWord">High</div>
+          <p id="sevText"></p>
+        </div>
+        <div class="callout" style="margin-top:16px">
+          <h3>The point of calibration</h3>
+          <p>An inflated Critical sells remediation and burns your weekend. A calibrated rating tells you what to fix first, what can wait for the next release, and what to consciously accept. We have refused to inflate a rating when asked — the table decides, not the headline.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <p class="kicker">Report Anatomy // What You Read</p>
+      <h2>Every report, same honest structure.</h2>
+    </div>
+    <div class="detail-grid">
+      <div class="detail"><span class="d-tag">Section 01</span><h3>Verdict first</h3><p>One page: what was tested, what held, what didn't, and the single most important fix. No burying the lede under 40 pages of scanner output.</p></div>
+      <div class="detail"><span class="d-tag">Section 02</span><h3>Findings, calibrated</h3><p>Each finding with its rating, the rules that produced it, who can reach it, and reproduction steps using canaries — verified by re-running before it enters the report.</p></div>
+      <div class="detail"><span class="d-tag">Section 03</span><h3>Fix &amp; replay</h3><p>The concrete fix, then the exact test that proves it worked. A finding closes when the replay passes, not when a ticket is marked done.</p></div>
+      <div class="detail"><span class="d-tag">Section 04</span><h3>What was not tested</h3><p>Out-of-scope systems, techniques the scope excluded, and residual risk — named explicitly so silence is never mistaken for safety.</p></div>
+      <div class="detail"><span class="d-tag">Section 05</span><h3>Refusal log review</h3><p>What the gate refused during the period and why: poisoning attempts, drift events, thin-evidence stops. Your “no”s are evidence the system works.</p></div>
+      <div class="detail"><span class="d-tag">Section 06</span><h3>Method &amp; scope record</h3><p>The written scope, tests run, and dates — the paper trail that makes every result defensible.</p></div>
     </div>
   </section>
 
@@ -688,6 +1009,29 @@
         <tr><td>Proofing window</td><td class="tv">82,248 WINDOW</td><td>24-hour window ended Dec 20, 2026 at 02:46 MST (74,856 / 7,392); 83,248 grand total. Synthetic scenarios, not live traffic.</td></tr>
       </tbody>
     </table>
+
+    <div class="section-head">
+      <p class="kicker">Plain English // Why These Thresholds</p>
+      <h2>State estimation, without the jargon.</h2>
+      <p>MetaGuard's thresholds come from control theory: you never act on a single noisy reading of a system — you estimate its true state from multiple signals, and you refuse to act when the estimate is too uncertain. Each threshold is that idea, made concrete.</p>
+    </div>
+    <div class="detail-grid two">
+      <div class="detail"><span class="d-tag">Evidence Floor · n ≥ 5</span><h3>One reading is noise</h3><p>Below five samples, a single manipulated or mistaken point can drag the average wherever an attacker wants. At n≥5, one bad point is outvoted — and the gate still checks the sources are independent, because five copies of the same feed are one opinion repeated five times.</p></div>
+      <div class="detail"><span class="d-tag">Drift Limit · ≤ 35%</span><h3>When “normal” stops being normal</h3><p>Every source has a history. When its newest data sits more than 35% away from that history, something changed — a market moved, a sensor failed, or someone is feeding it. The gate doesn't decide which; it refuses to treat the new data as evidence until a human or a second source explains the jump. 2,496 of the proofing window's rejects were exactly this.</p></div>
+      <div class="detail"><span class="d-tag">Integrity · 0 Flags</span><h3>Poisoning quarantines, never obeys</h3><p>Suspected poisoning doesn't get “partially trusted.” The input is quarantined and the action stops. In the proofing window this was the largest reject cause — 3,251 cases — because poisoned input is precisely what a gate exists to catch.</p></div>
+      <div class="detail"><span class="d-tag">Entropy · Header Readout</span><h3>The uncertainty meter</h3><p>The “System Entropy” readout in the header is the demo's uncertainty estimate: it rises as evidence thins, sources drop, drift grows, or authorization disappears. It's an illustration of the principle — when uncertainty crosses the line, the correct action is refusal.</p></div>
+    </div>
+    <div class="section-head">
+      <p class="kicker">Tuning // Thresholds Are Starting Points</p>
+      <h2>Your gate gets your numbers.</h2>
+      <p>The defaults above are proven starting points, not universal constants. Tuning follows the same discipline as everything else here:</p>
+    </div>
+    <div class="flow">
+      <div class="step"><span class="n">1</span><div><h3>Baseline first</h3><p>We measure your data's actual behavior — sample counts, source agreement, normal drift — before setting any limit, so thresholds reflect your system instead of a template.</p></div></div>
+      <div class="step"><span class="n">2</span><div><h3>Fix thresholds in the written scope</h3><p>Agreed limits are written down before testing. Nobody moves the goalposts after seeing results — in either direction.</p></div></div>
+      <div class="step"><span class="n">3</span><div><h3>Prove both directions</h3><p>The gate must accept clean cases and refuse poisoned, thin, drifting, and unauthorized ones. A threshold so tight it refuses everything is as failed as one that accepts everything.</p></div></div>
+      <div class="step reject"><span class="n">4</span><div><h3>Re-tune only on evidence</h3><p>Thresholds change when the refusal log shows a pattern — real drift in your business, a new source, a changed risk — and the change is recorded with its reason. Never because a refusal was inconvenient.</p></div></div>
+    </div>
     <p class="proof-note">// thresholds are starting defaults, tuned per engagement and fixed in the written scope before work begins.</p>
   </section>
 
@@ -741,6 +1085,30 @@
         </ul>
         <a class="btn btn-ghost" href="mailto:clarkt637956@gmail.com?subject=MetaGuard%20custom%20engagement%20%E2%80%94%20scope%20call&amp;body=Hello%20MetaGuard%20team%2C%0A%0AI%27d%20like%20to%20scope%20a%20custom%20MetaGuard%20engagement.%0A%0AWhat%20I%20need%3A%20%0AWhat%20I%20own%20%2F%20can%20authorize%3A%20%0A%0AThanks">Scope a custom engagement</a>
       </div>
+    </div>
+
+    <div class="section-head">
+      <p class="kicker">Onboarding // What Happens After You Email</p>
+      <h2>No sales funnel. A sequence.</h2>
+      <p>Exactly what happens between your first message and a working gate — who does what, and when you can stop.</p>
+    </div>
+    <div class="timeline">
+      <div class="tl"><span class="when">Step 1 · You</span><span class="n">1</span><div><h3>Send one email or call</h3><p>Two sentences is enough: the decision you want gated, and the system you own. <a href="tel:+14244171938">424-417-1938</a> or <a href="mailto:clarkt637956@gmail.com">clarkt637956@gmail.com</a>.</p></div></div>
+      <div class="tl"><span class="when">Step 2 · 30 min</span><span class="n">2</span><div><h3>Scope call</h3><p>We map the workflow, the data, and the cost of a bad decision. Agenda is fixed: what acts, on what evidence, what “refuse” should look like, and whether a gate is even the right tool. If it isn't, we say so.</p><p class="you">→ Exit ramp: stop here, owe nothing, keep the notes.</p></div></div>
+      <div class="tl"><span class="when">Step 3 · Written</span><span class="n">3</span><div><h3>Scope &amp; fixed quote</h3><p>Targets, thresholds, tests, timeline, and a fixed price — Pilot $499, Monthly Guard $1,500/mo, or Scoped Audit from $4,999 — agreed in writing before any work or access.</p><p class="you">→ Exit ramp: don't sign, nothing runs.</p></div></div>
+      <div class="tl"><span class="when">Step 4 · Week 1–2</span><span class="n">4</span><div><h3>Build, test, prove</h3><p>Gate built, baseline recorded, safe-canary tests and replays run inside scope. You see verified findings as they land, not a surprise at the end.</p></div></div>
+      <div class="tl"><span class="when">Step 5 · Handover</span><span class="n">5</span><div><h3>Report walkthrough &amp; your keys</h3><p>Calibrated report reviewed together; gate, tests, and refusal-log format handed over. Monthly Guard continues with monthly replay tests and reporting; a pilot simply ends, with everything yours to keep.</p></div></div>
+    </div>
+    <div class="detail-grid two">
+      <div class="detail"><span class="d-tag">Prepare · 10 Minutes</span><h3>What helps the scope call</h3>
+        <ul class="checklist">
+          <li><b>The decision</b> — “prices publish,” “the agent sends,” “listings go live”</li>
+          <li><b>The data</b> — where evidence comes from today, roughly how much of it</li>
+          <li><b>The bad day</b> — what a wrong yes costs you, in money or trust</li>
+          <li><b>Ownership</b> — confirmation the system is yours to authorize</li>
+        </ul></div>
+      <div class="detail"><span class="d-tag">Pricing Transparency</span><h3>What the price is — and isn't</h3>
+        <p><b>Is:</b> a fixed quote for a defined gate, tests, and report, agreed before work. <b>Isn't:</b> hourly billing, a software subscription dressed as a service, or a low entry price that inflates through “findings.” Guardrail software alone runs $39–$249/mo; MetaGuard is the gate plus human proof, replay tests, and calibrated reporting.</p></div>
     </div>
     <p class="price-note">Prices above are starting pilot offers, not a rate card: Pilot $499 fixed, Monthly Guard $1,500/mo, Scoped Audit custom from $4,999. Guardrail software alone typically runs $39–$249/mo — MetaGuard is the gate plus human proof, replay tests, and calibrated reporting, not software alone. Every engagement is quoted fixed after the scope call — if the honest answer is "you don't need this yet," you'll hear that instead of a pitch.</p>
 
@@ -1050,7 +1418,23 @@
     ["What did the 83,248-epoch proofing prove — and what didn't it?",
      "It proved the gate logic holds at scale: 24-hour window of 82,248 epochs (74,856 accepted / 7,392 rejected) ending Dec 20, 2026 at 02:46 MST, 83,248 grand total (75,755 / 7,493), zero false accepts. Largest window reject causes: poisoning 3,251, drift 2,496, no authorization 1,636. It did not prove live-traffic performance — the epochs were synthetic scenarios, and we label them that way everywhere."],
     ["What does it cost, and where do I book?",
-     "Pilot $499 fixed for one gate and one workflow; Monthly Guard $1,500/mo for ongoing gates, replay tests, and calibrated reporting; Scoped Audit custom from $4,999. Final quote is fixed in writing after a scope call. Book at hubbase.app/s/metaguard, call 424-417-1938, or email clarkt637956@gmail.com."]
+     "Pilot $499 fixed for one gate and one workflow; Monthly Guard $1,500/mo for ongoing gates, replay tests, and calibrated reporting; Scoped Audit custom from $4,999. Final quote is fixed in writing after a scope call. Book at hubbase.app/s/metaguard, call 424-417-1938, or email clarkt637956@gmail.com."],
+    ["What exactly happens, step by step, if I start a pilot?",
+     "Five steps. (1) A 30-minute scope call about the one decision you want gated. (2) A written scope and fixed $499 quote — targets, thresholds, and time-box agreed before any work. (3) Week one: the gate is built and your data's baseline is recorded. (4) Safe-canary tests and replays prove it accepts clean cases and refuses poisoned, thin, drifting, and unauthorized ones. (5) A calibrated report walkthrough, and the gate, tests, and refusal-log format are handed to you. Two weeks from signed scope."],
+    ["What are safe-canary pen tests? Will testing break my system?",
+     "A canary is a harmless marker that proves a weakness exists without exploiting it — an inert string that should never execute, a test account that should never see another account's object, a disguised upload that should never be accepted. Our 17-test suite covers authentication, SQL injection, XSS, SSRF, XXE, API abuse, IDOR, direct and indirect prompt injection, sensor/data poisoning, configuration, business logic, and uploads. It caught 17/17 on a deliberately vulnerable lab twin and 0/17 on a hardened twin (synthetic lab targets). Tests are non-destructive by default, run in a lab first, and only touch production inside your written scope and time-box."],
+    ["What do I actually receive at the end?",
+     "The working gate tuned to your thresholds; a test suite covering accept and every refusal path, which you can re-run yourself; the refusal-log format with reasons named; a severity-calibrated report (verdict first, findings with reproduction steps, fix-and-replay instructions); an honest-limits page stating what is not covered; and the scope-and-method record. It is all yours to keep, including after a one-off pilot."],
+    ["How do you decide how severe a finding is?",
+     "By a 28-rule calibration table, not by headline. Core rules: attribute only the moving term (rate what the bug itself changes), ceilings are set by the attacker set (who can actually reach it), and self-help bounds severity (if the victim can trivially undo it, it is not Critical). That is why our Criticals are rare — and why, when we do rate one, it is real. Try the miniature in the Admin Analytics tab."],
+    ["Do you need my passwords or production access?",
+     "No. We never ask for production passwords. Testing uses test accounts you create, sample data, and a lab twin first; any production access is named in the written scope with an end date. If a test cannot be done safely inside those bounds, it does not run."],
+    ["My AI agent reads documents and feeds. Can you test that?",
+     "Yes — that is the indirect prompt-injection and data-poisoning part of the suite. We hide a canary override inside content the agent ingests and check it is treated as data, not instructions; we feed outlier canary values and check the gate quarantines them instead of acting. Direct injection, scope checks before action, and auditable refusals are tested the same way."],
+    ["What if the gate refuses something legitimate?",
+     "Then the refusal log tells you exactly why — thin evidence, drift, a missing source — and what would clear it. Thresholds are baselined on your data and fixed in the written scope, and re-tuned only on evidence from that log, never because a refusal was inconvenient. A gate that never refuses is decoration; a gate that refuses everything is broken. We prove both directions before handover."],
+    ["Are the proof numbers from real clients?",
+     "No, and we label them accordingly. The 83,248 epochs (75,755 accepted / 7,493 rejected, zero false accepts) were synthetic scenarios run against our own gate, finalized Dec 20, 2026; the 17/17 and 0/17 pen-test results are from lab twins we built. No client logos, no invented testimonials. During a pilot, the same method runs against your gate and produces your numbers."]
   ];
   var oracleQs = document.getElementById("oracleQs"),
       oracleTitle = document.getElementById("oracleTitle"),
@@ -1076,6 +1460,64 @@
     crtToggle.setAttribute("aria-pressed", on ? "true" : "false");
     crtToggle.textContent = "CRT Scanlines: " + (on ? "On" : "Off");
   });
+
+
+  /* ---------- pen-test filter ---------- */
+  var ptGrid = document.getElementById("ptGrid"), ptCount = document.getElementById("ptCount");
+  if (ptGrid){
+    var ptCards = Array.prototype.slice.call(ptGrid.querySelectorAll(".pt"));
+    document.querySelectorAll(".filter").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var f = btn.getAttribute("data-filter"), shown = 0;
+        document.querySelectorAll(".filter").forEach(function(b){ b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+        ptCards.forEach(function(c){
+          var on = f === "all" || c.getAttribute("data-cat") === f;
+          c.hidden = !on; if (on) shown++;
+        });
+        ptCount.textContent = "// showing " + shown + " of 17 tests · lab-twin result: vulnerable twin 17/17 caught, hardened twin 0/17 — synthetic lab targets, not client systems.";
+        signals += 1; updateStats();
+      });
+    });
+  }
+
+  /* ---------- severity calibration mini ---------- */
+  var sev = { reach: 2, impact: 1, help: 0 };
+  var sevWord = document.getElementById("sevWord"), sevText = document.getElementById("sevText");
+  function renderSev(){
+    if (!sevWord) return;
+    var score = sev.reach + sev.impact - sev.help;
+    var word, text;
+    if (sev.reach === 2 && sev.impact === 2 && sev.help === 0){
+      word = "Critical";
+      text = "Reachable by anyone, changes money or destroys data, and the victim cannot undo it. All three ceilings are open at once — this is what Critical is reserved for. Fix first, today.";
+    } else if (score >= 3){
+      word = "High";
+      text = "Serious and reachable, but one ceiling holds — impact is bounded, or reaching it takes an account. Fix in the current cycle, ahead of feature work.";
+    } else if (score === 2){
+      word = "Medium";
+      text = "Real, but bounded: limited reach, limited impact, or easy self-help caps what an attacker gains. Schedule the fix; do not burn the weekend.";
+    } else if (score === 1){
+      word = "Low";
+      text = "Narrow reach or minor effect. Fix when convenient, note it in the report, and spend the effort where the ceilings are open.";
+    } else {
+      word = "Informational";
+      text = "Admin-only, cosmetic, or trivially self-corrected. Recorded for completeness — rating this Critical would be exactly the inflation the 28 rules exist to prevent.";
+    }
+    sevWord.textContent = word;
+    sevText.textContent = text;
+  }
+  document.querySelectorAll(".sev-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var key = btn.getAttribute("data-sev");
+      sev[key] = parseInt(btn.getAttribute("data-val"), 10);
+      document.querySelectorAll(".sev-btn[data-sev='" + key + "']").forEach(function(b){
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      renderSev();
+      signals += 1; updateStats();
+    });
+  });
+  renderSev();
 
   syncOutputs(); syncSeg(); updateStats();
 })();
