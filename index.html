@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
 <title>MetaGuard — QEN Nexus Master UI</title>
-<meta name="description" content="MetaGuard Cyber Systems builds fail-closed verification gates with a transparent process: step-by-step gate decisions, 17 safe-canary pen tests, replay-tested detection, AI agent guardrails, and severity-calibrated audit reports. Gate v2 measured on 360,000 seeded synthetic labeled decisions: recall 0.9993, precision 0.889, nominal false-positive rate 0.0000, median latency 6.8 µs, ~136,000 decisions/sec. No client traffic in these numbers. Authorized scope and lab only." />
+<meta name="description" content="MetaGuard Cyber Systems builds fail-closed verification gates with a transparent process: step-by-step gate decisions, 17 safe-canary pen tests, replay-tested detection, AI agent guardrails, and severity-calibrated audit reports. Gate v3: adversarial sequence detection 1.000 in every tested synthetic scenario (zero-sum, correlation-break, intermittent, dropout, NaN/inf/short/replay, timestamp); 360,000-decision regression recall 0.9997, nominal FPR 0; benign nominal FPR 0.00024; median latency ~27 µs, ~31,000 decisions/sec single-thread excluding network/logging. Synthetic only, no client traffic. Authorized scope and lab only." />
 <meta name="copyright" content="© 2026 Metaguard Cyber Systems / Echo Lattice LLC. All rights reserved. Golden Valley, Arizona." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -148,9 +148,9 @@
   .console-body div{white-space:pre-wrap;word-break:break-word}
   .caret{display:inline-block;width:8px;height:15px;background:var(--mint);vertical-align:-2px;animation:pulse 1.1s steps(1) infinite}
 
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0 6px}
-  @media(max-width:820px){.stats{grid-template-columns:1fr 1fr}}
-  .stat{border:1px solid var(--line-soft);border-radius:13px;padding:18px;background:rgba(4,11,22,.6)}
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:28px 0 6px}
+  @media(max-width:820px){.stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+  .stat{border:1px solid var(--line-soft);border-radius:13px;padding:18px;background:rgba(4,11,22,.6);min-width:0;overflow-wrap:anywhere}
   .stat b{font-family:var(--mono);font-size:1.85rem;font-weight:700;display:block;line-height:1.1;color:var(--ink)}
   .stat b em{font-style:normal;color:var(--mint)}
   .stat span{color:var(--mut);font-size:.94rem;display:block;margin-top:4px}
@@ -397,7 +397,7 @@
       <div>
         <p class="hh-kicker">Echo &amp; Witness Protocol v13.0 // MetaGuard</p>
         <p class="hh-title">Meta<span class="mint">Guard</span> Verification Nexus</p>
-        <p class="hh-sub">Fail-closed verification gates for small business and AI systems. Every control ships with a test that can fail it — if it can't fail, it isn't a control. Gate v2 measured on <strong>360,000 labeled decisions</strong>: <strong>recall 0.9993</strong>, precision 0.889, nominal false alarms 0 — synthetic benchmark, limits stated plainly below.</p>
+        <p class="hh-sub">Fail-closed verification gates for small business and AI systems. Every control ships with a test that can fail it — if it can't fail, it isn't a control. Gate v3: <strong>adversarial sequence detection 1.000</strong> in every tested synthetic scenario, <strong>regression recall 0.9997</strong> on 360,000 labeled decisions, benign nominal false-positive rate 0.00024 — synthetic benchmark, no client traffic, limits stated plainly below.</p>
       </div>
       <div class="hh-right">
         <span class="pill"><span class="dot" aria-hidden="true"></span>QEN Nexus Master</span>
@@ -406,7 +406,7 @@
           <div><span>System Entropy</span><b id="entropyVal">18.4%</b></div>
           <div><span>Benchmark Decisions</span><b id="signalsVal">360,000</b></div>
         </div>
-        <p class="hh-status" id="hhStatus" aria-live="polite">// gate v2 benchmark Dec 21, 2026 · recall 0.9993 · precision 0.889 · nominal FPR 0.0000 · synthetic, seeded</p>
+        <p class="hh-status" id="hhStatus" aria-live="polite">// gate v3 · adversarial detection 1.000 (synthetic) · regression recall 0.9997 · benign nominal FPR 0.00024 · no client traffic</p>
       </div>
     </div>
   </header>
@@ -449,9 +449,9 @@
   <section class="card tab-panel" role="tabpanel" id="panel-hud" aria-labelledby="tab-hud">
     <div class="hero-grid">
       <div>
-        <p class="kicker">Gate v2 Status: Fail-Closed · Recall 0.9993 · Nominal FPR 0.0000</p>
+        <p class="kicker">Gate v3 Status: Fail-Closed · Adversarial Detection 1.000 · Regression Recall 0.9997</p>
         <h1>Security that can say <span class="no">no.</span></h1>
-        <p class="lede">MetaGuard builds <strong>verification gates</strong> for small businesses and AI systems — checks that refuse to act when the evidence is thin, the data is poisoned, or the authorization isn't there. We benchmarked our own gate instead of quoting volume: <strong>259,810 of 260,000 attacks caught</strong> across large, small, slow-ramp, and stuck-sensor scenarios.</p>
+        <p class="lede">MetaGuard builds <strong>verification gates</strong> for small businesses and AI systems — checks that refuse to act when the evidence is thin, the data is poisoned, or the authorization isn't there. We benchmarked our own gate instead of quoting volume, then attacked it adversarially: <strong>sequence detection 1.000 in every tested synthetic scenario</strong> — zero-sum bias, correlation breaks, intermittent attacks, dropout, NaN/inf/short/replay inputs, and timestamp manipulation.</p>
         <div class="hero-ctas">
           <button class="btn btn-mint" type="button" data-goto="workspace">Start a fixed-scope pilot</button>
           <a class="btn btn-ghost" href="#gate-demo">Try the gate demo ↓</a>
@@ -464,15 +464,15 @@
       </div>
     </div>
 
-    <div class="stats" aria-label="Gate v2 measured benchmark">
-      <div class="stat"><b>0.9993</b><span>recall — 259,810 / 260,000 attacks caught, incl. small, slow &amp; stuck</span></div>
-      <div class="stat"><b>0.889</b><span>precision pooled — lowered by recalibration &amp; variance alarms, named below</span></div>
-      <div class="stat"><b>0.0000</b><span>nominal benign false-positive rate</span></div>
-      <div class="stat"><b>6.8<em>µs</em></b><span>median decision latency · ~136,000/sec single-thread, excl. network/logging</span></div>
+    <div class="stats" aria-label="Gate v3 measured benchmark">
+      <div class="stat"><b>1.000</b><span>adversarial sequence detection — every tested synthetic scenario: zero-sum, correlation-break, intermittent, dropout, NaN/inf/short/replay, timestamp</span></div>
+      <div class="stat"><b>0.82</b><span>precision, pooled only with this context: dominated by by-design benign alarms (recalibration / variance / uncalibrated correlated benign) in the pooled false-positive rate — never quote pooled precision alone; nominal benign FPR is 0.00024</span></div>
+      <div class="stat"><b>0.00024</b><span>benign nominal false-positive rate (≈0.02%); 360k regression nominal FPR 0, recall 0.9997</span></div>
+      <div class="stat"><b>~27<em>µs</em></b><span>median (p50) decision latency · ~31,000/sec single-thread, excl. network/logging — v3 costs ~4× v2 for adversarial coverage, named</span></div>
     </div>
     <div class="callout">
       <h3>Honest limits, up front</h3>
-      <p>These are <b>360,000 seeded synthetic labeled decisions</b> (18 scenarios × 20,000, seed 20261221) — <b>no client traffic</b>, no real sensor or attack corpus. Pooled false-positive rate is <b>0.323</b>, driven by legitimate recalibration shift (alarms 0.9998 until re-authorized) and doubled variance (0.4498); heavy-tailed benign noise false-alarms at <b>0.163</b>. Your stream gets calibrated and re-benchmarked during the Pilot — you receive this same table for your own data.</p>
+      <p>These are <b>synthetic tests only</b> — a 360,000-decision seeded regression plus adversarial sequence scenarios we generated; <b>no client traffic</b>, no real sensor or attack corpus. Pooled precision is <b>0.82</b> only in pooled-FPR context: it is dominated by by-design benign alarms, so it is never quoted alone. Heavy-tailed benign noise false-alarms at <b>0.19</b>, and correlated benign traffic alarms until it is calibrated to your stream. Your stream gets calibrated and re-benchmarked during the Pilot — you receive this same table for your own data.</p>
     </div>
 
     <div class="demo-grid" id="gate-demo">
@@ -540,7 +540,7 @@
     <div class="section-head">
       <p class="kicker">Process // Step by Step</p>
       <h2>How one gate decision actually happens.</h2>
-      <p>No black box. This is the exact sequence behind the demo above. The measured v2 benchmark behind the headline numbers — including where v1 failed — is detailed in the Harmonic Matrix tab. Try it against the presets: each one breaks a different step, and the gate names which.</p>
+      <p>No black box. This is the exact sequence behind the demo above. The measured v3 benchmark behind the headline numbers — including where v1 and v2 failed — is detailed in the Harmonic Matrix tab. Try it against the presets: each one breaks a different step, and the gate names which.</p>
     </div>
     <div class="flow">
       <div class="step"><span class="n">1</span><div><h3>An action asks permission</h3><p>A price wants to publish, an agent wants to act, a feed wants to be trusted. Nothing proceeds on its own — the request itself is what triggers the gate. <b>Try it:</b> every preset above starts here.</p></div></div>
@@ -552,7 +552,7 @@
     </div>
     <div class="callout">
       <h3>Reading a verdict</h3>
-      <p><b>ACCEPT</b> means every check cleared at that moment — not that the decision is guaranteed right. <b>REJECT</b> means the evidence, integrity, or authorization wasn't there yet — not that something is definitely wrong. The gate's job is to make “we don't know yet” stop the action instead of being waved through. Measured on 360,000 labeled synthetic decisions, gate v2 caught <b>259,810 of 260,000 attacks (recall 0.9993)</b> with <b>zero false alarms on nominal benign traffic</b> — while honestly alarming on legitimate recalibration until it is re-authorized, because that is exactly how slow poisoning hides.</p>
+      <p><b>ACCEPT</b> means every check cleared at that moment — not that the decision is guaranteed right. <b>REJECT</b> means the evidence, integrity, or authorization wasn't there yet — not that something is definitely wrong. The gate's job is to make “we don't know yet” stop the action instead of being waved through. On the 360,000-decision synthetic regression, gate v3 recall is <b>0.9997</b> with nominal FPR <b>0</b> on that set; a separate benign run measured nominal FPR <b>0.00024</b>. Adversarial sequence detection was <b>1.000</b> in every tested synthetic scenario — while honestly alarming on legitimate recalibration and uncalibrated correlated benign traffic until calibrated, because that is exactly how slow poisoning hides.</p>
     </div>
   </section>
 
@@ -594,7 +594,7 @@
       <div><h3>Detection-as-Product</h3><p class="who">For teams who need alerts that survive contact</p></div>
       <div><p>Every detection ships with a replay test: a recorded attack pattern run back through the rule to prove it fires. A control that has never failed a test has never been tested.</p>
       <ul>
-        <li><b>Replay-tested rules</b> — each detection proven against emulated adversary behavior</li>
+        <li><b>Replay-tested rules</b> — each detection tested against synthetic adversary patterns only; no claim beyond the tested synthetic scenarios</li>
         <li><b>Kill condition per control</b> — the exact result that would flip the verdict, named up front</li>
         <li><b>Alert-latency budget</b> — measured time from event to alert, not a promise</li>
       </ul></div></article>
@@ -656,7 +656,7 @@
       <h3>What we will never ask you for</h3>
       <p>Production passwords. Unscoped access. Permission to test a competitor or “just check” a system you don't own. If a test needs access, it uses a test account you create, inside the written scope, and the scope says exactly when that access ends.</p>
     </div>
-    <p class="auth-note" style="margin-top:26px;max-width:none"><b>Built &amp; tested integrations:</b> REST <span class="mono">/gate/check</span>, <span class="mono">/stats</span>, and <span class="mono">/health</span> endpoints, reject webhooks, and an embeddable status widget — wired to gate v2 — recall 0.9993, precision 0.889, nominal FPR 0.0000, median 6.8 µs on 360,000 seeded synthetic labeled decisions — plus an authorized recalibration endpoint (<span class="mono">POST /gate/recalibrate</span>, token-gated, fail-closed otherwise).</p>
+    <p class="auth-note" style="margin-top:26px;max-width:none"><b>Built &amp; tested integrations:</b> REST <span class="mono">/gate/check</span>, <span class="mono">/stats</span>, and <span class="mono">/health</span> endpoints, reject webhooks, and an embeddable status widget — wired to gate v3 — adversarial sequence detection 1.000 in every tested synthetic scenario, regression recall 0.9997 on 360,000 seeded synthetic labeled decisions, benign nominal FPR 0.00024, median ~27 µs (~31,000/sec single-thread, excl. network/logging); local API load 957 req/s, p50 3.1 ms, p95 18 ms — plus an authorized recalibration endpoint (<span class="mono">POST /gate/recalibrate</span>, token-gated, fail-closed otherwise).</p>
   </section>
 
   <!-- ===== Harmonic Matrix (proof) ===== -->
@@ -664,46 +664,53 @@
     <div class="panel-head">
       <p class="kicker">Harmonic Matrix // Proof</p>
       <h2>Measured, not <span class="mint">marketed.</span></h2>
-      <p>Actual gating numbers, measured on 360,000 seeded synthetic labeled decisions (18 scenarios × 20,000, seed 20261221) — large attacks, small constant bias, slow ramps, stuck sensors, and harder benign traffic. No client logos, no client traffic, no invented numbers. Epoch counts are history, at the bottom of this tab.</p>
+      <p>Actual gating numbers for gate v3: adversarial sequence scenarios (zero-sum, correlation-break, intermittent, dropout, NaN/inf/short/replay, timestamp) plus a 360,000-decision seeded synthetic regression. Synthetic only — no client logos, no client traffic, no invented numbers. Epoch counts are history, at the bottom of this tab.</p>
     </div>
     <div class="proof-grid">
-      <div class="proof"><div class="big">0.9993</div>
-        <h3>Recall — 259,810 / 260,000 Attacks Caught</h3>
-        <p>Gate v2 across all attack scenarios: large steps, small bias down to +0.1, slow ramps at every rate tested (1.000), stuck/frozen sensor (0.9990), single-dimension +0.3 (0.9934). 190 attacks missed of 260,000. This is the number that matters — not how many epochs ran.</p></div>
-      <div class="proof"><div class="big">0.889<em> / </em>0.0000</div>
-        <h3>Precision Pooled / Nominal False-Positive Rate</h3>
-        <p>Precision 0.889 pooled, because legitimate recalibration shift and doubled-variance benign traffic alarm by design until re-authorized. On nominal benign traffic the false-positive rate is <strong>0.0000</strong> (correlated benign: 0.0027). Pooled FPR 0.323 — stated, not hidden in the average.</p></div>
-      <div class="proof"><div class="big">6.8<em>µs</em></div>
-        <h3>Median Latency · ~136,000 Decisions/Sec</h3>
-        <p>p50 6.8 µs, p95 7.1 µs, single-thread pure gate step in our lab, excluding network, logging, authorization, and I/O — the API layer will dominate in production, and we say so rather than quoting the microsecond number alone.</p></div>
-      <div class="proof"><div class="big">0.375<em> → </em>0.9993</div>
-        <h3>What v1 Missed, and the Fix That Shipped</h3>
-        <p>v1 pooled recall was <strong>0.375</strong>: small constant bias, slow ramps, and stuck sensors were absorbed by the adaptive baseline and missed ~100%. No threshold fixed it — architecture, not tuning. v2 adds an anchored CUSUM drift detector (calibrated baseline that never adapts), a stuck-sensor detector, and a variance monitor. Shipped Dec 21, 2026, re-measured on the same 360,000 decisions.</p></div>
+      <div class="proof"><div class="big">1.000</div>
+        <h3>Adversarial Sequence Detection — Every Tested Scenario</h3>
+        <p>Gate v3 detected <strong>1.000</strong> in each tested synthetic adversarial scenario: zero-sum bias, correlation-break, intermittent attack, dropout, NaN / inf / short / replay inputs, and timestamp manipulation. Tested synthetic scenarios only — that is the whole claim, and its boundary.</p></div>
+      <div class="proof"><div class="big">0.82<em> pooled</em></div>
+        <h3>Precision — Only With Pooled-FPR Context Adjacent</h3>
+        <p>Pooled precision is <strong>0.82</strong>, dominated by by-design benign alarms in the pooled false-positive rate — legitimate recalibration, variance shifts, and uncalibrated correlated benign traffic alarm until calibrated. Do not quote pooled precision alone. Beside it: benign nominal FPR <strong>0.00024</strong> (≈0.02%), and on the 360k regression nominal FPR <strong>0</strong> with recall <strong>0.9997</strong>.</p></div>
+      <div class="proof"><div class="big">~27<em>µs</em></div>
+        <h3>Median Latency · ~31,000 Decisions/Sec, Excl. Network/Logging</h3>
+        <p>p50 ~27 µs, ~31,000 decisions/sec single-thread, <strong>excluding network and logging</strong> — the qualifier travels with the number. v3 costs about <strong>4× v2</strong> per decision; that is the named price of the adversarial coverage above. Local API load test: <strong>957 req/s, p50 3.1 ms, p95 18 ms</strong> — a local lab measurement, not a capacity guarantee for your deployment.</p></div>
+      <div class="proof"><div class="big">0.375<em> → </em>0.9997</div>
+        <h3>What v1 and v2 Missed, and the Fixes That Shipped</h3>
+        <p>v1 pooled recall was <strong>0.375</strong>: small constant bias, slow ramps, and stuck sensors were absorbed by the adaptive baseline. v2 added an anchored CUSUM drift detector, a stuck-sensor detector, and a variance monitor. Adversarial testing then found v2 holes — zero-sum bias, correlation breaks, dropout, NaN accepted, replay — and v3 shipped against them: regression recall <strong>0.9997</strong> on 360,000 synthetic decisions, adversarial sequence detection <strong>1.000</strong> in every tested synthetic scenario.</p></div>
+      <div class="proof"><div class="big">17/18<em> known</em></div>
+        <h3>Prompt Gate — First Layer Only, Not Standalone Protection</h3>
+        <p>Known-pattern prompt attacks caught <strong>17/18</strong>; benign prompts <strong>0/20</strong> false positives; novel paraphrases <strong>0/6</strong> caught. Read that last number plainly: the prompt gate is a <strong>first layer only</strong> and we do <strong>not</strong> claim standalone prompt-injection protection. Novel wording evades pattern matching — scope checks, authorization gates, and auditable refusals have to carry the rest.</p></div>
+      <div class="proof"><div class="big">957<em> req/s</em></div>
+        <h3>API Load — Local Lab Measurement</h3>
+        <p>Local load test of the gate API: <strong>957 req/s, p50 3.1 ms, p95 18 ms</strong>. That is what our lab machine did; it is not a modeled capacity figure and not a promise about your hardware, network, or logging path. Your Pilot measures it on your stream.</p></div>
     </div>
-    <div class="bars" aria-label="Gate v2 benchmark chart">
-      <div class="bar-row"><span class="bl">RECALL — ALL ATTACKS (V2)</span><div class="bar-track"><div class="bar-fill" style="width:99.93%"></div></div><span class="bv">0.9993</span></div>
-      <div class="bar-row"><span class="bl">PRECISION — POOLED (V2)</span><div class="bar-track"><div class="bar-fill" style="width:88.9%"></div></div><span class="bv">0.889</span></div>
-      <div class="bar-row"><span class="bl">NOMINAL BENIGN FPR (V2)</span><div class="bar-track"><div class="bar-fill red" style="width:0%"></div></div><span class="bv">0.0000</span></div>
-      <div class="bar-row"><span class="bl">POOLED FPR — ALL BENIGN (V2)</span><div class="bar-track"><div class="bar-fill amber" style="width:32.3%"></div></div><span class="bv">0.323</span></div>
-      <div class="bar-row"><span class="bl">RECALIBRATION SHIFT ALARM</span><div class="bar-track"><div class="bar-fill amber" style="width:99.98%"></div></div><span class="bv">0.9998</span></div>
-      <div class="bar-row"><span class="bl">DOUBLED-VARIANCE BENIGN ALARM</span><div class="bar-track"><div class="bar-fill amber" style="width:44.98%"></div></div><span class="bv">0.4498</span></div>
-      <div class="bar-row"><span class="bl">HEAVY-TAIL BENIGN FPR (V2)</span><div class="bar-track"><div class="bar-fill amber" style="width:16.3%"></div></div><span class="bv">0.163</span></div>
+    <div class="bars" aria-label="Gate v3 benchmark chart">
+      <div class="bar-row"><span class="bl">ADVERSARIAL DETECTION (V3, SYNTHETIC)</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bv">1.000</span></div>
+      <div class="bar-row"><span class="bl">REGRESSION RECALL — 360K (V3)</span><div class="bar-track"><div class="bar-fill" style="width:99.97%"></div></div><span class="bv">0.9997</span></div>
+      <div class="bar-row"><span class="bl">PRECISION — POOLED, BY-DESIGN ALARMS DOMINATE (V3)</span><div class="bar-track"><div class="bar-fill" style="width:82%"></div></div><span class="bv">0.82</span></div>
+      <div class="bar-row"><span class="bl">BENIGN NOMINAL FPR (V3)</span><div class="bar-track"><div class="bar-fill red" style="width:0.024%"></div></div><span class="bv">0.00024</span></div>
+      <div class="bar-row"><span class="bl">HEAVY-TAIL BENIGN FPR (V3)</span><div class="bar-track"><div class="bar-fill amber" style="width:19%"></div></div><span class="bv">0.19</span></div>
+      <div class="bar-row"><span class="bl">PROMPT GATE — KNOWN PATTERNS</span><div class="bar-track"><div class="bar-fill" style="width:94.4%"></div></div><span class="bv">17/18</span></div>
+      <div class="bar-row"><span class="bl">PROMPT GATE — NOVEL PARAPHRASE</span><div class="bar-track"><div class="bar-fill red" style="width:0%"></div></div><span class="bv">0/6</span></div>
       <div class="bar-row"><span class="bl">RECALL — V1, SAME SET</span><div class="bar-track"><div class="bar-fill red" style="width:37.5%"></div></div><span class="bv">0.375</span></div>
     </div>
     <div class="limits">
-      <div class="limit yes"><h3>What v2 catches now</h3>
+      <div class="limit yes"><h3>What v3 catches now (tested synthetic)</h3>
         <ul>
-          <li><b>Small constant bias</b> — +0.1 all dimensions detected 0.9993 (v1: 0.0000)</li>
-          <li><b>Slow ramps</b> — every rate tested detected 1.000 before bias reached 1.0 (v1: ~0)</li>
-          <li><b>Stuck / frozen sensor</b> — 0.9990 (v1: 0.0000)</li>
-          <li><b>Large attacks</b> — 1.000, as before, with 0 nominal false alarms</li>
+          <li><b>Adversarial sequences</b> — zero-sum, correlation-break, intermittent, dropout, timestamp: detection 1.000 in every tested synthetic scenario</li>
+          <li><b>Malformed inputs</b> — NaN / inf / short / replay sequences rejected as part of that 1.000</li>
+          <li><b>Regression set</b> — recall 0.9997 on 360,000 synthetic decisions, nominal FPR 0 on that set</li>
+          <li><b>Known-pattern prompts</b> — 17/18 caught, 0/20 benign false positives (first layer only)</li>
         </ul></div>
       <div class="limit no"><h3>Honest limits &amp; trade-offs</h3>
         <ul>
-          <li><b>Synthetic only</b> — seeded Gaussian-family data we generated; no client traffic, no real attack corpus</li>
-          <li><b>Recalibration alarms</b> — a legitimate +0.2 shift alarms 0.9998 until re-authorized via the recalibration workflow</li>
-          <li><b>Variance &amp; heavy tails</b> — doubled variance alarms 0.4498; heavy-tail FPR worsened 0.080 → 0.163</li>
-          <li><b>Abstract units</b> — magnitudes (nominal σ=0.15) must be calibrated to your stream before these rates mean anything live</li>
+          <li><b>Synthetic only</b> — data and attack patterns we generated; no client traffic, no real attack corpus</li>
+          <li><b>Heavy-tail benign FPR 0.19</b> — heavy-tailed benign noise false-alarms at 0.19 until calibrated</li>
+          <li><b>Correlated benign alarms</b> — uncalibrated correlated benign traffic alarms by design until calibrated to your stream; this dominates pooled precision (0.82, pooled-FPR context adjacent above)</li>
+          <li><b>Prompt paraphrase gap</b> — novel paraphrases evaded the prompt gate 0/6; it is a first layer, not standalone prompt-injection protection</li>
+          <li><b>Abstract units</b> — magnitudes must be calibrated to your stream before these rates mean anything live</li>
         </ul></div>
     </div>
     <p class="proof-note">// supporting, secondary: verification-gate test suite 86/86 passing (refusal paths included) · evidence floor n≥5 across independent sources · 28 severity-calibration rules. These support the benchmark above; they do not replace it.</p>
@@ -714,7 +721,7 @@
     </div>
     <div class="detail-grid two">
       <div class="detail"><span class="d-tag">Method 01 · Synthetic, labeled, seeded</span><h3>360,000 decisions, reproducible</h3><p>18 scenarios × 20,000 samples, seed <b>20261221</b>: nominal and harder benign traffic alongside large, small, slow-ramp, and stuck-sensor attacks, each labeled before it runs. Synthetic and generated by us — they prove gate behavior on these distributions, not production performance, and claiming otherwise would fail our own gate.</p></div>
-      <div class="detail"><span class="d-tag">Method 02 · We published the failure first</span><h3>v1 recall 0.375, in the open</h3><p>The first honest measurement was bad: pooled recall <b>0.375</b>, because the adaptive baseline absorbed small and slow attacks. A threshold sweep proved no tuning could fix absorbed attacks scoring like benign. We publish that number next to the v2 fix because a gate you cannot measure is a gate you cannot trust.</p></div>
+      <div class="detail"><span class="d-tag">Method 02 · We published the failure first</span><h3>v1 recall 0.375, in the open</h3><p>The first honest measurement was bad: pooled recall <b>0.375</b>, because the adaptive baseline absorbed small and slow attacks. A threshold sweep proved no tuning could fix absorbed attacks scoring like benign. We publish that number next to the v2/v3 fixes because a gate you cannot measure is a gate you cannot trust.</p></div>
       <div class="detail"><span class="d-tag">Method 03 · Kill condition</span><h3>What would have killed the claim</h3><p>Small/slow recall near zero killed the v1 design and sent it back for the anchored CUSUM, stuck-sensor, and variance monitors. The kill condition is named before the run, not negotiated after it — the same rule we apply to client controls.</p></div>
       <div class="detail"><span class="d-tag">Method 04 · Re-runnable</span><h3>Reproduce it during a pilot</h3><p>Seeded generation and labeled scenarios make the run reproducible; code and raw results are available on request. During a Pilot we calibrate to your stream and re-benchmark, so you receive this same recall / precision / FPR table for your own data before Monthly Guard.</p></div>
     </div>
@@ -733,7 +740,7 @@
       <h3>Why a twin, and why canaries?</h3>
       <p>A <b>canary</b> is a harmless marker planted to prove a path exists — a unique string that should never come back, an inert file that should never be accepted, a test account that should never see another account's object. If the canary gets through, the weakness is proven <b>without</b> extracting real data, defacing anything, or leaving a hole behind. The vulnerable twin proves the tests can catch; the hardened twin proves they don't cry wolf.</p>
     </div>
-    <p class="proof-note">// history, secondary: the earlier 83,248-epoch proofing run (Dec 20, 2026; 75,755 accepted / 7,493 rejected, zero false accepts) measured only large attacks at 6–80σ — volume, not detection quality. It is kept as history, not headline proof. The v2 benchmark above supersedes it. If a number can't be reproduced, it doesn't go on this page.</p>
+    <p class="proof-note">// history, secondary: the earlier 83,248-epoch proofing run (Dec 20, 2026; 75,755 accepted / 7,493 rejected, zero false accepts) measured only large attacks at 6–80σ — volume, not detection quality. It is kept as history, not headline proof. The v3 benchmark above supersedes it. If a number can't be reproduced, it doesn't go on this page.</p>
   </section>
 
   <!-- ===== Network Radar (gate flow) ===== -->
@@ -771,7 +778,7 @@
         <div class="step"><span class="n">1</span><div><h3>Scope in Writing</h3><p>What may be tested or acted on, by whom, until when. No scope, no run.</p></div></div>
         <div class="step"><span class="n">2</span><div><h3>Evidence Check</h3><p>Enough independent samples? Sources that don't share a failure mode?</p></div></div>
         <div class="step"><span class="n">3</span><div><h3>Integrity Check</h3><p>Poisoning, drift, and manipulation screened before anything is trusted.</p></div></div>
-        <div class="step reject"><span class="n">4</span><div><h3>Decide — or Refuse</h3><p>Pass and proceed, or fail closed with the reason named. Silence is never a yes. Gate v2 measured: recall 0.9993 (259,810 / 260,000 attacks), precision 0.889, nominal FPR 0.0000 — synthetic benchmark, limits in the Harmonic Matrix.</p></div></div>
+        <div class="step reject"><span class="n">4</span><div><h3>Decide — or Refuse</h3><p>Pass and proceed, or fail closed with the reason named. Silence is never a yes. Gate v3 measured: adversarial sequence detection 1.000 in every tested synthetic scenario, regression recall 0.9997, benign nominal FPR 0.00024 — synthetic benchmark, no client traffic, limits in the Harmonic Matrix.</p></div></div>
         <div class="step"><span class="n">5</span><div><h3>Replay &amp; Record</h3><p>The decision is logged and replayable, so the next audit starts from evidence.</p></div></div>
       </div>
     </div>
@@ -911,12 +918,13 @@
       <h2>What MetaGuard is — and <span class="mint">isn't.</span></h2>
       <p>A security service that oversells itself is the first thing its own gate should reject.</p>
     </div>
-    <div class="bars" aria-label="Gate v2 performance summary">
-      <div class="bar-row"><span class="bl">RECALL — 260,000 ATTACKS (V2)</span><div class="bar-track"><div class="bar-fill" style="width:99.93%"></div></div><span class="bv">0.9993</span></div>
-      <div class="bar-row"><span class="bl">PRECISION — POOLED (V2)</span><div class="bar-track"><div class="bar-fill" style="width:88.9%"></div></div><span class="bv">0.889</span></div>
-      <div class="bar-row"><span class="bl">NOMINAL BENIGN FPR</span><div class="bar-track"><div class="bar-fill red" style="width:0%"></div></div><span class="bv">0.0000</span></div>
-      <div class="bar-row"><span class="bl">POOLED FPR (RECAL / VARIANCE-DRIVEN)</span><div class="bar-track"><div class="bar-fill amber" style="width:32.3%"></div></div><span class="bv">0.323</span></div>
-      <div class="bar-row"><span class="bl">MEDIAN LATENCY · ~136K/SEC</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bv">6.8 µs</span></div>
+    <div class="bars" aria-label="Gate v3 performance summary">
+      <div class="bar-row"><span class="bl">ADVERSARIAL DETECTION (V3, SYNTHETIC)</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bv">1.000</span></div>
+      <div class="bar-row"><span class="bl">REGRESSION RECALL — 360K (V3)</span><div class="bar-track"><div class="bar-fill" style="width:99.97%"></div></div><span class="bv">0.9997</span></div>
+      <div class="bar-row"><span class="bl">PRECISION — POOLED, BY-DESIGN BENIGN ALARMS DOMINATE POOLED FPR (V3)</span><div class="bar-track"><div class="bar-fill" style="width:82%"></div></div><span class="bv">0.82</span></div>
+      <div class="bar-row"><span class="bl">BENIGN NOMINAL FPR (V3)</span><div class="bar-track"><div class="bar-fill red" style="width:0.024%"></div></div><span class="bv">0.00024</span></div>
+      <div class="bar-row"><span class="bl">HEAVY-TAIL BENIGN FPR (V3)</span><div class="bar-track"><div class="bar-fill amber" style="width:19%"></div></div><span class="bv">0.19</span></div>
+      <div class="bar-row"><span class="bl">MEDIAN LATENCY · ~31K/SEC EXCL. NETWORK/LOGGING</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bv">~27 µs</span></div>
     </div>
     <div class="limits">
       <div class="limit yes"><h3>What You Get</h3>
@@ -926,7 +934,7 @@
           <li><b>Calibrated severity</b> — rated by rule, not by headline</li>
           <li><b>Written scope</b> — agreed before work, honored during it</li>
           <li><b>Reproducible claims</b> — if we state a number, you can re-run it</li>
-          <li><b>Measured gating</b> — recall 0.9993, precision 0.889, nominal FPR 0.0000, 6.8 µs median (360,000 seeded synthetic decisions)</li>
+          <li><b>Measured gating</b> — adversarial detection 1.000 (tested synthetic), regression recall 0.9997, benign nominal FPR 0.00024, ~27 µs median / ~31k per sec single-thread excl. network/logging</li>
         </ul></div>
       <div class="limit no"><h3>What You Don't</h3>
         <ul>
@@ -935,7 +943,7 @@
           <li><b>No inflated findings</b> — we won't manufacture Criticals to sell remediation</li>
           <li><b>No compliance theater</b> — this is engineering, not a checkbox audit</li>
           <li><b>No silent yes</b> — if evidence is missing, the answer is no until it exists</li>
-          <li><b>No live-traffic claim</b> — benchmark data is synthetic, seeded, and ours; no client traffic. Pooled FPR 0.323 (recalibration 0.9998 until re-authorized, doubled variance 0.4498, heavy-tail 0.163)</li>
+          <li><b>No live-traffic claim</b> — benchmark data is synthetic and ours; no client traffic. Heavy-tail benign FPR 0.19; uncalibrated correlated benign alarms until calibrated; pooled precision 0.82 is dominated by those by-design benign alarms in pooled FPR and is never quoted alone. Prompt gate is a first layer only (novel paraphrase 0/6), not standalone prompt-injection protection</li>
         </ul></div>
     </div>
 
@@ -1027,11 +1035,12 @@
         <tr><td>Drift limit</td><td class="tv">≤ 35%</td><td>When a source no longer resembles its own history, its newest data stops being evidence. 2,496 drift rejects in the Dec 20 epoch-history window.</td></tr>
         <tr><td>Severity calibration</td><td class="tv">28 RULES</td><td>Attribute only the moving term; ceilings set by the attacker set; self-help bounds severity.</td></tr>
         <tr><td>Detection proof</td><td class="tv">REPLAY REQUIRED</td><td>A control that has never failed a replay test has never been tested. Findings close only when the replay passes.</td></tr>
-        <tr><td>Gate v2 recall / precision</td><td class="tv">0.9993 / 0.889</td><td>259,810 of 260,000 attacks caught on 360,000 seeded synthetic labeled decisions (seed 20261221). Precision pooled is lowered by recalibration and variance alarms that fire by design until re-authorized.</td></tr>
-        <tr><td>False-positive rate</td><td class="tv">0.0000 NOMINAL</td><td>Nominal benign FPR 0.0000; pooled FPR 0.323 driven by legitimate recalibration shift (0.9998) and doubled variance (0.4498); heavy-tail benign 0.163.</td></tr>
-        <tr><td>Latency / throughput</td><td class="tv">6.8 µs · ~136K/S</td><td>Median pure gate decision, p95 7.1 µs, single-thread, excluding network, logging, authorization, and I/O.</td></tr>
+        <tr><td>Gate v3 adversarial / regression</td><td class="tv">1.000 / 0.9997</td><td>Adversarial sequence detection 1.000 in every tested synthetic scenario (zero-sum, correlation-break, intermittent, dropout, NaN/inf/short/replay, timestamp); regression recall 0.9997 on 360,000 seeded synthetic labeled decisions. Pooled precision 0.82 sits only in pooled-FPR context: dominated by by-design benign alarms, never quoted alone.</td></tr>
+        <tr><td>False-positive rate</td><td class="tv">0.00024 NOMINAL</td><td>Benign nominal FPR 0.00024 (≈0.02%); 360k regression nominal FPR 0; heavy-tail benign FPR 0.19; uncalibrated correlated benign alarms until calibrated.</td></tr>
+        <tr><td>Latency / throughput</td><td class="tv">~27 µs · ~31K/S excl. network/logging</td><td>p50 pure gate decision, single-thread, excluding network/logging (qualifier adjacent to the throughput figure). v3 costs ~4× v2 for adversarial coverage. Local API load: 957 req/s, p50 3.1 ms, p95 18 ms — local measurement, not a capacity guarantee.</td></tr>
+        <tr><td>Prompt gate</td><td class="tv">17/18 · 0/6 NOVEL</td><td>Known-pattern 17/18, benign 0/20 false positives, novel paraphrase 0/6. First layer only — not standalone prompt-injection protection.</td></tr>
         <tr><td>Anchored drift detector</td><td class="tv">CUSUM k=0.05 h=0.8</td><td>Calibrated baseline that never adapts, plus stuck-sensor (20-sample zero-variance) and variance monitors — the v2 fix for small/slow attacks v1 absorbed (~100% missed).</td></tr>
-        <tr><td>Epoch history (secondary)</td><td class="tv">83,248 EPOCHS</td><td>Dec 20, 2026 proofing history: 75,755 accepted / 7,493 rejected, zero false accepts — at large-attack magnitudes only (6–80σ). Superseded as proof by the v2 benchmark above.</td></tr>
+        <tr><td>Epoch history (secondary)</td><td class="tv">83,248 EPOCHS</td><td>Dec 20, 2026 proofing history: 75,755 accepted / 7,493 rejected, zero false accepts — at large-attack magnitudes only (6–80σ). Superseded as proof by the v3 benchmark above.</td></tr>
       </tbody>
     </table>
 
@@ -1049,7 +1058,7 @@
     <div class="section-head">
       <p class="kicker">Tuning // Thresholds Are Starting Points</p>
       <h2>Your gate gets your numbers.</h2>
-      <p>The defaults above are proven starting points, not universal constants. Tuning follows the same discipline as everything else here:</p>
+      <p>The defaults above are starting points tested on synthetic scenarios only, not universal constants. Tuning follows the same discipline as everything else here:</p>
     </div>
     <div class="flow">
       <div class="step"><span class="n">1</span><div><h3>Baseline first</h3><p>We measure your data's actual behavior — sample counts, source agreement, normal drift — before setting any limit, so thresholds reflect your system instead of a template.</p></div></div>
@@ -1065,7 +1074,7 @@
     <div class="panel-head">
       <p class="kicker">Workspace Hub // Pricing</p>
       <h2>Start with a pilot. Earn the rest.</h2>
-      <p>Starting pilot offers — final quote is fixed in writing after a short scope call, before any work begins. No open-ended hourly billing. The gate behind every tier is gate v2, measured at <strong>recall 0.9993, precision 0.889, nominal FPR 0.0000, 6.8 µs median</strong> on 360,000 seeded synthetic labeled decisions — no client traffic, limits stated in the Harmonic Matrix, and your stream re-benchmarked during the Pilot.</p>
+      <p>Starting pilot offers — final quote is fixed in writing after a short scope call, before any work begins. No open-ended hourly billing. The gate behind every tier is gate v3: <strong>adversarial sequence detection 1.000 in every tested synthetic scenario, regression recall 0.9997, benign nominal FPR 0.00024, ~27 µs median (~31,000/sec single-thread, excl. network/logging)</strong> — synthetic only, no client traffic, limits stated in the Harmonic Matrix, and your stream re-benchmarked during the Pilot.</p>
     </div>
     <div class="price-grid">
       <div class="tier">
@@ -1089,7 +1098,7 @@
         <p>Ongoing gates, replay-tested detection, and a monthly calibrated report — for operators who act on data every day.</p>
         <ul>
           <li>Up to three active gates maintained &amp; tuned</li>
-          <li>Monthly replay tests against emulated attacks</li>
+          <li>Monthly replay tests against synthetic attack patterns (tested-synthetic claim only)</li>
           <li>Agent guardrail reviews as your workflows change</li>
           <li>Severity-calibrated monthly report</li>
           <li>Refusal log review — every "no" explained</li>
@@ -1152,7 +1161,7 @@
     <div class="foot">
       <span>© 2026 Metaguard Cyber Systems / Echo Lattice LLC. All rights reserved. Golden Valley, Arizona.</span>
       <span>METAGUARD CYBER SYSTEMS // QEN NEXUS MASTER UI</span>
-      <span id="footStatus">STATUS: FAIL-CLOSED · GATE V2 RECALL 0.9993 · NOMINAL FPR 0.0000</span>
+      <span id="footStatus">STATUS: FAIL-CLOSED · GATE V3 ADVERSARIAL 1.000 (SYNTHETIC) · BENIGN NOMINAL FPR 0.00024</span>
       <button class="crt-btn" id="crtToggle" type="button" aria-pressed="false">CRT Scanlines: Off</button>
     </div>
   </footer>
@@ -1215,11 +1224,13 @@
     ["","  integrity ........ <span class='bad'>poisoning indicators present</span>"],
     ["bad","  VERDICT: REJECT — fail-closed, reasons named"],
     ["",""],
-    ["p","$ metaguard benchmark --v2 --seed 20261221"],
-    ["","  decisions ........ <span class='val'>360,000</span> labeled · 18 scenarios"],
-    ["","  recall/precision . <span class='val'>0.9993</span> / <span class='val'>0.889</span> · nominal FPR <span class='val'>0.0000</span>"],
-    ["","  latency .......... <span class='val'>6.8 µs</span> median · ~136,000/sec single-thread"],
-    ["warn","  limits ........... synthetic, no client traffic · pooled FPR 0.323 (recal/variance)"]
+    ["p","$ metaguard benchmark --v3 --adversarial --regression 360k"],
+    ["","  adversarial ...... <span class='val'>1.000</span> every tested synthetic scenario"],
+    ["","  regression ....... <span class='val'>360,000</span> decisions · recall <span class='val'>0.9997</span> · nominal FPR <span class='val'>0</span>"],
+    ["","  benign nominal ... FPR <span class='val'>0.00024</span> · heavy-tail FPR <span class='val'>0.19</span>"],
+    ["","  latency .......... p50 <span class='val'>~27 µs</span> · ~31,000/sec excl. network/logging"],
+    ["","  api load (local) . <span class='val'>957 req/s</span> · p50 3.1 ms · p95 18 ms"],
+    ["warn","  limits ........... synthetic, no client traffic · prompt gate first layer only (novel 0/6)"]
   ];
   if (reduced){ logLines = boot.slice(); renderLog(); }
   else {
@@ -1442,9 +1453,9 @@
     ["Who is behind MetaGuard?",
      "MetaGuard Cyber Systems, based in Golden Valley, Arizona — independent systems development and cybersecurity research in control theory, state estimation, and verification architecture. The gates on this page run on our own systems first; the proof numbers in the Harmonic Matrix are from those runs. Reach us at 424-417-1938 or clarkt637956@gmail.com."],
     ["What are the actual gating numbers — recall, precision, false alarms, speed?",
-     "Gate v2, measured Dec 21, 2026 on 360,000 seeded synthetic labeled decisions (18 scenarios × 20,000, seed 20261221): recall 0.9993 — 259,810 of 260,000 attacks caught, including small bias, slow ramps, and stuck sensors; precision 0.889 pooled; nominal benign false-positive rate 0.0000; median latency 6.8 microseconds, about 136,000 decisions per second single-thread excluding network and logging. Honest limits: no client traffic in these numbers; pooled FPR is 0.323 because legitimate recalibration alarms 0.9998 until re-authorized and doubled variance alarms 0.4498; heavy-tailed benign noise false-alarms at 0.163."],
+     "Gate v3, synthetic tests only: adversarial sequence detection 1.000 in every tested scenario — zero-sum, correlation-break, intermittent, dropout, NaN/inf/short/replay, and timestamp; regression recall 0.9997 on 360,000 seeded synthetic labeled decisions with nominal FPR 0 on that set; a separate benign run measured nominal FPR 0.00024 (about 0.02%). Pooled precision is 0.82 only in pooled-FPR context — dominated by by-design benign alarms, never quoted alone. Median latency about 27 microseconds, about 31,000 decisions per second single-thread excluding network/logging; v3 costs about 4x v2 for the adversarial coverage. Local API load: 957 req/s, p50 3.1 ms, p95 18 ms. Honest limits: no client traffic; heavy-tail benign FPR 0.19; uncalibrated correlated benign traffic alarms until calibrated."],
     ["What did the 83,248-epoch proofing prove — and what didn't it?",
-     "Less than it sounded. It proved large attacks are caught: 83,248 synthetic epochs (75,755 accepted / 7,493 rejected, zero false accepts, Dec 20, 2026) at magnitudes of 6–80 sigma. When we benchmarked honestly across realistic magnitudes, v1 pooled recall was 0.375 — small constant bias, slow ramps, and stuck sensors were absorbed by the adaptive baseline and missed about 100%. That failure is why gate v2 exists, and why epoch counts are now history on this page, not headline proof."],
+     "Less than it sounded. It proved large attacks are caught: 83,248 synthetic epochs (75,755 accepted / 7,493 rejected, zero false accepts, Dec 20, 2026) at magnitudes of 6–80 sigma. When we benchmarked honestly across realistic magnitudes, v1 pooled recall was 0.375 — small constant bias, slow ramps, and stuck sensors were absorbed by the adaptive baseline and missed about 100%. That failure is why gates v2 and v3 exist, and why epoch counts are now history on this page, not headline proof."],
     ["What does it cost, and where do I book?",
      "Pilot $499 fixed for one gate and one workflow; Monthly Guard $1,500/mo for ongoing gates, replay tests, and calibrated reporting; Scoped Audit custom from $4,999. Final quote is fixed in writing after a scope call. Book at hubbase.app/s/metaguard, call 424-417-1938, or email clarkt637956@gmail.com."],
     ["What exactly happens, step by step, if I start a pilot?",
@@ -1458,11 +1469,11 @@
     ["Do you need my passwords or production access?",
      "No. We never ask for production passwords. Testing uses test accounts you create, sample data, and a lab twin first; any production access is named in the written scope with an end date. If a test cannot be done safely inside those bounds, it does not run."],
     ["My AI agent reads documents and feeds. Can you test that?",
-     "Yes — that is the indirect prompt-injection and data-poisoning part of the suite. We hide a canary override inside content the agent ingests and check it is treated as data, not instructions; we feed outlier canary values and check the gate quarantines them instead of acting. Direct injection, scope checks before action, and auditable refusals are tested the same way."],
+     "Yes — that is the indirect prompt-injection and data-poisoning part of the suite. We hide a canary override inside content the agent ingests and check it is treated as data, not instructions; we feed outlier canary values and check the gate quarantines them instead of acting. Direct injection, scope checks before action, and auditable refusals are tested the same way. Honest ceiling: our prompt gate caught 17/18 known patterns with 0/20 benign false positives but 0/6 novel paraphrases — it is a first layer only, not standalone prompt-injection protection, and we will not sell it as one."],
     ["What if the gate refuses something legitimate?",
      "Then the refusal log tells you exactly why — thin evidence, drift, a missing source — and what would clear it. Thresholds are baselined on your data and fixed in the written scope, and re-tuned only on evidence from that log, never because a refusal was inconvenient. A gate that never refuses is decoration; a gate that refuses everything is broken. We prove both directions before handover."],
     ["Are the proof numbers from real clients?",
-     "No, and we label them accordingly. The v2 benchmark (360,000 seeded synthetic labeled decisions, recall 0.9993, precision 0.889, nominal FPR 0.0000) was generated by us — no client traffic, no real attack corpus; the earlier 83,248 epochs are history at large-attack magnitudes only; the 17/17 and 0/17 pen-test results are from lab twins we built. No client logos, no invented testimonials. During a Pilot we calibrate to your stream and re-benchmark, so you get this same table for your own data."]
+     "No, and we label them accordingly. The v3 results — adversarial sequence detection 1.000 in every tested synthetic scenario, regression recall 0.9997 on 360,000 seeded synthetic labeled decisions, benign nominal FPR 0.00024 — were generated by us: synthetic only, no client traffic, no real attack corpus. Pooled precision 0.82 is dominated by by-design benign alarms in pooled FPR and is never quoted alone; heavy-tail benign FPR is 0.19 and uncalibrated correlated benign alarms until calibrated. The prompt gate caught 17/18 known patterns and 0/20 benign false positives but 0/6 novel paraphrases, so it is a first layer only, not standalone prompt-injection protection. The earlier 83,248 epochs are history at large-attack magnitudes only; the 17/17 and 0/17 pen-test results are from lab twins we built. No client logos, no invented testimonials. During a Pilot we calibrate to your stream and re-benchmark, so you get this same table for your own data."]
   ];
   var oracleQs = document.getElementById("oracleQs"),
       oracleTitle = document.getElementById("oracleTitle"),
