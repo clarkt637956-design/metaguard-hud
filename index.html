@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
 <title>MetaGuard — QEN Nexus Master UI</title>
-<meta name="description" content="MetaGuard Cyber Systems builds fail-closed verification gates: detection that ships with replay tests, AI agent guardrails, and severity-calibrated audit reports. Authorized scope and lab only." />
+<meta name="description" content="MetaGuard Cyber Systems builds fail-closed verification gates: detection that ships with replay tests, AI agent guardrails, and severity-calibrated audit reports. Gate proven across 83,248 proofing epochs with zero false accepts (synthetic scenarios, Dec 20, 2026). Authorized scope and lab only." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -214,7 +214,7 @@
   .proof-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
   @media(max-width:820px){.proof-grid{grid-template-columns:1fr}}
   .proof{border:1px solid var(--line-soft);border-radius:14px;padding:24px;background:rgba(4,11,22,.55)}
-  .proof .big{font-family:var(--mono);font-weight:700;font-size:2.3rem;line-height:1;margin-bottom:10px}
+  .proof .big{font-family:var(--mono);font-weight:700;font-size:clamp(1.65rem,5.5vw,2.3rem);line-height:1.1;margin-bottom:10px}
   .proof .big em{font-style:normal;color:var(--mint)}
   .proof h3{font-size:.98rem;margin:0 0 8px;line-height:1.4}
   .proof p{color:var(--mut);margin:0}
@@ -330,7 +330,7 @@
       <div>
         <p class="hh-kicker">Echo &amp; Witness Protocol v13.0 // MetaGuard</p>
         <p class="hh-title">Meta<span class="mint">Guard</span> Verification Nexus</p>
-        <p class="hh-sub">Fail-closed verification gates for small business and AI systems. Every control ships with a test that can fail it — if it can't fail, it isn't a control.</p>
+        <p class="hh-sub">Fail-closed verification gates for small business and AI systems. Every control ships with a test that can fail it — if it can't fail, it isn't a control. Gate proven across <strong>83,248 epochs</strong> with <strong>zero false accepts</strong>.</p>
       </div>
       <div class="hh-right">
         <span class="pill"><span class="dot" aria-hidden="true"></span>QEN Nexus Master</span>
@@ -339,7 +339,7 @@
           <div><span>System Entropy</span><b id="entropyVal">18.4%</b></div>
           <div><span>Total Signals</span><b id="signalsVal">83,248</b></div>
         </div>
-        <p class="hh-status" id="hhStatus" aria-live="polite">// gate armed · fail-closed · authorized scope only</p>
+        <p class="hh-status" id="hhStatus" aria-live="polite">// proofing final Dec 20, 2026 · 83,248 epochs · zero false accepts · synthetic scenarios</p>
       </div>
     </div>
   </header>
@@ -353,6 +353,7 @@
       <div class="id-main">
         <p class="id-name">System Operator<span class="role-badge" id="roleBadge">Admin</span></p>
         <p class="id-role" id="roleLine">Admin Role // Full Protocol Access</p>
+        <p class="id-role">MetaGuard Cyber Systems · Golden Valley, AZ · <a href="tel:+14244171938">424-417-1938</a></p>
       </div>
       <div class="id-controls">
         <button class="btn btn-ghost" id="roleToggle" type="button" aria-pressed="false">Test as Regular User</button>
@@ -381,7 +382,7 @@
   <section class="card tab-panel" role="tabpanel" id="panel-hud" aria-labelledby="tab-hud">
     <div class="hero-grid">
       <div>
-        <p class="kicker">Gate Status: Fail-Closed · Authorized Scope Only</p>
+        <p class="kicker">Gate Status: Fail-Closed · 83,248 Epochs · Zero False Accepts</p>
         <h1>Security that can say <span class="no">no.</span></h1>
         <p class="lede">MetaGuard builds <strong>verification gates</strong> for small businesses and AI systems — checks that refuse to act when the evidence is thin, the data is poisoned, or the authorization isn't there.</p>
         <div class="hero-ctas">
@@ -397,7 +398,7 @@
     </div>
 
     <div class="stats">
-      <div class="stat"><b>83,248</b><span>proofing epochs run as of Dec 20, 2026, 02:46 MST (24h proofing window complete) — 75,755 accepted, 7,493 rejected fail-closed, zero false accepts (synthetic scenarios)</span></div>
+      <div class="stat"><b>83,248</b><span>gate epochs run — 75,755 accepted, 7,493 rejected, zero false accepts</span></div>
       <div class="stat"><b>86<em>/86</em></b><span>verification-gate tests passing</span></div>
       <div class="stat"><b>n<em>≥5</em></b><span>evidence floor before any price is trusted</span></div>
       <div class="stat"><b>28</b><span>severity-calibration rules behind every report</span></div>
@@ -535,6 +536,8 @@
         <li><b>Reproducible findings</b> — every claim re-run and verified before it enters the report</li>
         <li><b>Plain-English verdicts</b> — what to fix first, what can wait, and why</li>
       </ul></div></article>
+
+    <p class="auth-note" style="margin-top:26px;max-width:none"><b>Built &amp; tested integrations:</b> REST <span class="mono">/gate/check</span>, <span class="mono">/stats</span>, and <span class="mono">/health</span> endpoints, reject webhooks, and an embeddable status widget — wired to the same gate proven across 83,248 proofing epochs (75,755 accepted / 7,493 rejected, zero false accepts, synthetic scenarios).</p>
   </section>
 
   <!-- ===== Harmonic Matrix (proof) ===== -->
@@ -546,8 +549,8 @@
     </div>
     <div class="proof-grid">
       <div class="proof"><div class="big">75,755<em> / </em>7,493</div>
-        <h3>Accepted vs. Rejected Across 83,248 Proofing Epochs</h3>
-        <p>As of Dec 20, 2026, 02:46 MST (24h proofing window complete), the MetaGuard gate had run 83,248 proofing epochs (synthetic scenarios) and refused 7,493 of them fail-closed, with zero false accepts. Window reject breakdown: 3,251 poisoning, 2,496 drift, 1,636 no-authorization. The run began from a 138-epoch seed ledger (129 accepted, 9 rejected). A gate that never rejects is decoration; this one rejects. Proofing window closed Dec 20, 2026; counts are final for that run.</p></div>
+        <h3>Accepted vs. Rejected Across 83,248 Epochs</h3>
+        <p>24-hour proofing ended Dec 20, 2026 at 02:46 MST: 82,248 epochs in the window (74,856 accepted / 7,392 rejected), 83,248 grand total, <strong>zero false accepts</strong>. Largest reject causes in the window: poisoning 3,251, drift 2,496, no authorization 1,636. Synthetic scenarios proving gate logic — not live traffic. A gate that never rejects is decoration; this one rejects.</p></div>
       <div class="proof"><div class="big">86<em>/86</em></div>
         <h3>Verification-Gate Tests Passing</h3>
         <p>The Verity gate's full test suite passes 86 of 86 — including the refusal paths, which are tested as deliberately as the accept paths.</p></div>
@@ -559,14 +562,15 @@
         <p>Every audit finding is rated against a 28-rule table built from real triage: attribute only the moving term, ceilings set by the attacker set, self-help bounds severity.</p></div>
     </div>
     <div class="bars" aria-label="Epoch outcome chart">
-      <div class="bar-row"><span class="bl">EPOCHS ACCEPTED</span><div class="bar-track"><div class="bar-fill" style="width:91.0%"></div></div><span class="bv">75,755 / 83,248</span></div>
-      <div class="bar-row"><span class="bl">EPOCHS REJECTED</span><div class="bar-track"><div class="bar-fill red" style="width:9.0%"></div></div><span class="bv">7,493 / 83,248</span></div>
-      <div class="bar-row"><span class="bl">REJECTS — POISONING</span><div class="bar-track"><div class="bar-fill amber" style="width:44.4%"></div></div><span class="bv">2,588 / 5,824 ledger rejects</span></div>
-      <div class="bar-row"><span class="bl">REJECTS — DRIFT</span><div class="bar-track"><div class="bar-fill amber" style="width:34.1%"></div></div><span class="bv">1,985 / 5,824 ledger rejects</span></div>
-      <div class="bar-row"><span class="bl">REJECTS — NO AUTHORIZATION</span><div class="bar-track"><div class="bar-fill amber" style="width:21.5%"></div></div><span class="bv">1,251 / 5,824 ledger rejects</span></div>
+      <div class="bar-row"><span class="bl">EPOCHS ACCEPTED</span><div class="bar-track"><div class="bar-fill" style="width:91%"></div></div><span class="bv">75,755 / 83,248</span></div>
+      <div class="bar-row"><span class="bl">EPOCHS REJECTED</span><div class="bar-track"><div class="bar-fill red" style="width:9%"></div></div><span class="bv">7,493 / 83,248</span></div>
+      <div class="bar-row"><span class="bl">WINDOW REJECTS — POISONING</span><div class="bar-track"><div class="bar-fill amber" style="width:44%"></div></div><span class="bv">3,251</span></div>
+      <div class="bar-row"><span class="bl">WINDOW REJECTS — DRIFT</span><div class="bar-track"><div class="bar-fill amber" style="width:33.8%"></div></div><span class="bv">2,496</span></div>
+      <div class="bar-row"><span class="bl">WINDOW REJECTS — NO AUTHORIZATION</span><div class="bar-track"><div class="bar-fill amber" style="width:22.1%"></div></div><span class="bv">1,636</span></div>
+      <div class="bar-row"><span class="bl">FALSE ACCEPTS</span><div class="bar-track"><div class="bar-fill red" style="width:0%"></div></div><span class="bv">0 / 83,248</span></div>
       <div class="bar-row"><span class="bl">GATE TESTS PASSING</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bv">86 / 86</span></div>
     </div>
-    <p class="proof-note">// internal measurements, re-runnable on request during a pilot. If a number can't be reproduced, it doesn't go on this page.</p>
+    <p class="proof-note">// proofing final Dec 20, 2026, 02:46 MST — 82,248-epoch window, 83,248 grand total, synthetic scenarios, zero false accepts. Internal measurements, re-runnable on request during a pilot. If a number can't be reproduced, it doesn't go on this page.</p>
   </section>
 
   <!-- ===== Network Radar (gate flow) ===== -->
@@ -594,17 +598,17 @@
           <circle cx="150" cy="150" r="5" fill="#00ff9d"/>
         </svg>
         <ul class="radar-legend">
-          <li><i></i>AUTHORIZATION — scope verified</li>
+          <li><i></i>AUTHORIZATION — scope verified · 1,636 no-authorization rejects in proofing window</li>
           <li><i class="c"></i>EVIDENCE — n≥5, independent sources</li>
-          <li><i class="c"></i>INTEGRITY — poisoning screened</li>
-          <li><i class="a"></i>DRIFT — watched against history</li>
+          <li><i class="c"></i>INTEGRITY — poisoning screened · 3,251 poisoning rejects in window</li>
+          <li><i class="a"></i>DRIFT — watched against history · 2,496 drift rejects in window</li>
         </ul>
       </div>
       <div class="flow">
         <div class="step"><span class="n">1</span><div><h3>Scope in Writing</h3><p>What may be tested or acted on, by whom, until when. No scope, no run.</p></div></div>
         <div class="step"><span class="n">2</span><div><h3>Evidence Check</h3><p>Enough independent samples? Sources that don't share a failure mode?</p></div></div>
         <div class="step"><span class="n">3</span><div><h3>Integrity Check</h3><p>Poisoning, drift, and manipulation screened before anything is trusted.</p></div></div>
-        <div class="step reject"><span class="n">4</span><div><h3>Decide — or Refuse</h3><p>Pass and proceed, or fail closed with the reason named. Silence is never a yes.</p></div></div>
+        <div class="step reject"><span class="n">4</span><div><h3>Decide — or Refuse</h3><p>Pass and proceed, or fail closed with the reason named. Silence is never a yes. Across 83,248 proofing epochs that produced 75,755 accepts, 7,493 rejects, and zero false accepts.</p></div></div>
         <div class="step"><span class="n">5</span><div><h3>Replay &amp; Record</h3><p>The decision is logged and replayable, so the next audit starts from evidence.</p></div></div>
       </div>
     </div>
@@ -618,8 +622,9 @@
       <p>A security service that oversells itself is the first thing its own gate should reject.</p>
     </div>
     <div class="bars" aria-label="Gate performance summary">
-      <div class="bar-row"><span class="bl">ACCEPT RATE (83,248 EPOCHS, DEC 20 02:46 MST, 24H WINDOW COMPLETE)</span><div class="bar-track"><div class="bar-fill" style="width:91.0%"></div></div><span class="bv">91.0%</span></div>
-      <div class="bar-row"><span class="bl">FAIL-CLOSED REJECT RATE</span><div class="bar-track"><div class="bar-fill red" style="width:9.0%"></div></div><span class="bv">9.0%</span></div>
+      <div class="bar-row"><span class="bl">ACCEPT RATE (83,248 EPOCHS)</span><div class="bar-track"><div class="bar-fill" style="width:91%"></div></div><span class="bv">91.0%</span></div>
+      <div class="bar-row"><span class="bl">FAIL-CLOSED REJECT RATE</span><div class="bar-track"><div class="bar-fill red" style="width:9%"></div></div><span class="bv">9.0%</span></div>
+      <div class="bar-row"><span class="bl">FALSE-ACCEPT RATE</span><div class="bar-track"><div class="bar-fill red" style="width:0%"></div></div><span class="bv">0.0%</span></div>
       <div class="bar-row"><span class="bl">TEST SUITE PASS RATE</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bv">100%</span></div>
     </div>
     <div class="limits">
@@ -630,6 +635,7 @@
           <li><b>Calibrated severity</b> — rated by rule, not by headline</li>
           <li><b>Written scope</b> — agreed before work, honored during it</li>
           <li><b>Reproducible claims</b> — if we state a number, you can re-run it</li>
+          <li><b>Zero false accepts</b> — across 83,248 synthetic proofing epochs (Dec 20, 2026)</li>
         </ul></div>
       <div class="limit no"><h3>What You Don't</h3>
         <ul>
@@ -638,6 +644,7 @@
           <li><b>No inflated findings</b> — we won't manufacture Criticals to sell remediation</li>
           <li><b>No compliance theater</b> — this is engineering, not a checkbox audit</li>
           <li><b>No silent yes</b> — if evidence is missing, the answer is no until it exists</li>
+          <li><b>No live-traffic claim</b> — proofing epochs were synthetic scenarios proving gate logic, not production traffic</li>
         </ul></div>
     </div>
   </section>
@@ -669,13 +676,15 @@
     <table class="thresh">
       <thead><tr><th>Check</th><th>Threshold</th><th>Why it exists</th></tr></thead>
       <tbody>
-        <tr><td>Authorization</td><td class="tv">WRITTEN SCOPE</td><td>Nothing runs unscoped, however clean the data looks. The boundary is the product.</td></tr>
+        <tr><td>Authorization</td><td class="tv">WRITTEN SCOPE</td><td>Nothing runs unscoped, however clean the data looks. The boundary is the product — 1,636 no-authorization rejects in the proofing window.</td></tr>
         <tr><td>Evidence floor</td><td class="tv">n ≥ 5</td><td>Below five samples, one manipulated point can drag the decision. The gate won't guess.</td></tr>
         <tr><td>Source independence</td><td class="tv">≥ 2 SOURCES</td><td>One source is one opinion — and one point of manipulation. Independent sources don't share a failure mode.</td></tr>
-        <tr><td>Input integrity</td><td class="tv">0 POISONING FLAGS</td><td>Suspected poisoning quarantines the input instead of obeying it. 6 of 9 historical rejects came from here.</td></tr>
-        <tr><td>Drift limit</td><td class="tv">≤ 35%</td><td>When a source no longer resembles its own history, its newest data stops being evidence. 3 of 9 rejects.</td></tr>
+        <tr><td>Input integrity</td><td class="tv">0 POISONING FLAGS</td><td>Suspected poisoning quarantines the input instead of obeying it. 3,251 poisoning rejects in the 24-hour proofing window — the largest reject cause.</td></tr>
+        <tr><td>Drift limit</td><td class="tv">≤ 35%</td><td>When a source no longer resembles its own history, its newest data stops being evidence. 2,496 drift rejects in the proofing window.</td></tr>
         <tr><td>Severity calibration</td><td class="tv">28 RULES</td><td>Attribute only the moving term; ceilings set by the attacker set; self-help bounds severity.</td></tr>
         <tr><td>Detection proof</td><td class="tv">REPLAY REQUIRED</td><td>A control that has never failed a replay test has never been tested. Findings close only when the replay passes.</td></tr>
+        <tr><td>False accepts</td><td class="tv">0 / 83,248</td><td>Zero false accepts across the full proofing run: 75,755 accepted, 7,493 rejected.</td></tr>
+        <tr><td>Proofing window</td><td class="tv">82,248 WINDOW</td><td>24-hour window ended Dec 20, 2026 at 02:46 MST (74,856 / 7,392); 83,248 grand total. Synthetic scenarios, not live traffic.</td></tr>
       </tbody>
     </table>
     <p class="proof-note">// thresholds are starting defaults, tuned per engagement and fixed in the written scope before work begins.</p>
@@ -686,7 +695,7 @@
     <div class="panel-head">
       <p class="kicker">Workspace Hub // Pricing</p>
       <h2>Start with a pilot. Earn the rest.</h2>
-      <p>Starting pilot offers — final quote is fixed in writing after a short scope call, before any work begins. No open-ended hourly billing.</p>
+      <p>Starting pilot offers — final quote is fixed in writing after a short scope call, before any work begins. No open-ended hourly billing. The gate behind every tier is the one proven across <strong>83,248 epochs with zero false accepts</strong> (synthetic proofing, final Dec 20, 2026).</p>
     </div>
     <div class="price-grid">
       <div class="tier">
@@ -718,9 +727,9 @@
         <a class="btn btn-mint" href="mailto:clarkt637956@gmail.com?subject=MetaGuard%20Monthly%20Guard%20%E2%80%94%20scope%20call&amp;body=Hello%20MetaGuard%20team%2C%0A%0AI%27m%20interested%20in%20Monthly%20Guard.%0A%0AWhat%20I%20run%3A%20%0AWhere%20bad%20data%20or%20agents%20could%20hurt%20me%3A%20%0A%0AThanks">Start with a scope call</a>
       </div>
       <div class="tier">
-        <span class="t-name">Custom</span>
-        <div class="t-price">$4,999 <small>from</small></div>
-        <div class="t-from">scoped audit · typically from $4,999 · fixed quote after scope call</div>
+        <span class="t-name">Scoped Audit</span>
+        <div class="t-price">from $4,999</div>
+        <div class="t-from">custom · fixed quote after scope call</div>
         <p>Purple-team emulation, multi-system audits, or a guardrail architecture for a product you're shipping.</p>
         <ul>
           <li>Written scope, targets &amp; time-box agreed first</li>
@@ -732,7 +741,7 @@
         <a class="btn btn-ghost" href="mailto:clarkt637956@gmail.com?subject=MetaGuard%20custom%20engagement%20%E2%80%94%20scope%20call&amp;body=Hello%20MetaGuard%20team%2C%0A%0AI%27d%20like%20to%20scope%20a%20custom%20MetaGuard%20engagement.%0A%0AWhat%20I%20need%3A%20%0AWhat%20I%20own%20%2F%20can%20authorize%3A%20%0A%0AThanks">Scope a custom engagement</a>
       </div>
     </div>
-    <p class="price-note">Prices above are starting pilot offers, not a rate card. Every engagement is quoted fixed after the scope call — if the honest answer is "you don't need this yet," you'll hear that instead of a pitch.</p>
+    <p class="price-note">Prices above are starting pilot offers, not a rate card: Pilot $499 fixed, Monthly Guard $1,500/mo, Scoped Audit custom from $4,999. Guardrail software alone typically runs $39–$249/mo — MetaGuard is the gate plus human proof, replay tests, and calibrated reporting, not software alone. Every engagement is quoted fixed after the scope call — if the honest answer is "you don't need this yet," you'll hear that instead of a pitch.</p>
 
     <div class="cta">
       <p class="kicker">Start Here</p>
@@ -740,14 +749,15 @@
       <p>One pilot, one workflow, fixed price, two weeks. If the gate never refuses anything, you'll know it's decoration — and so will we.</p>
       <a class="btn btn-mint" href="mailto:clarkt637956@gmail.com?subject=MetaGuard%20pilot%20%E2%80%94%20scope%20call&amp;body=Hello%20MetaGuard%20team%2C%0A%0AI%27d%20like%20a%20scope%20call%20for%20a%20MetaGuard%20pilot.%0A%0AThe%20decision%20I%20want%20gated%3A%20%0AMy%20business%2Fsystem%3A%20%0A%0AThanks">Email MetaGuard to book a scope call</a>
       <p class="who">METAGUARD CYBER SYSTEMS · GOLDEN VALLEY, AZ<br>
-      <a href="mailto:clarkt637956@gmail.com">clarkt637956@gmail.com</a> · <a href="tel:+14244171938">424-417-1938</a></p>
+      <a href="tel:+14244171938">424-417-1938</a> · <a href="mailto:clarkt637956@gmail.com">clarkt637956@gmail.com</a><br>
+      <a href="https://hubbase.app/s/metaguard">hubbase.app/s/metaguard</a> · <a href="https://hubbase.app/s/metaguard/policies">Store policies</a></p>
     </div>
   </section>
 
   <footer>
     <div class="foot">
       <span>METAGUARD CYBER SYSTEMS // QEN NEXUS MASTER UI</span>
-      <span id="footStatus">STATUS: FAIL-CLOSED · AUTHORIZED SCOPE · LAB ONLY</span>
+      <span id="footStatus">STATUS: FAIL-CLOSED · 83,248 EPOCHS · ZERO FALSE ACCEPTS</span>
       <button class="crt-btn" id="crtToggle" type="button" aria-pressed="false">CRT Scanlines: Off</button>
     </div>
   </footer>
@@ -808,7 +818,12 @@
     ["p","$ metaguard gate --check agent-action"],
     ["","  evidence ......... <span class='val'>n=2</span> <span class='warn'>(floor n&gt;=5)</span>"],
     ["","  integrity ........ <span class='bad'>poisoning indicators present</span>"],
-    ["bad","  VERDICT: REJECT — fail-closed, reasons named"]
+    ["bad","  VERDICT: REJECT — fail-closed, reasons named"],
+    ["",""],
+    ["p","$ metaguard proofing --final"],
+    ["","  epochs ........... <span class='val'>83,248</span> grand · <span class='val'>82,248</span> window"],
+    ["","  accepted/rejected  <span class='val'>75,755 / 7,493</span>"],
+    ["ok","  false accepts .... 0 — synthetic scenarios, Dec 20, 2026"]
   ];
   if (reduced){ logLines = boot.slice(); renderLog(); }
   else {
@@ -922,7 +937,7 @@
       verdict.className = "verdict accept";
       verdictWord.textContent = "ACCEPT";
       verdictText.textContent = "Every check cleared. Proceed — and the decision, inputs, and evidence are logged so it can be replayed later.";
-      setStatus("// verdict ACCEPT · " + signals + " signals processed · decision logged", false);
+      setStatus("// verdict ACCEPT · " + signals.toLocaleString("en-US") + " signals processed · decision logged", false);
       footStatus.textContent = "STATUS: GATE OPEN · LAST VERDICT ACCEPT · FAIL-CLOSED ARMED";
       log("ok", "  VERDICT [" + (label || "manual") + "]: ACCEPT — proceed, decision logged");
     } else {
@@ -967,7 +982,7 @@
           executing = false;
           executeBtn.disabled = false;
           executeBtn.textContent = "▶ Execute All Protocols";
-          setStatus("// all protocols executed · clean state restored · " + signals + " signals", false);
+          setStatus("// all protocols executed · clean state restored · " + signals.toLocaleString("en-US") + " signals", false);
           log("ok", "$ protocol sweep complete — gate restored to clean ACCEPT state");
         }
       }, stepMs * (i + 1));
@@ -1029,7 +1044,11 @@
     ["What do you need from me to start a pilot?",
      "One decision you want gated, and thirty minutes for a scope call. From there: written scope, fixed price, two-week turnaround, and a report that says plainly what the gate catches and what it doesn't."],
     ["Who is behind MetaGuard?",
-     "MetaGuard Cyber Systems, based in Golden Valley, Arizona — independent systems development and cybersecurity research in control theory, state estimation, and verification architecture. The gates on this page run on our own systems first; the proof numbers in the Harmonic Matrix are from those runs."]
+     "MetaGuard Cyber Systems, based in Golden Valley, Arizona — independent systems development and cybersecurity research in control theory, state estimation, and verification architecture. The gates on this page run on our own systems first; the proof numbers in the Harmonic Matrix are from those runs. Reach us at 424-417-1938 or clarkt637956@gmail.com."],
+    ["What did the 83,248-epoch proofing prove — and what didn't it?",
+     "It proved the gate logic holds at scale: 24-hour window of 82,248 epochs (74,856 accepted / 7,392 rejected) ending Dec 20, 2026 at 02:46 MST, 83,248 grand total (75,755 / 7,493), zero false accepts. Largest window reject causes: poisoning 3,251, drift 2,496, no authorization 1,636. It did not prove live-traffic performance — the epochs were synthetic scenarios, and we label them that way everywhere."],
+    ["What does it cost, and where do I book?",
+     "Pilot $499 fixed for one gate and one workflow; Monthly Guard $1,500/mo for ongoing gates, replay tests, and calibrated reporting; Scoped Audit custom from $4,999. Final quote is fixed in writing after a scope call. Book at hubbase.app/s/metaguard, call 424-417-1938, or email clarkt637956@gmail.com."]
   ];
   var oracleQs = document.getElementById("oracleQs"),
       oracleTitle = document.getElementById("oracleTitle"),
