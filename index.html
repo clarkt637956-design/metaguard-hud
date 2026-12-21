@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
 <title>MetaGuard — QEN Nexus Master UI</title>
-<meta name="description" content="MetaGuard Cyber Systems builds fail-closed verification gates with a transparent process: step-by-step gate decisions, 17 safe-canary pen tests, replay-tested detection, AI agent guardrails, and severity-calibrated audit reports. Gate proven across 83,248 proofing epochs with zero false accepts (synthetic scenarios, Dec 20, 2026). Authorized scope and lab only." />
+<meta name="description" content="MetaGuard Cyber Systems builds fail-closed verification gates with a transparent process: step-by-step gate decisions, 17 safe-canary pen tests, replay-tested detection, AI agent guardrails, and severity-calibrated audit reports. Gate v2 measured on 360,000 seeded synthetic labeled decisions: recall 0.9993, precision 0.889, nominal false-positive rate 0.0000, median latency 6.8 µs, ~136,000 decisions/sec. No client traffic in these numbers. Authorized scope and lab only." />
 <meta name="copyright" content="© 2026 Metaguard Cyber Systems / Echo Lattice LLC. All rights reserved. Golden Valley, Arizona." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -397,16 +397,16 @@
       <div>
         <p class="hh-kicker">Echo &amp; Witness Protocol v13.0 // MetaGuard</p>
         <p class="hh-title">Meta<span class="mint">Guard</span> Verification Nexus</p>
-        <p class="hh-sub">Fail-closed verification gates for small business and AI systems. Every control ships with a test that can fail it — if it can't fail, it isn't a control. Gate proven across <strong>83,248 epochs</strong> with <strong>zero false accepts</strong>.</p>
+        <p class="hh-sub">Fail-closed verification gates for small business and AI systems. Every control ships with a test that can fail it — if it can't fail, it isn't a control. Gate v2 measured on <strong>360,000 labeled decisions</strong>: <strong>recall 0.9993</strong>, precision 0.889, nominal false alarms 0 — synthetic benchmark, limits stated plainly below.</p>
       </div>
       <div class="hh-right">
         <span class="pill"><span class="dot" aria-hidden="true"></span>QEN Nexus Master</span>
         <button class="execute-btn" id="executeAll" type="button">▶ Execute All Protocols</button>
         <div class="live-stats" aria-label="Live session stats">
           <div><span>System Entropy</span><b id="entropyVal">18.4%</b></div>
-          <div><span>Total Signals</span><b id="signalsVal">83,248</b></div>
+          <div><span>Benchmark Decisions</span><b id="signalsVal">360,000</b></div>
         </div>
-        <p class="hh-status" id="hhStatus" aria-live="polite">// proofing final Dec 20, 2026 · 83,248 epochs · zero false accepts · synthetic scenarios</p>
+        <p class="hh-status" id="hhStatus" aria-live="polite">// gate v2 benchmark Dec 21, 2026 · recall 0.9993 · precision 0.889 · nominal FPR 0.0000 · synthetic, seeded</p>
       </div>
     </div>
   </header>
@@ -449,9 +449,9 @@
   <section class="card tab-panel" role="tabpanel" id="panel-hud" aria-labelledby="tab-hud">
     <div class="hero-grid">
       <div>
-        <p class="kicker">Gate Status: Fail-Closed · 83,248 Epochs · Zero False Accepts</p>
+        <p class="kicker">Gate v2 Status: Fail-Closed · Recall 0.9993 · Nominal FPR 0.0000</p>
         <h1>Security that can say <span class="no">no.</span></h1>
-        <p class="lede">MetaGuard builds <strong>verification gates</strong> for small businesses and AI systems — checks that refuse to act when the evidence is thin, the data is poisoned, or the authorization isn't there.</p>
+        <p class="lede">MetaGuard builds <strong>verification gates</strong> for small businesses and AI systems — checks that refuse to act when the evidence is thin, the data is poisoned, or the authorization isn't there. We benchmarked our own gate instead of quoting volume: <strong>259,810 of 260,000 attacks caught</strong> across large, small, slow-ramp, and stuck-sensor scenarios.</p>
         <div class="hero-ctas">
           <button class="btn btn-mint" type="button" data-goto="workspace">Start a fixed-scope pilot</button>
           <a class="btn btn-ghost" href="#gate-demo">Try the gate demo ↓</a>
@@ -464,11 +464,15 @@
       </div>
     </div>
 
-    <div class="stats">
-      <div class="stat"><b>83,248</b><span>gate epochs run — 75,755 accepted, 7,493 rejected, zero false accepts</span></div>
-      <div class="stat"><b>86<em>/86</em></b><span>verification-gate tests passing</span></div>
-      <div class="stat"><b>n<em>≥5</em></b><span>evidence floor before any price is trusted</span></div>
-      <div class="stat"><b>28</b><span>severity-calibration rules behind every report</span></div>
+    <div class="stats" aria-label="Gate v2 measured benchmark">
+      <div class="stat"><b>0.9993</b><span>recall — 259,810 / 260,000 attacks caught, incl. small, slow &amp; stuck</span></div>
+      <div class="stat"><b>0.889</b><span>precision pooled — lowered by recalibration &amp; variance alarms, named below</span></div>
+      <div class="stat"><b>0.0000</b><span>nominal benign false-positive rate</span></div>
+      <div class="stat"><b>6.8<em>µs</em></b><span>median decision latency · ~136,000/sec single-thread, excl. network/logging</span></div>
+    </div>
+    <div class="callout">
+      <h3>Honest limits, up front</h3>
+      <p>These are <b>360,000 seeded synthetic labeled decisions</b> (18 scenarios × 20,000, seed 20261221) — <b>no client traffic</b>, no real sensor or attack corpus. Pooled false-positive rate is <b>0.323</b>, driven by legitimate recalibration shift (alarms 0.9998 until re-authorized) and doubled variance (0.4498); heavy-tailed benign noise false-alarms at <b>0.163</b>. Your stream gets calibrated and re-benchmarked during the Pilot — you receive this same table for your own data.</p>
     </div>
 
     <div class="demo-grid" id="gate-demo">
@@ -536,7 +540,7 @@
     <div class="section-head">
       <p class="kicker">Process // Step by Step</p>
       <h2>How one gate decision actually happens.</h2>
-      <p>No black box. This is the exact sequence behind the demo above and behind every epoch in the 83,248-epoch proofing run. Try it against the presets: each one breaks a different step, and the gate names which.</p>
+      <p>No black box. This is the exact sequence behind the demo above. The measured v2 benchmark behind the headline numbers — including where v1 failed — is detailed in the Harmonic Matrix tab. Try it against the presets: each one breaks a different step, and the gate names which.</p>
     </div>
     <div class="flow">
       <div class="step"><span class="n">1</span><div><h3>An action asks permission</h3><p>A price wants to publish, an agent wants to act, a feed wants to be trusted. Nothing proceeds on its own — the request itself is what triggers the gate. <b>Try it:</b> every preset above starts here.</p></div></div>
@@ -548,7 +552,7 @@
     </div>
     <div class="callout">
       <h3>Reading a verdict</h3>
-      <p><b>ACCEPT</b> means every check cleared at that moment — not that the decision is guaranteed right. <b>REJECT</b> means the evidence, integrity, or authorization wasn't there yet — not that something is definitely wrong. The gate's job is to make “we don't know yet” stop the action instead of being waved through. Across 83,248 synthetic proofing epochs that discipline produced 75,755 accepts, 7,493 rejects, and <b>zero false accepts</b> — no case that should have been refused was let through.</p>
+      <p><b>ACCEPT</b> means every check cleared at that moment — not that the decision is guaranteed right. <b>REJECT</b> means the evidence, integrity, or authorization wasn't there yet — not that something is definitely wrong. The gate's job is to make “we don't know yet” stop the action instead of being waved through. Measured on 360,000 labeled synthetic decisions, gate v2 caught <b>259,810 of 260,000 attacks (recall 0.9993)</b> with <b>zero false alarms on nominal benign traffic</b> — while honestly alarming on legitimate recalibration until it is re-authorized, because that is exactly how slow poisoning hides.</p>
     </div>
   </section>
 
@@ -652,7 +656,7 @@
       <h3>What we will never ask you for</h3>
       <p>Production passwords. Unscoped access. Permission to test a competitor or “just check” a system you don't own. If a test needs access, it uses a test account you create, inside the written scope, and the scope says exactly when that access ends.</p>
     </div>
-    <p class="auth-note" style="margin-top:26px;max-width:none"><b>Built &amp; tested integrations:</b> REST <span class="mono">/gate/check</span>, <span class="mono">/stats</span>, and <span class="mono">/health</span> endpoints, reject webhooks, and an embeddable status widget — wired to the same gate proven across 83,248 proofing epochs (75,755 accepted / 7,493 rejected, zero false accepts, synthetic scenarios).</p>
+    <p class="auth-note" style="margin-top:26px;max-width:none"><b>Built &amp; tested integrations:</b> REST <span class="mono">/gate/check</span>, <span class="mono">/stats</span>, and <span class="mono">/health</span> endpoints, reject webhooks, and an embeddable status widget — wired to gate v2 — recall 0.9993, precision 0.889, nominal FPR 0.0000, median 6.8 µs on 360,000 seeded synthetic labeled decisions — plus an authorized recalibration endpoint (<span class="mono">POST /gate/recalibrate</span>, token-gated, fail-closed otherwise).</p>
   </section>
 
   <!-- ===== Harmonic Matrix (proof) ===== -->
@@ -660,42 +664,59 @@
     <div class="panel-head">
       <p class="kicker">Harmonic Matrix // Proof</p>
       <h2>Measured, not <span class="mint">marketed.</span></h2>
-      <p>Internal test results from MetaGuard's own systems — the same gates offered here, run against our own work first. No client logos, no invented numbers.</p>
+      <p>Actual gating numbers, measured on 360,000 seeded synthetic labeled decisions (18 scenarios × 20,000, seed 20261221) — large attacks, small constant bias, slow ramps, stuck sensors, and harder benign traffic. No client logos, no client traffic, no invented numbers. Epoch counts are history, at the bottom of this tab.</p>
     </div>
     <div class="proof-grid">
-      <div class="proof"><div class="big">75,755<em> / </em>7,493</div>
-        <h3>Accepted vs. Rejected Across 83,248 Epochs</h3>
-        <p>24-hour proofing ended Dec 20, 2026 at 02:46 MST: 82,248 epochs in the window (74,856 accepted / 7,392 rejected), 83,248 grand total, <strong>zero false accepts</strong>. Largest reject causes in the window: poisoning 3,251, drift 2,496, no authorization 1,636. Synthetic scenarios proving gate logic — not live traffic. A gate that never rejects is decoration; this one rejects.</p></div>
-      <div class="proof"><div class="big">86<em>/86</em></div>
-        <h3>Verification-Gate Tests Passing</h3>
-        <p>The Verity gate's full test suite passes 86 of 86 — including the refusal paths, which are tested as deliberately as the accept paths.</p></div>
-      <div class="proof"><div class="big">n<em>≥5</em></div>
-        <h3>Four-Market Pricing Gate, Proven Live</h3>
-        <p>Across four marketplaces, no price is trusted below five samples per source — and the refusal was proven live, not just unit-tested: thin evidence came back rejected with the reason named.</p></div>
-      <div class="proof"><div class="big">28</div>
-        <h3>Severity-Calibration Rules</h3>
-        <p>Every audit finding is rated against a 28-rule table built from real triage: attribute only the moving term, ceilings set by the attacker set, self-help bounds severity.</p></div>
+      <div class="proof"><div class="big">0.9993</div>
+        <h3>Recall — 259,810 / 260,000 Attacks Caught</h3>
+        <p>Gate v2 across all attack scenarios: large steps, small bias down to +0.1, slow ramps at every rate tested (1.000), stuck/frozen sensor (0.9990), single-dimension +0.3 (0.9934). 190 attacks missed of 260,000. This is the number that matters — not how many epochs ran.</p></div>
+      <div class="proof"><div class="big">0.889<em> / </em>0.0000</div>
+        <h3>Precision Pooled / Nominal False-Positive Rate</h3>
+        <p>Precision 0.889 pooled, because legitimate recalibration shift and doubled-variance benign traffic alarm by design until re-authorized. On nominal benign traffic the false-positive rate is <strong>0.0000</strong> (correlated benign: 0.0027). Pooled FPR 0.323 — stated, not hidden in the average.</p></div>
+      <div class="proof"><div class="big">6.8<em>µs</em></div>
+        <h3>Median Latency · ~136,000 Decisions/Sec</h3>
+        <p>p50 6.8 µs, p95 7.1 µs, single-thread pure gate step in our lab, excluding network, logging, authorization, and I/O — the API layer will dominate in production, and we say so rather than quoting the microsecond number alone.</p></div>
+      <div class="proof"><div class="big">0.375<em> → </em>0.9993</div>
+        <h3>What v1 Missed, and the Fix That Shipped</h3>
+        <p>v1 pooled recall was <strong>0.375</strong>: small constant bias, slow ramps, and stuck sensors were absorbed by the adaptive baseline and missed ~100%. No threshold fixed it — architecture, not tuning. v2 adds an anchored CUSUM drift detector (calibrated baseline that never adapts), a stuck-sensor detector, and a variance monitor. Shipped Dec 21, 2026, re-measured on the same 360,000 decisions.</p></div>
     </div>
-    <div class="bars" aria-label="Epoch outcome chart">
-      <div class="bar-row"><span class="bl">EPOCHS ACCEPTED</span><div class="bar-track"><div class="bar-fill" style="width:91%"></div></div><span class="bv">75,755 / 83,248</span></div>
-      <div class="bar-row"><span class="bl">EPOCHS REJECTED</span><div class="bar-track"><div class="bar-fill red" style="width:9%"></div></div><span class="bv">7,493 / 83,248</span></div>
-      <div class="bar-row"><span class="bl">WINDOW REJECTS — POISONING</span><div class="bar-track"><div class="bar-fill amber" style="width:44%"></div></div><span class="bv">3,251</span></div>
-      <div class="bar-row"><span class="bl">WINDOW REJECTS — DRIFT</span><div class="bar-track"><div class="bar-fill amber" style="width:33.8%"></div></div><span class="bv">2,496</span></div>
-      <div class="bar-row"><span class="bl">WINDOW REJECTS — NO AUTHORIZATION</span><div class="bar-track"><div class="bar-fill amber" style="width:22.1%"></div></div><span class="bv">1,636</span></div>
-      <div class="bar-row"><span class="bl">FALSE ACCEPTS</span><div class="bar-track"><div class="bar-fill red" style="width:0%"></div></div><span class="bv">0 / 83,248</span></div>
-      <div class="bar-row"><span class="bl">GATE TESTS PASSING</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bv">86 / 86</span></div>
+    <div class="bars" aria-label="Gate v2 benchmark chart">
+      <div class="bar-row"><span class="bl">RECALL — ALL ATTACKS (V2)</span><div class="bar-track"><div class="bar-fill" style="width:99.93%"></div></div><span class="bv">0.9993</span></div>
+      <div class="bar-row"><span class="bl">PRECISION — POOLED (V2)</span><div class="bar-track"><div class="bar-fill" style="width:88.9%"></div></div><span class="bv">0.889</span></div>
+      <div class="bar-row"><span class="bl">NOMINAL BENIGN FPR (V2)</span><div class="bar-track"><div class="bar-fill red" style="width:0%"></div></div><span class="bv">0.0000</span></div>
+      <div class="bar-row"><span class="bl">POOLED FPR — ALL BENIGN (V2)</span><div class="bar-track"><div class="bar-fill amber" style="width:32.3%"></div></div><span class="bv">0.323</span></div>
+      <div class="bar-row"><span class="bl">RECALIBRATION SHIFT ALARM</span><div class="bar-track"><div class="bar-fill amber" style="width:99.98%"></div></div><span class="bv">0.9998</span></div>
+      <div class="bar-row"><span class="bl">DOUBLED-VARIANCE BENIGN ALARM</span><div class="bar-track"><div class="bar-fill amber" style="width:44.98%"></div></div><span class="bv">0.4498</span></div>
+      <div class="bar-row"><span class="bl">HEAVY-TAIL BENIGN FPR (V2)</span><div class="bar-track"><div class="bar-fill amber" style="width:16.3%"></div></div><span class="bv">0.163</span></div>
+      <div class="bar-row"><span class="bl">RECALL — V1, SAME SET</span><div class="bar-track"><div class="bar-fill red" style="width:37.5%"></div></div><span class="bv">0.375</span></div>
     </div>
-
+    <div class="limits">
+      <div class="limit yes"><h3>What v2 catches now</h3>
+        <ul>
+          <li><b>Small constant bias</b> — +0.1 all dimensions detected 0.9993 (v1: 0.0000)</li>
+          <li><b>Slow ramps</b> — every rate tested detected 1.000 before bias reached 1.0 (v1: ~0)</li>
+          <li><b>Stuck / frozen sensor</b> — 0.9990 (v1: 0.0000)</li>
+          <li><b>Large attacks</b> — 1.000, as before, with 0 nominal false alarms</li>
+        </ul></div>
+      <div class="limit no"><h3>Honest limits &amp; trade-offs</h3>
+        <ul>
+          <li><b>Synthetic only</b> — seeded Gaussian-family data we generated; no client traffic, no real attack corpus</li>
+          <li><b>Recalibration alarms</b> — a legitimate +0.2 shift alarms 0.9998 until re-authorized via the recalibration workflow</li>
+          <li><b>Variance &amp; heavy tails</b> — doubled variance alarms 0.4498; heavy-tail FPR worsened 0.080 → 0.163</li>
+          <li><b>Abstract units</b> — magnitudes (nominal σ=0.15) must be calibrated to your stream before these rates mean anything live</li>
+        </ul></div>
+    </div>
+    <p class="proof-note">// supporting, secondary: verification-gate test suite 86/86 passing (refusal paths included) · evidence floor n≥5 across independent sources · 28 severity-calibration rules. These support the benchmark above; they do not replace it.</p>
     <div class="section-head">
       <p class="kicker">Verification Method // How These Numbers Were Earned</p>
       <h2>Every claim here can be re-run.</h2>
-      <p>Transparency means showing the method, not just the result. This is how the proofing numbers above were produced — and what would have invalidated them.</p>
+      <p>Transparency means showing the method, not just the result. This is how the benchmark numbers above were produced — and what would have invalidated them.</p>
     </div>
     <div class="detail-grid two">
-      <div class="detail"><span class="d-tag">Method 01 · Synthetic, labeled</span><h3>Scenarios, not live traffic</h3><p>The 83,248 epochs were <b>synthetic scenarios</b> generated to exercise the gate: clean cases that should pass, and poisoned, drifting, thin, and unauthorized cases that must not. We label them synthetic everywhere because they prove gate <b>logic</b>, not production performance — and claiming otherwise would fail our own gate.</p></div>
-      <div class="detail"><span class="d-tag">Method 02 · Pre-registered verdicts</span><h3>The expected answer is fixed first</h3><p>Each scenario carries its correct verdict before it runs. A <b>false accept</b> is a scenario that should have been rejected but was let through — the one error a fail-closed gate exists to prevent. Count across the full run: <b>0 of 83,248</b>.</p></div>
-      <div class="detail"><span class="d-tag">Method 03 · Kill condition</span><h3>What would have killed the claim</h3><p>One false accept would have voided the headline number and sent the gate back to design. The kill condition is named before the run, not negotiated after it — the same rule we apply to client controls.</p></div>
-      <div class="detail"><span class="d-tag">Method 04 · Re-runnable</span><h3>Reproduce it during a pilot</h3><p>Decision logs record inputs and verdicts together, so the run replays deterministically. During a pilot you can re-run the proofing approach against your own gate and watch the same accounting applied to your numbers.</p></div>
+      <div class="detail"><span class="d-tag">Method 01 · Synthetic, labeled, seeded</span><h3>360,000 decisions, reproducible</h3><p>18 scenarios × 20,000 samples, seed <b>20261221</b>: nominal and harder benign traffic alongside large, small, slow-ramp, and stuck-sensor attacks, each labeled before it runs. Synthetic and generated by us — they prove gate behavior on these distributions, not production performance, and claiming otherwise would fail our own gate.</p></div>
+      <div class="detail"><span class="d-tag">Method 02 · We published the failure first</span><h3>v1 recall 0.375, in the open</h3><p>The first honest measurement was bad: pooled recall <b>0.375</b>, because the adaptive baseline absorbed small and slow attacks. A threshold sweep proved no tuning could fix absorbed attacks scoring like benign. We publish that number next to the v2 fix because a gate you cannot measure is a gate you cannot trust.</p></div>
+      <div class="detail"><span class="d-tag">Method 03 · Kill condition</span><h3>What would have killed the claim</h3><p>Small/slow recall near zero killed the v1 design and sent it back for the anchored CUSUM, stuck-sensor, and variance monitors. The kill condition is named before the run, not negotiated after it — the same rule we apply to client controls.</p></div>
+      <div class="detail"><span class="d-tag">Method 04 · Re-runnable</span><h3>Reproduce it during a pilot</h3><p>Seeded generation and labeled scenarios make the run reproducible; code and raw results are available on request. During a Pilot we calibrate to your stream and re-benchmark, so you receive this same recall / precision / FPR table for your own data before Monthly Guard.</p></div>
     </div>
 
     <div class="section-head">
@@ -712,7 +733,7 @@
       <h3>Why a twin, and why canaries?</h3>
       <p>A <b>canary</b> is a harmless marker planted to prove a path exists — a unique string that should never come back, an inert file that should never be accepted, a test account that should never see another account's object. If the canary gets through, the weakness is proven <b>without</b> extracting real data, defacing anything, or leaving a hole behind. The vulnerable twin proves the tests can catch; the hardened twin proves they don't cry wolf.</p>
     </div>
-    <p class="proof-note">// proofing final Dec 20, 2026, 02:46 MST — 82,248-epoch window, 83,248 grand total, synthetic scenarios, zero false accepts. Internal measurements, re-runnable on request during a pilot. If a number can't be reproduced, it doesn't go on this page.</p>
+    <p class="proof-note">// history, secondary: the earlier 83,248-epoch proofing run (Dec 20, 2026; 75,755 accepted / 7,493 rejected, zero false accepts) measured only large attacks at 6–80σ — volume, not detection quality. It is kept as history, not headline proof. The v2 benchmark above supersedes it. If a number can't be reproduced, it doesn't go on this page.</p>
   </section>
 
   <!-- ===== Network Radar (gate flow) ===== -->
@@ -740,7 +761,7 @@
           <circle cx="150" cy="150" r="5" fill="#00ff9d"/>
         </svg>
         <ul class="radar-legend">
-          <li><i></i>AUTHORIZATION — scope verified · 1,636 no-authorization rejects in proofing window</li>
+          <li><i></i>AUTHORIZATION — scope verified · 1,636 no-authorization rejects in the Dec 20 epoch-history window</li>
           <li><i class="c"></i>EVIDENCE — n≥5, independent sources</li>
           <li><i class="c"></i>INTEGRITY — poisoning screened · 3,251 poisoning rejects in window</li>
           <li><i class="a"></i>DRIFT — watched against history · 2,496 drift rejects in window</li>
@@ -750,7 +771,7 @@
         <div class="step"><span class="n">1</span><div><h3>Scope in Writing</h3><p>What may be tested or acted on, by whom, until when. No scope, no run.</p></div></div>
         <div class="step"><span class="n">2</span><div><h3>Evidence Check</h3><p>Enough independent samples? Sources that don't share a failure mode?</p></div></div>
         <div class="step"><span class="n">3</span><div><h3>Integrity Check</h3><p>Poisoning, drift, and manipulation screened before anything is trusted.</p></div></div>
-        <div class="step reject"><span class="n">4</span><div><h3>Decide — or Refuse</h3><p>Pass and proceed, or fail closed with the reason named. Silence is never a yes. Across 83,248 proofing epochs that produced 75,755 accepts, 7,493 rejects, and zero false accepts.</p></div></div>
+        <div class="step reject"><span class="n">4</span><div><h3>Decide — or Refuse</h3><p>Pass and proceed, or fail closed with the reason named. Silence is never a yes. Gate v2 measured: recall 0.9993 (259,810 / 260,000 attacks), precision 0.889, nominal FPR 0.0000 — synthetic benchmark, limits in the Harmonic Matrix.</p></div></div>
         <div class="step"><span class="n">5</span><div><h3>Replay &amp; Record</h3><p>The decision is logged and replayable, so the next audit starts from evidence.</p></div></div>
       </div>
     </div>
@@ -890,11 +911,12 @@
       <h2>What MetaGuard is — and <span class="mint">isn't.</span></h2>
       <p>A security service that oversells itself is the first thing its own gate should reject.</p>
     </div>
-    <div class="bars" aria-label="Gate performance summary">
-      <div class="bar-row"><span class="bl">ACCEPT RATE (83,248 EPOCHS)</span><div class="bar-track"><div class="bar-fill" style="width:91%"></div></div><span class="bv">91.0%</span></div>
-      <div class="bar-row"><span class="bl">FAIL-CLOSED REJECT RATE</span><div class="bar-track"><div class="bar-fill red" style="width:9%"></div></div><span class="bv">9.0%</span></div>
-      <div class="bar-row"><span class="bl">FALSE-ACCEPT RATE</span><div class="bar-track"><div class="bar-fill red" style="width:0%"></div></div><span class="bv">0.0%</span></div>
-      <div class="bar-row"><span class="bl">TEST SUITE PASS RATE</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bv">100%</span></div>
+    <div class="bars" aria-label="Gate v2 performance summary">
+      <div class="bar-row"><span class="bl">RECALL — 260,000 ATTACKS (V2)</span><div class="bar-track"><div class="bar-fill" style="width:99.93%"></div></div><span class="bv">0.9993</span></div>
+      <div class="bar-row"><span class="bl">PRECISION — POOLED (V2)</span><div class="bar-track"><div class="bar-fill" style="width:88.9%"></div></div><span class="bv">0.889</span></div>
+      <div class="bar-row"><span class="bl">NOMINAL BENIGN FPR</span><div class="bar-track"><div class="bar-fill red" style="width:0%"></div></div><span class="bv">0.0000</span></div>
+      <div class="bar-row"><span class="bl">POOLED FPR (RECAL / VARIANCE-DRIVEN)</span><div class="bar-track"><div class="bar-fill amber" style="width:32.3%"></div></div><span class="bv">0.323</span></div>
+      <div class="bar-row"><span class="bl">MEDIAN LATENCY · ~136K/SEC</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bv">6.8 µs</span></div>
     </div>
     <div class="limits">
       <div class="limit yes"><h3>What You Get</h3>
@@ -904,7 +926,7 @@
           <li><b>Calibrated severity</b> — rated by rule, not by headline</li>
           <li><b>Written scope</b> — agreed before work, honored during it</li>
           <li><b>Reproducible claims</b> — if we state a number, you can re-run it</li>
-          <li><b>Zero false accepts</b> — across 83,248 synthetic proofing epochs (Dec 20, 2026)</li>
+          <li><b>Measured gating</b> — recall 0.9993, precision 0.889, nominal FPR 0.0000, 6.8 µs median (360,000 seeded synthetic decisions)</li>
         </ul></div>
       <div class="limit no"><h3>What You Don't</h3>
         <ul>
@@ -913,7 +935,7 @@
           <li><b>No inflated findings</b> — we won't manufacture Criticals to sell remediation</li>
           <li><b>No compliance theater</b> — this is engineering, not a checkbox audit</li>
           <li><b>No silent yes</b> — if evidence is missing, the answer is no until it exists</li>
-          <li><b>No live-traffic claim</b> — proofing epochs were synthetic scenarios proving gate logic, not production traffic</li>
+          <li><b>No live-traffic claim</b> — benchmark data is synthetic, seeded, and ours; no client traffic. Pooled FPR 0.323 (recalibration 0.9998 until re-authorized, doubled variance 0.4498, heavy-tail 0.163)</li>
         </ul></div>
     </div>
 
@@ -998,15 +1020,18 @@
     <table class="thresh">
       <thead><tr><th>Check</th><th>Threshold</th><th>Why it exists</th></tr></thead>
       <tbody>
-        <tr><td>Authorization</td><td class="tv">WRITTEN SCOPE</td><td>Nothing runs unscoped, however clean the data looks. The boundary is the product — 1,636 no-authorization rejects in the proofing window.</td></tr>
+        <tr><td>Authorization</td><td class="tv">WRITTEN SCOPE</td><td>Nothing runs unscoped, however clean the data looks. The boundary is the product — 1,636 no-authorization rejects in the Dec 20 epoch-history window.</td></tr>
         <tr><td>Evidence floor</td><td class="tv">n ≥ 5</td><td>Below five samples, one manipulated point can drag the decision. The gate won't guess.</td></tr>
         <tr><td>Source independence</td><td class="tv">≥ 2 SOURCES</td><td>One source is one opinion — and one point of manipulation. Independent sources don't share a failure mode.</td></tr>
-        <tr><td>Input integrity</td><td class="tv">0 POISONING FLAGS</td><td>Suspected poisoning quarantines the input instead of obeying it. 3,251 poisoning rejects in the 24-hour proofing window — the largest reject cause.</td></tr>
-        <tr><td>Drift limit</td><td class="tv">≤ 35%</td><td>When a source no longer resembles its own history, its newest data stops being evidence. 2,496 drift rejects in the proofing window.</td></tr>
+        <tr><td>Input integrity</td><td class="tv">0 POISONING FLAGS</td><td>Suspected poisoning quarantines the input instead of obeying it. 3,251 poisoning rejects in the Dec 20 epoch-history window — the largest reject cause.</td></tr>
+        <tr><td>Drift limit</td><td class="tv">≤ 35%</td><td>When a source no longer resembles its own history, its newest data stops being evidence. 2,496 drift rejects in the Dec 20 epoch-history window.</td></tr>
         <tr><td>Severity calibration</td><td class="tv">28 RULES</td><td>Attribute only the moving term; ceilings set by the attacker set; self-help bounds severity.</td></tr>
         <tr><td>Detection proof</td><td class="tv">REPLAY REQUIRED</td><td>A control that has never failed a replay test has never been tested. Findings close only when the replay passes.</td></tr>
-        <tr><td>False accepts</td><td class="tv">0 / 83,248</td><td>Zero false accepts across the full proofing run: 75,755 accepted, 7,493 rejected.</td></tr>
-        <tr><td>Proofing window</td><td class="tv">82,248 WINDOW</td><td>24-hour window ended Dec 20, 2026 at 02:46 MST (74,856 / 7,392); 83,248 grand total. Synthetic scenarios, not live traffic.</td></tr>
+        <tr><td>Gate v2 recall / precision</td><td class="tv">0.9993 / 0.889</td><td>259,810 of 260,000 attacks caught on 360,000 seeded synthetic labeled decisions (seed 20261221). Precision pooled is lowered by recalibration and variance alarms that fire by design until re-authorized.</td></tr>
+        <tr><td>False-positive rate</td><td class="tv">0.0000 NOMINAL</td><td>Nominal benign FPR 0.0000; pooled FPR 0.323 driven by legitimate recalibration shift (0.9998) and doubled variance (0.4498); heavy-tail benign 0.163.</td></tr>
+        <tr><td>Latency / throughput</td><td class="tv">6.8 µs · ~136K/S</td><td>Median pure gate decision, p95 7.1 µs, single-thread, excluding network, logging, authorization, and I/O.</td></tr>
+        <tr><td>Anchored drift detector</td><td class="tv">CUSUM k=0.05 h=0.8</td><td>Calibrated baseline that never adapts, plus stuck-sensor (20-sample zero-variance) and variance monitors — the v2 fix for small/slow attacks v1 absorbed (~100% missed).</td></tr>
+        <tr><td>Epoch history (secondary)</td><td class="tv">83,248 EPOCHS</td><td>Dec 20, 2026 proofing history: 75,755 accepted / 7,493 rejected, zero false accepts — at large-attack magnitudes only (6–80σ). Superseded as proof by the v2 benchmark above.</td></tr>
       </tbody>
     </table>
 
@@ -1017,8 +1042,8 @@
     </div>
     <div class="detail-grid two">
       <div class="detail"><span class="d-tag">Evidence Floor · n ≥ 5</span><h3>One reading is noise</h3><p>Below five samples, a single manipulated or mistaken point can drag the average wherever an attacker wants. At n≥5, one bad point is outvoted — and the gate still checks the sources are independent, because five copies of the same feed are one opinion repeated five times.</p></div>
-      <div class="detail"><span class="d-tag">Drift Limit · ≤ 35%</span><h3>When “normal” stops being normal</h3><p>Every source has a history. When its newest data sits more than 35% away from that history, something changed — a market moved, a sensor failed, or someone is feeding it. The gate doesn't decide which; it refuses to treat the new data as evidence until a human or a second source explains the jump. 2,496 of the proofing window's rejects were exactly this.</p></div>
-      <div class="detail"><span class="d-tag">Integrity · 0 Flags</span><h3>Poisoning quarantines, never obeys</h3><p>Suspected poisoning doesn't get “partially trusted.” The input is quarantined and the action stops. In the proofing window this was the largest reject cause — 3,251 cases — because poisoned input is precisely what a gate exists to catch.</p></div>
+      <div class="detail"><span class="d-tag">Drift Limit · ≤ 35%</span><h3>When “normal” stops being normal</h3><p>Every source has a history. When its newest data sits more than 35% away from that history, something changed — a market moved, a sensor failed, or someone is feeding it. The gate doesn't decide which; it refuses to treat the new data as evidence until a human or a second source explains the jump. 2,496 of the Dec 20 epoch-history window's rejects were exactly this.</p></div>
+      <div class="detail"><span class="d-tag">Integrity · 0 Flags</span><h3>Poisoning quarantines, never obeys</h3><p>Suspected poisoning doesn't get “partially trusted.” The input is quarantined and the action stops. In the Dec 20 epoch-history window this was the largest reject cause — 3,251 cases — because poisoned input is precisely what a gate exists to catch.</p></div>
       <div class="detail"><span class="d-tag">Entropy · Header Readout</span><h3>The uncertainty meter</h3><p>The “System Entropy” readout in the header is the demo's uncertainty estimate: it rises as evidence thins, sources drop, drift grows, or authorization disappears. It's an illustration of the principle — when uncertainty crosses the line, the correct action is refusal.</p></div>
     </div>
     <div class="section-head">
@@ -1040,7 +1065,7 @@
     <div class="panel-head">
       <p class="kicker">Workspace Hub // Pricing</p>
       <h2>Start with a pilot. Earn the rest.</h2>
-      <p>Starting pilot offers — final quote is fixed in writing after a short scope call, before any work begins. No open-ended hourly billing. The gate behind every tier is the one proven across <strong>83,248 epochs with zero false accepts</strong> (synthetic proofing, final Dec 20, 2026).</p>
+      <p>Starting pilot offers — final quote is fixed in writing after a short scope call, before any work begins. No open-ended hourly billing. The gate behind every tier is gate v2, measured at <strong>recall 0.9993, precision 0.889, nominal FPR 0.0000, 6.8 µs median</strong> on 360,000 seeded synthetic labeled decisions — no client traffic, limits stated in the Harmonic Matrix, and your stream re-benchmarked during the Pilot.</p>
     </div>
     <div class="price-grid">
       <div class="tier">
@@ -1127,7 +1152,7 @@
     <div class="foot">
       <span>© 2026 Metaguard Cyber Systems / Echo Lattice LLC. All rights reserved. Golden Valley, Arizona.</span>
       <span>METAGUARD CYBER SYSTEMS // QEN NEXUS MASTER UI</span>
-      <span id="footStatus">STATUS: FAIL-CLOSED · 83,248 EPOCHS · ZERO FALSE ACCEPTS</span>
+      <span id="footStatus">STATUS: FAIL-CLOSED · GATE V2 RECALL 0.9993 · NOMINAL FPR 0.0000</span>
       <button class="crt-btn" id="crtToggle" type="button" aria-pressed="false">CRT Scanlines: Off</button>
     </div>
   </footer>
@@ -1190,10 +1215,11 @@
     ["","  integrity ........ <span class='bad'>poisoning indicators present</span>"],
     ["bad","  VERDICT: REJECT — fail-closed, reasons named"],
     ["",""],
-    ["p","$ metaguard proofing --final"],
-    ["","  epochs ........... <span class='val'>83,248</span> grand · <span class='val'>82,248</span> window"],
-    ["","  accepted/rejected  <span class='val'>75,755 / 7,493</span>"],
-    ["ok","  false accepts .... 0 — synthetic scenarios, Dec 20, 2026"]
+    ["p","$ metaguard benchmark --v2 --seed 20261221"],
+    ["","  decisions ........ <span class='val'>360,000</span> labeled · 18 scenarios"],
+    ["","  recall/precision . <span class='val'>0.9993</span> / <span class='val'>0.889</span> · nominal FPR <span class='val'>0.0000</span>"],
+    ["","  latency .......... <span class='val'>6.8 µs</span> median · ~136,000/sec single-thread"],
+    ["warn","  limits ........... synthetic, no client traffic · pooled FPR 0.323 (recal/variance)"]
   ];
   if (reduced){ logLines = boot.slice(); renderLog(); }
   else {
@@ -1218,7 +1244,7 @@
       hhStatus = document.getElementById("hhStatus"), footStatus = document.getElementById("footStatus");
 
   var state = { auth: true, integrity: true, role: "admin" };
-  var signals = 83248;
+  var signals = 360000;
 
   function setStatus(msg, warn){
     hhStatus.textContent = msg;
@@ -1415,8 +1441,10 @@
      "One decision you want gated, and thirty minutes for a scope call. From there: written scope, fixed price, two-week turnaround, and a report that says plainly what the gate catches and what it doesn't."],
     ["Who is behind MetaGuard?",
      "MetaGuard Cyber Systems, based in Golden Valley, Arizona — independent systems development and cybersecurity research in control theory, state estimation, and verification architecture. The gates on this page run on our own systems first; the proof numbers in the Harmonic Matrix are from those runs. Reach us at 424-417-1938 or clarkt637956@gmail.com."],
+    ["What are the actual gating numbers — recall, precision, false alarms, speed?",
+     "Gate v2, measured Dec 21, 2026 on 360,000 seeded synthetic labeled decisions (18 scenarios × 20,000, seed 20261221): recall 0.9993 — 259,810 of 260,000 attacks caught, including small bias, slow ramps, and stuck sensors; precision 0.889 pooled; nominal benign false-positive rate 0.0000; median latency 6.8 microseconds, about 136,000 decisions per second single-thread excluding network and logging. Honest limits: no client traffic in these numbers; pooled FPR is 0.323 because legitimate recalibration alarms 0.9998 until re-authorized and doubled variance alarms 0.4498; heavy-tailed benign noise false-alarms at 0.163."],
     ["What did the 83,248-epoch proofing prove — and what didn't it?",
-     "It proved the gate logic holds at scale: 24-hour window of 82,248 epochs (74,856 accepted / 7,392 rejected) ending Dec 20, 2026 at 02:46 MST, 83,248 grand total (75,755 / 7,493), zero false accepts. Largest window reject causes: poisoning 3,251, drift 2,496, no authorization 1,636. It did not prove live-traffic performance — the epochs were synthetic scenarios, and we label them that way everywhere."],
+     "Less than it sounded. It proved large attacks are caught: 83,248 synthetic epochs (75,755 accepted / 7,493 rejected, zero false accepts, Dec 20, 2026) at magnitudes of 6–80 sigma. When we benchmarked honestly across realistic magnitudes, v1 pooled recall was 0.375 — small constant bias, slow ramps, and stuck sensors were absorbed by the adaptive baseline and missed about 100%. That failure is why gate v2 exists, and why epoch counts are now history on this page, not headline proof."],
     ["What does it cost, and where do I book?",
      "Pilot $499 fixed for one gate and one workflow; Monthly Guard $1,500/mo for ongoing gates, replay tests, and calibrated reporting; Scoped Audit custom from $4,999. Final quote is fixed in writing after a scope call. Book at hubbase.app/s/metaguard, call 424-417-1938, or email clarkt637956@gmail.com."],
     ["What exactly happens, step by step, if I start a pilot?",
@@ -1434,7 +1462,7 @@
     ["What if the gate refuses something legitimate?",
      "Then the refusal log tells you exactly why — thin evidence, drift, a missing source — and what would clear it. Thresholds are baselined on your data and fixed in the written scope, and re-tuned only on evidence from that log, never because a refusal was inconvenient. A gate that never refuses is decoration; a gate that refuses everything is broken. We prove both directions before handover."],
     ["Are the proof numbers from real clients?",
-     "No, and we label them accordingly. The 83,248 epochs (75,755 accepted / 7,493 rejected, zero false accepts) were synthetic scenarios run against our own gate, finalized Dec 20, 2026; the 17/17 and 0/17 pen-test results are from lab twins we built. No client logos, no invented testimonials. During a pilot, the same method runs against your gate and produces your numbers."]
+     "No, and we label them accordingly. The v2 benchmark (360,000 seeded synthetic labeled decisions, recall 0.9993, precision 0.889, nominal FPR 0.0000) was generated by us — no client traffic, no real attack corpus; the earlier 83,248 epochs are history at large-attack magnitudes only; the 17/17 and 0/17 pen-test results are from lab twins we built. No client logos, no invented testimonials. During a Pilot we calibrate to your stream and re-benchmark, so you get this same table for your own data."]
   ];
   var oracleQs = document.getElementById("oracleQs"),
       oracleTitle = document.getElementById("oracleTitle"),
